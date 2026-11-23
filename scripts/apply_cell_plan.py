@@ -16,11 +16,12 @@ apply = "--apply" in sys.argv
 body = gws("gws-gem", "get", "--params", json.dumps({"spreadsheetId": SHEET_ID, "range": f"'{T}'",
            "valueRenderOption": "FORMULA", "majorDimension": "ROWS"}))
 rows = body["values"]
-h = rows[2]
+hi = plan.get("header_index", 1 if T == "Pipeline operators/owners" else 2)  # owners tab header is row index 1
+h = rows[hi]
 col = {c: i for i, c in reversed(list(enumerate(h)))}
 pc = col["ProjectID"]
 where = {}
-for i, r in enumerate(rows[3:], start=4):
+for i, r in enumerate(rows[hi + 1:], start=hi + 2):
     if len(r) > pc and r[pc]:
         where.setdefault(r[pc], []).append(i)
 def cell(r, c): return rows[r - 1][c] if len(rows[r - 1]) > c else ""
