@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
 """Rebuild the owner-name gazetteer the styler matches against (`scripts/entity_style.py`).
 
-The ownership team's canonical entity names live in three places we can read, none of
-them a pipeline-specific list:
+The ownership team's entity names come straight from the GEM entity database (the
+read-only Postgres `company` table) through `../gem-db-ops/gem_entities.py` (Baird
+2026-11-23: the exported sheets lag the database). Each live entity gives:
 
-  1. the `ownership_v5_11_0` export (sheet 1wGI0E4D1-VKbwwRFqnizr-ZDfaI4yMQ3794xjRNu1yQ) —
-     `parent_name`/`parent_entity_id`, `immediate_source_owner`/`…_entity_id`,
-     `source_operator`/`source_operator_id` for every asset the team has resolved
-     (no pipelines in it, but ~15k styled entity names with their E1000… ids);
-  2. the team-maintained `Owner/parent formatted` tab of our own backend sheet —
-     `ParentString` + `OwnerEntityIDString` per ProjectID (what the tracker `Parent`
-     column is a formula over), plus the raw `OwnerString` it was built from;
-  3. the tracker tabs' `Parent` + `ParentEntityIDs` (gas) / `OwnerEntityIDs` (oil).
+  - its display name (`name` + legal entity type, e.g. `Vår Energi ASA`), kind `entity`;
+  - one lookup row per `nameOther` alias (`[former]` names included), abbreviation and
+    local-script name, kinds `alias` / `abbr` / `local`, whose `name` is the entity's
+    display name, so the styler adopts the team's current spelling.
 
-And the legal-forms list (sheet 1XieqEs3A9tKOFo7eRQIJFAIrMllkA3NtKDxWKNBcbpI, tab
-`list of types`) — the `sp` column is the team's canonical spelling of each form.
+Held back, so the styler never moves an owner to a different company: a merged entity's
+aliases (its own display name stays; following `mergedInto` would change the owner), an
+alias or abbreviation two entities share, one that is another entity's display name, an
+entity marked `[TO BE DELETED]`, and the names in `DB_ALIAS_HOLD`.
+
+The team-maintained `Owner/parent formatted` tab of our backend sheet is still read, only to
+seed `owner_aliases.json` (below). And the legal-forms list (sheet
+1XieqEs3A9tKOFo7eRQIJFAIrMllkA3NtKDxWKNBcbpI, tab `list of types`): the `sp` column is the
+team's canonical spelling of each form.
 
 Outputs (tracked, so every session styles against the same list):
   data/owner_gazetteer.csv   one row per (name, entity_id): name, name_norm, entity_id,
@@ -26,8 +30,9 @@ Outputs (tracked, so every session styles against the same list):
                              SAME entity (fuzzy >= 80 or acronym-of-initials). Hand-confirm
                              before the styler adopts them — see docs/reference/owner_style.md.
 
-Reads the sheets read-only through ../gem-db-ops/gem_sheets.py (`gws-gem`), caching the raw
-pulls in the gitignored work/own/ dir; --no-refresh reuses the cache.
+Needs `GEM_READONLY_DB_URL`. Reads the sheets read-only through ../gem-db-ops/gem_sheets.py
+(`gws-gem`), caching the raw pulls in the gitignored work/own/ dir; --no-refresh reuses the
+sheet cache (the database is always read live).
 
     python scripts/build_owner_gazetteer.py            # refresh pulls + rebuild
     python scripts/build_owner_gazetteer.py --no-refresh
@@ -44,11 +49,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from normalize import normalize_name, parse_owners  # noqa: E402
+from normalize import normalize_name  # noqa: E402
 from paths import db_ops_repo, repo_root, work_dir  # noqa: E402
 
-OWNERSHIP_EXPORT_KEY = "1wGI0E4D1-VKbwwRFqnizr-ZDfaI4yMQ3794xjRNu1yQ"
-OWNERSHIP_EXPORT_TAB = "ownership_v5_11_0"
 LEGAL_FORMS_KEY = "1XieqEs3A9tKOFo7eRQIJFAIrMllkA3NtKDxWKNBcbpI"
 LEGAL_FORMS_TAB = "list of types"
 OWNER_PARENT_TAB = "Owner/parent formatted"
@@ -58,7 +61,13 @@ GAZETTEER_CSV = DATA / "owner_gazetteer.csv"
 LEGAL_FORMS_CSV = DATA / "legal_forms.csv"
 ALIASES_JSON = DATA / "owner_aliases.json"
 
-SENTINELS = {"unknown", "small shareholder(s)", "natural person(s)"}
+SENTINELS = {"unknown", "small shareholder(s)", "natural person(s)", "other", "others", "various"}
+# database aliases that point at the wrong company for our owners (Baird 2026-11-23)
+DB_ALIAS_HOLD = {
+    "naturgy": "abbreviation of Naturgy Chile Gas Natural SA, not the Medgaz / Gasoducto del Pacifico owner",
+    "caltex": "alias of Chevron Australia Downstream Pty Ltd; the Sydney-Newcastle owner was Caltex Australia, now Ampol",
+    "south stream bv": "alias of Eni JPDA 11-106 BV; the South Stream pipeline company is South Stream Transport BV",
+}
 _PCT = re.compile(r"\s*\[[^\]]*\]\s*$")
 
 
@@ -81,15 +90,6 @@ def _pull(title: str, key: str, cache: Path, refresh: bool) -> list[list[str]]:
     return vals
 
 
-def _latest(pattern: str) -> Path | None:
-    hits = sorted(DATA.glob(pattern))
-    return hits[-1] if hits else None
-
-
-def _split_ids(s: str) -> list[str]:
-    return [t.strip() for t in re.split(r"[;,]", s or "") if t.strip()]
-
-
 def _strip_pct(name: str) -> str:
     return _PCT.sub("", name or "").strip()
 
@@ -100,29 +100,56 @@ def build(refresh: bool, seed_aliases: bool) -> dict:
 
     # (name, id) -> {kinds: Counter, n: int}
     gaz: dict[tuple[str, str], dict] = collections.defaultdict(
-        lambda: {"kinds": collections.Counter(), "n": 0})
+        lambda: {"kinds": collections.Counter(), "n": 0})   # (name, id, name_norm) -> ...
 
-    def add(name: str, eid: str, kind: str, n: int = 1) -> None:
+    alias_key: dict[tuple[str, str, str], str] = {}
+
+    def add(name: str, eid: str, kind: str, n: int = 1, norm: str = "") -> None:
         name = (name or "").strip()
         if not name or name in ("--", "—"):
             return
         eid = (eid or "").strip()
         if eid and not re.fullmatch(r"E\d{9,}", eid):
             eid = ""
-        g = gaz[(name, eid)]
+        g = gaz[(name, eid, norm or normalize_name(name))]
         g["kinds"][kind] += 1
         g["n"] += n
 
-    # 1. ownership export
-    exp = _pull(OWNERSHIP_EXPORT_TAB, OWNERSHIP_EXPORT_KEY, cache / "ownership_export.csv", refresh)
-    hdr = exp[0]
-    col = {h: i for i, h in enumerate(hdr)}
-    for r in exp[1:]:
-        for nm, idc, kind in (("parent_name", "parent_entity_id", "parent"),
-                              ("immediate_source_owner", "immediate_source_owner_entity_id", "immediate"),
-                              ("source_operator", "source_operator_id", "operator")):
-            if nm in col and idc in col:
-                add(r[col[nm]], r[col[idc]], kind)
+    # 1. the entity database
+    sys.path.insert(0, str(db_ops_repo()))
+    import gem_entities as E  # noqa: E402
+    from gem_query import build_engine, get_database_url  # noqa: E402
+    ents = [e for e in E.fetch_entities(build_engine(get_database_url(), 300000))
+            if e["display_name"] and "TO BE DELETED" not in e["display_name"].upper()]
+    display = collections.defaultdict(set)
+    for e in ents:
+        display[normalize_name(e["display_name"])].add(e["entity_id"])
+        add(e["display_name"], e["entity_id"], "entity")
+    alias_ids: dict[str, set] = collections.defaultdict(set)
+    alias_rows: list[tuple[str, dict, str]] = []
+    for e in ents:
+        if e["merged_into"]:
+            continue
+        cands = [(_strip_pct(a), "alias") for a in e["name_other"]]
+        cands += [(e["abbreviation"], "abbr"), (e["name_local"], "local")]
+        for a, kind in cands:
+            k = normalize_name(a or "")
+            if not k or k == normalize_name(e["display_name"]):
+                continue
+            alias_ids[k].add(e["entity_id"])
+            alias_rows.append((k, e, kind))
+    held = collections.Counter()
+    for k, e, kind in alias_rows:
+        if k in DB_ALIAS_HOLD or k in SENTINELS:
+            held["hold"] += 1
+        elif k in display:
+            held["is_another_display_name"] += 1
+        elif len(alias_ids[k]) > 1:
+            held["shared"] += 1
+        else:
+            alias_key[(e["display_name"], e["entity_id"], k)] = kind
+    for (name, eid, k), kind in alias_key.items():
+        add(name, eid, kind, norm=k)
 
     # 2. Owner/parent formatted tab (our backend sheet)
     G = _sheets()
@@ -133,34 +160,10 @@ def build(refresh: bool, seed_aliases: bool) -> dict:
             continue
         owners = [_strip_pct(x) for x in (r[1] or "").split(";") if x.strip()]
         parents = [_strip_pct(x) for x in (r[2] or "").split(";") if x.strip()]
-        ids = _split_ids(r[3])
-        for i, p in enumerate(parents):
-            add(p, ids[i] if i < len(ids) else "", "tracker_parent")
         if len(owners) == len(parents):
             for o, p in zip(owners, parents):
                 if o and p and o.lower() not in SENTINELS and p.lower() not in SENTINELS:
                     pairs[(o, p)] += 1
-
-    # 3. tracker Parent + ids (positional zip when the counts agree)
-    for pat, idcol in (("GGIT_gas_snapshot_*.csv", "ParentEntityIDs"),
-                       ("GOIT_oil_ngl_snapshot_*.csv", "OwnerEntityIDs")):
-        f = _latest(pat)
-        if not f:
-            continue
-        with f.open(newline="", encoding="utf-8") as fh:
-            rd = csv.reader(fh)
-            rows = list(rd)
-        h = rows[2]
-        hc = {x: i for i, x in enumerate(h)}
-        if "Parent" not in hc or idcol not in hc:
-            continue
-        for r in rows[3:]:
-            if len(r) <= max(hc["Parent"], hc[idcol]):
-                continue
-            parents = parse_owners(r[hc["Parent"]])
-            ids = _split_ids(r[hc[idcol]])
-            for i, p in enumerate(parents):
-                add(p, ids[i] if len(ids) == len(parents) else "", "tracker_parent")
 
     # 4. legal forms
     lf = _pull(LEGAL_FORMS_TAB, LEGAL_FORMS_KEY, cache / "legal_forms.csv", refresh)
@@ -172,11 +175,11 @@ def build(refresh: bool, seed_aliases: bool) -> dict:
 
     # write gazetteer
     out_rows = []
-    for (name, eid), g in gaz.items():
+    for (name, eid, nn), g in gaz.items():
         if name.lower() in SENTINELS:
             continue
         out_rows.append({
-            "name": name, "name_norm": normalize_name(name), "entity_id": eid,
+            "name": name, "name_norm": nn, "entity_id": eid,
             "kinds": "|".join(sorted(g["kinds"])), "n_rows": g["n"],
         })
     out_rows.sort(key=lambda d: (d["name_norm"], d["entity_id"]))
@@ -196,6 +199,9 @@ def build(refresh: bool, seed_aliases: bool) -> dict:
         target.write_text(json.dumps(seed, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     return {"gazetteer_rows": len(out_rows),
+            "entities": len(ents),
+            "alias_rows": len(alias_key),
+            "aliases_held": dict(held),
             "with_entity_id": sum(1 for r in out_rows if r["entity_id"]),
             "legal_forms": max(len(lf) - 1, 0),
             "owner_parent_pairs": len(pairs),

@@ -3,8 +3,8 @@
 
 The rules are the team's (docs/reference/owner_style.md — distilled from their Immediate
 Ownership Guide + Ownership research guide + legal-forms list), and the vocabulary is theirs
-too: `data/owner_gazetteer.csv` (every styled entity name + E1000… id we can read, built by
-`build_owner_gazetteer.py`), `data/legal_forms.csv` (their canonical form spellings) and
+too: `data/owner_gazetteer.csv` (every entity name + E1000… id in the GEM entity database, plus
+its aliases pointing at that name, built by `build_owner_gazetteer.py`), `data/legal_forms.csv` (their canonical form spellings) and
 `data/owner_aliases.json` (canonical name -> confirmed alternate spellings/abbreviations).
 
     from entity_style import style
@@ -351,6 +351,9 @@ def _gaz_by_stem() -> tuple[dict[str, list[dict]], dict[str, list[dict]]]:
     by_stem: dict[str, list[dict]] = {}
     forms = legal_forms()
     for norm, rows in gazetteer().items():
+        rows = [r for r in rows if normalize_name(r["name"]) == norm]   # alias rows: exact only
+        if not rows:
+            continue
         row = rows[0]
         name = row["name"]
         if norm in forms or _form_key(name) in forms or name.count("(") != name.count(")") \

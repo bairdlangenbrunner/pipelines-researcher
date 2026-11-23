@@ -20,11 +20,11 @@ Code: `scripts/entity_style.py` (`style(name) -> StyleResult`; CLI `python scrip
 | "Immediate Ownership Guide" (the team's conventions, with examples) | Google Doc `1Eqat408hLd1o7OKBdNZoT5QUwYQ24mlUIn_-ubEBxeg` |
 | "Ownership research guide" (process + parent methodology) | Google Doc `1SN3MpEpDr1Ck7qsSwscJIs2-lTVeAPeIA9qfwQvtFNM` |
 | Legal forms list — 165 forms, `sp` = canonical spelling | Sheet `1XieqEs3A9tKOFo7eRQIJFAIrMllkA3NtKDxWKNBcbpI`, tab `list of types` → `data/legal_forms.csv` |
-| Ownership export `ownership_v5_11_0` (entity names + `E…` ids as the team publishes them) | Sheet `1wGI0E4D1-VKbwwRFqnizr-ZDfaI4yMQ3794xjRNu1yQ` |
+| GEM entity database (every live entity's display name = name + legal entity type, `E…` id, `nameOther` aliases, abbreviation, local-script name) → `data/owner_gazetteer.csv` | read-only Postgres via `../gem-db-ops/gem_entities.py` (`GEM_READONLY_DB_URL`). The gazetteer's only entity source since Baird 2026-11-23; the `ownership_v5_11_0` export and the tracker `Parent` columns lag it and are no longer read. An alias, abbreviation or local name maps to the entity's display name (kinds `alias`/`abbr`/`local`) unless the entity was merged into another, two entities share it, it is another entity's display name, the entity is `[TO BE DELETED]`, or it is in `DB_ALIAS_HOLD` (Naturgy, Caltex, South Stream BV: database aliases that point at a different company than the pipeline owner) |
 | Backend tab `Owner/parent formatted` (gid `1530223718`) — the team's own raw→formatted crosswalk | same sheet; source of the alias seed |
 
 Rebuild the local copies: `python3 scripts/build_owner_gazetteer.py [--no-refresh] [--seed-aliases]`
-(`--no-refresh` reuses the cached pulls; `--seed-aliases` regenerates
+(`--no-refresh` reuses the cached sheet pulls, the database is always read live; `--seed-aliases` regenerates
 `data/owner_aliases.seed.json`, a review artifact that is gitignored — the curated
 `data/owner_aliases.json` is hand-maintained and is never overwritten by the build).
 
