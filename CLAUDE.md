@@ -491,8 +491,7 @@ staged counts regenerate via `python scripts/staged_summary.py --country <C>
 `docs/research_backlog.md`. "Recons standalone" = the handoff packet does NOT carry the
 §2 recon workbooks (`recon_actions=0`), so they are separate review surfaces.
 
-- **Owner-style normalization (tracker-wide, operators/owners tab; slice 1 re-staged 2026-10-05,
-  not applied):** `batches/owners-style/staging/update-owner-style-20261005/` — deliberately
+- **Owner-style normalization (tracker-wide, operators/owners tab):** re-staged 2026-11-23 against the GEM entity database, not applied: `batches/owners-style/staging/update-owner-style-20261123/` (268 cells, 136 `Owner<N>` + 132 `Operator`, 236 ProjectIDs; the 10-22/10-23 stores were pushed; the database spelling beats every ruling, Baird 2026-11-23). The notes below describe the 10-05 slice. The store is deliberately
   UNSCOPED (`meta.country = ""`, `meta.style_only = true`), so no country packet picks it up; the
   review app reads it as the **tracker-wide scope** (country `*`, commodity `both`;
   `staged_store.trackerwide_dirs`, `scopes.py check --country '*' --commodity both`), one name

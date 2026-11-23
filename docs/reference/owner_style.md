@@ -47,7 +47,7 @@ them as `multi_operator`) and leaves the shape to a human. Two or more operators
 | Legal form in the **short canonical spelling** (`sp` column of the legal-forms sheet) | `Acme Pipeline Corp`, `Acme Energia SpA`, `Acme Pipeline LLC` | `Corporation`, `S.p.A.`, `L.L.C.` |
 | Form **trails** the name, in English | `Gazprom PJSC`, `Transneft PJSC` | `PAO Gazprom`, `Public Joint Stock Company Transneft` |
 | Russian/CIS forms mapped: OOO→LLC, PAO→PJSC, AO→JSC, TOO→LLP; ZAO→CJSC and OAO→OJSC **only if still registered** so | `Gazprom Transgaz Moskva LLC` | `OOO Gazprom Transgaz Moskva` |
-| "Company" **shortens to `Co` before LLC** (Baird 2026-10-20: one spelling per company; the team's exact gazetteer spelling still wins), and **stays** before LP. An `Operator` always takes the spelling the same entity has in `Owner<N>` | `Trail West Pipeline Co LLC`, `Acme Pipeline Company LP` | `Trail West Pipeline Company LLC`, `Trail West Pipeline Company, LLC` |
+| "Company" **shortens to `Co` before LLC** (Baird 2026-10-20: one spelling per company; a company in the GEM entity database keeps the database spelling, so `Tennessee Gas Pipeline Company LLC` stays Company, Baird 2026-11-23), and **stays** before LP. An `Operator` always takes the spelling the same entity has in `Owner<N>` | `Trail West Pipeline Co LLC`, `Acme Pipeline Company LP` | `Trail West Pipeline Company LLC`, `Trail West Pipeline Company, LLC` |
 | Omit the form only when a quick search cannot find one | `Energy Transfer LP` (found) | a bare `Energy Transfer` |
 | **No trailing acronym / trade name in parentheses**; it goes to `researcher_notes` and `data/owner_aliases.json` | `Sui Northern Gas Pipelines Ltd` | `Sui Northern Gas Pipelines Ltd (SNGPL)` |
 | **A parenthesized legal name after a short all-caps token IS the name** (flag `acronym_lead`, 2026-10-05): the inner name is kept, the acronym goes to the alias file | `Energía Argentina SA` | `Enarsa (Energía Argentina SA)` |
@@ -145,7 +145,7 @@ JSON sorted by `canonical`. Nothing regenerates it.
   `researcher_notes`; held cells are listed in `notes/owner-restyle-staged-<date>.md`, including a value the styler leaves unchanged but still holds, such as a multi-owner cell (2026-10-14). First run 2026-10-05: 403 cells, 105 re-spellings, 32 held.
 - **`data/owner_rulings.json`** holds Baird's rulings on names the styler cannot settle (`names`
   by raw name; `cells` by `<PID>/<column>`, including `clear`). `style()` returns basis `ruling`
-  for a ruled name; `cell_ruling(pid, col)` for a ruled cell.
+  for a ruled name, but the GEM entity database spelling always wins over a ruling (Baird 2026-11-23): a ruling whose target is a database entity under another spelling takes the database spelling; `cell_ruling(pid, col)` for a ruled cell.
 - `scripts/entity_lookup.py "<name>"` prints the styled form, basis, id, aliases and unadopted
   candidates after its duplicate check — run it before staging any new owner.
 - The record: `values: {"Owner1": "<styled>", "Owner1%": "…"}`, `researcher_notes` carrying the
