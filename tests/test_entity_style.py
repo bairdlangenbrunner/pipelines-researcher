@@ -25,6 +25,13 @@ def test_sentinels(raw, want):
     assert r.styled == want and r.basis == "sentinel" and r.confidence == "high"
 
 
+@pytest.mark.parametrize("raw", ["other", "Other", "OTHERS", "Various", "other shareholders"])
+def test_placeholder_is_held_not_respelled(raw):
+    r = s(raw)
+    assert r.styled == raw and "placeholder" in r.flags and r.confidence == "low"
+    assert ES.needs_person(r)
+
+
 def test_non_latin_passes_through():
     r = s("Газпром")
     assert r.styled == "Газпром" and r.basis == "passthrough" and "non_latin" in r.flags

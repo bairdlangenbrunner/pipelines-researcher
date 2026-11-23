@@ -60,6 +60,12 @@ SENTINELS = {
     "small shareholder(s)": "small shareholder(s)",
 }
 
+# Catch-all words that are not one of the ownership team's three labels (Gabe Louis, 2026-11-23:
+# the team has no "Other" entity). Never re-spelled: the 2026-10-22 style push turned 14 `other`
+# cells into `Other`. Held for a person to pick small shareholder(s), natural person(s) or unknown.
+PLACEHOLDERS = frozenset({"other", "others", "other shareholders", "other owners", "other partners",
+                          "various", "remaining", "remainder", "rest"})
+
 # Long-form words/phrases -> the team's short form. Matched at the END of the name (after a
 # trailing acronym has been dropped), longest first. Values are the canonical `sp` spelling.
 LONG_FORMS: list[tuple[str, str]] = [
@@ -662,6 +668,14 @@ def style(raw: str, country: str | None = None) -> StyleResult:
         res.flags.append("sentinel")
         res.note = "ownership-team sentinel value"
         return _finish(res, former)
+    if low in PLACEHOLDERS:
+        res.styled = s
+        res.basis, res.confidence, res.legal_form = "passthrough", "low", ""
+        res.flags.append("placeholder")
+        res.note = ("not an ownership-team label: the ownership team has no 'Other' entity; use "
+                    "small shareholder(s) (companies under 5%), natural person(s) (individuals over "
+                    "5%) or unknown (holder not known)")
+        return _finish(res, former)
 
     if _NON_LATIN.search(s):
         res.styled = s
@@ -922,11 +936,11 @@ MECHANICAL_FLAGS = frozenset({"whitespace", "form_punctuation", "form_long", "fo
 JUDGMENT_FLAGS = frozenset({"fuzzy_candidates", "no_legal_form", "form_conflict", "form_ambiguous",
                             "alias_candidate", "acronym_not_initials", "multi_owner", "slash", "non_latin",
                             "form_check_registration", "state_body", "jv", "group", "former", "sentinel",
-                            "owner_qualifier"})
+                            "owner_qualifier", "placeholder"})
 # Flags that hold a cell for a person whatever else matched, and that make an UNCHANGED value
 # unfit to write too: the cell says something about the stake (`(affiliate)`) or holds several
 # owners (a `;` list, or a slash between two names, Baird 2026-10-16), which no re-spelling fixes.
-HOLD_FLAGS = frozenset({"acronym_not_initials", "owner_qualifier", "multi_owner", "slash"})
+HOLD_FLAGS = frozenset({"acronym_not_initials", "owner_qualifier", "multi_owner", "slash", "placeholder"})
 OWNER_COL = re.compile(r"Owner\d+|Operator")
 
 

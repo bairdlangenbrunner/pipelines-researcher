@@ -58,6 +58,7 @@ them as `multi_operator`) and leaves the shape to a human. Two or more operators
 | State bodies: `<Body> (<Country>)`, `Government of <Country>` | `Ministry of Oil (Iraq)`, `Government of Qatar` | `Iraq Ministry of Oil`, `Ministry of Oil of Iraq`, `State of Qatar`, `Republic of Iraq` |
 | Joint ventures: no legal form expected | `Yamal LNG JV` | |
 | Sentinels, lowercase | `unknown`, `small shareholder(s)`, `natural person(s)` | `Unknown`, `Various` |
+| No catch-all owner: the ownership team has no "Other" entity (Gabe Louis, 2026-11-23). A leftover share is `small shareholder(s)` (companies under 5%), `natural person(s)` (individuals over 5%) or `unknown` (holder not known). The styler holds `other`, `others`, `various` and the like for a person and never re-spells them | `small shareholder(s)` + `4.36%` | `Other`, `Others`, `Various` |
 | Former owner | `X Corp [former]` | |
 | Share belongs in `Owner<N>%`, not the name | `Acme Corp` + `55.00%` | `Acme Corp [55%]` |
 | One owner per `Owner<N>` cell; a spaced slash is a list too (`A/S`, `I/S` are not) | | `Energy Transfer; Enbridge`, `AltaGas Ltd / RGC Resources Inc` |
