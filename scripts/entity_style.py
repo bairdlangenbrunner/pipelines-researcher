@@ -620,12 +620,13 @@ def style(raw: str, country: str | None = None) -> StyleResult:
         ru = None       # a ruling on a Cyrillic spelling (ПАО "Газпром") is for that spelling; the
                         # transliterated `PAO Gazprom` keeps its own gazetteer match
     if ru and ru.get("styled"):
-        # the GEM entity database spelling always wins over a ruling (Baird 2026-11-23): a
-        # ruling whose target is a database entity under another spelling takes that spelling
+        # the gazetteer spelling wins over a ruling: the official ownership export's spelling
+        # for an entity it lists (Baird 2026-11-24), else the entity database's (2026-11-23); a
+        # ruling whose target is a known entity under another spelling takes that spelling
         db = _lookup_exact(ru["styled"]) or _lookup_form(ru["styled"])
         if db and db.get("entity_id") and db["name"] != ru["styled"]:
             ru = {**ru, "styled": db["name"],
-                  "ruling": f"{ru.get('ruling', '')}; database spelling {db['name']} wins"}
+                  "ruling": f"{ru.get('ruling', '')}; entity spelling {db['name']} wins"}
         res.styled = ru["styled"]
         res.basis, res.confidence = "ruling", "high"
         res.flags.append("ruled")

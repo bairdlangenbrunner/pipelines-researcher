@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Rebuild the owner-name gazetteer the styler matches against (`scripts/entity_style.py`).
 
-The ownership team's entity names come straight from the GEM entity database (the
-read-only Postgres `company` table) through `../gem-db-ops/gem_entities.py` (Baird
-2026-11-23: the exported sheets lag the database). Each live entity gives:
+The ownership team's official export wins (Baird 2026-11-24): the newest
+`Ownership tracker handoff - YYYY/MM/DD` tab of our backend sheet links each ProjectID to its
+owners and parents by entity ID, and the spelling it gives an entity ID replaces the database
+display name for that entity everywhere in the gazetteer (aliases included), kind `export`.
+Entities the export does not list come from the GEM entity database (the read-only Postgres
+`company` table) through `../gem-db-ops/gem_entities.py`. Each live entity gives:
 
   - its display name (`name` + legal entity type, e.g. `Vår Energi ASA`), kind `entity`;
   - one lookup row per `nameOther` alias (`[former]` names included), abbreviation and
@@ -55,6 +58,8 @@ from paths import db_ops_repo, repo_root, work_dir  # noqa: E402
 LEGAL_FORMS_KEY = "1XieqEs3A9tKOFo7eRQIJFAIrMllkA3NtKDxWKNBcbpI"
 LEGAL_FORMS_TAB = "list of types"
 OWNER_PARENT_TAB = "Owner/parent formatted"
+EXPORT_TAB_RE = re.compile(r"^Ownership tracker handoff - (\d{4})/(\d{2})/(\d{2})$")
+EXPORT_BOOST = 1000     # an export spelling outranks every database row under the same name
 
 DATA = repo_root() / "data"
 GAZETTEER_CSV = DATA / "owner_gazetteer.csv"
@@ -82,7 +87,16 @@ def _pull(title: str, key: str, cache: Path, refresh: bool) -> list[list[str]]:
         with cache.open(newline="", encoding="utf-8") as fh:
             return list(csv.reader(fh))
     G = _sheets()
-    vals = G.read_tab_values(title, key)
+    try:
+        vals = G.read_tab_values(title, key)
+    except G.SheetsError:
+        # the `Owner/parent formatted` tab left the backend sheet by 2026-11-24; keep the last
+        # pull rather than fail the whole rebuild over a retired tab
+        if not cache.exists():
+            raise
+        print(f"note: tab {title!r} is not in the sheet; using the cached copy {cache.name}", file=sys.stderr)
+        with cache.open(newline="", encoding="utf-8") as fh:
+            return list(csv.reader(fh))
     width = max(len(r) for r in vals)
     vals = [r + [""] * (width - len(r)) for r in vals]
     with cache.open("w", newline="", encoding="utf-8") as fh:
@@ -104,6 +118,9 @@ def build(refresh: bool, seed_aliases: bool) -> dict:
 
     alias_key: dict[tuple[str, str, str], str] = {}
 
+    # 0. the official ownership export: entity id -> the export's spelling
+    export_tab, export_name, export_other = official_export(cache, refresh)
+
     def add(name: str, eid: str, kind: str, n: int = 1, norm: str = "") -> None:
         name = (name or "").strip()
         if not name or name in ("--", "—"):
@@ -111,6 +128,8 @@ def build(refresh: bool, seed_aliases: bool) -> dict:
         eid = (eid or "").strip()
         if eid and not re.fullmatch(r"E\d{9,}", eid):
             eid = ""
+        if eid in export_name:
+            name = export_name[eid]
         g = gaz[(name, eid, norm or normalize_name(name))]
         g["kinds"][kind] += 1
         g["n"] += n
@@ -156,6 +175,15 @@ def build(refresh: bool, seed_aliases: bool) -> dict:
             alias_key[(e["display_name"], e["entity_id"], k)] = kind
     for (name, eid, k), kind in alias_key.items():
         add(name, eid, kind, norm=k)
+    for eid, name in export_name.items():
+        add(name, eid, "export", n=EXPORT_BOOST)
+    # a second spelling the export gives the same entity on some rows (P8150's
+    # `CenterPoint Energy Gas Transmission Company LLC` under Enable's id) is the export's
+    # spelling too: an exact entry of its own, so a cell that matches it is never re-spelled
+    for eid, name in export_other:
+        g = gaz[(name, eid, normalize_name(name))]
+        g["kinds"]["export"] += 1
+        g["n"] += EXPORT_BOOST
 
     # 2. Owner/parent formatted tab (our backend sheet)
     G = _sheets()
@@ -205,6 +233,7 @@ def build(refresh: bool, seed_aliases: bool) -> dict:
         target.write_text(json.dumps(seed, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     return {"gazetteer_rows": len(out_rows),
+            "export_tab": export_tab, "export_entities": len(export_name),
             "entities": len(ents),
             "alias_rows": len(alias_key),
             "aliases_held": dict(held),
@@ -213,6 +242,36 @@ def build(refresh: bool, seed_aliases: bool) -> dict:
             "owner_parent_pairs": len(pairs),
             "alias_seed_entries": len(seed["entities"]),
             "alias_seed_written_to": str(target) if target else None}
+
+
+def official_export(cache: Path, refresh: bool) -> tuple[str, dict[str, str], list[tuple[str, str]]]:
+    """(tab title, {entity id: spelling}, [(entity id, other spelling)]) from the newest
+    `Ownership tracker handoff` tab. Owner and parent strings pair positionally with their
+    entity-ID strings; a row whose counts differ is skipped. An id spelled two ways keeps the
+    more frequent spelling as its main one; the others come back as the third item."""
+    G = _sheets()
+    tabs = [t["title"] for t in G.list_tabs(G.PIPELINES_SHEET_KEY) if EXPORT_TAB_RE.match(t["title"])]
+    if not tabs:
+        sys.exit("no `Ownership tracker handoff - YYYY/MM/DD` tab in the backend sheet")
+    title = max(tabs, key=lambda t: EXPORT_TAB_RE.match(t).groups())
+    stamp = "".join(EXPORT_TAB_RE.match(title).groups())
+    vals = _pull(title, G.PIPELINES_SHEET_KEY, cache / f"ownership_export_{stamp}.csv", refresh)
+    hdr = vals[0]
+    pairs = [(hdr.index(n), hdr.index(i)) for n, i in (("OwnerString", "OwnerEntityIDString"),
+                                                       ("ParentString", "ParentEntityIDString"))]
+    seen: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+    for r in vals[1:]:
+        for ni, ii in pairs:
+            names = [_strip_pct(x) for x in (r[ni] or "").split(";") if x.strip()]
+            ids = [x.strip() for x in (r[ii] or "").split(";") if x.strip()]
+            if len(names) != len(ids):
+                continue
+            for n, i in zip(names, ids):
+                if n and re.fullmatch(r"E\d{9,}", i):
+                    seen[i][n] += 1
+    main = {i: c.most_common(1)[0][0] for i, c in seen.items()}
+    other = [(i, n) for i, c in seen.items() for n in c if n != main[i]]
+    return title, main, other
 
 
 def _initials(name: str) -> str:
