@@ -124,7 +124,13 @@ def build(refresh: bool, seed_aliases: bool) -> dict:
     display = collections.defaultdict(set)
     for e in ents:
         display[normalize_name(e["display_name"])].add(e["entity_id"])
-        add(e["display_name"], e["entity_id"], "entity")
+        # the database holds duplicate entities under one name in two spellings (287 on 2026-11-24:
+        # an empty `LUKOIL-Kaliningradmorneft LLC` beside the full `Lukoil-KaliningradMorneft LLC`);
+        # weight each by how complete its record is, so the styler adopts the full one, not the
+        # one that sorts first
+        full = sum(bool(e.get(k)) for k in ("country", "hq_country", "name_local", "abbreviation",
+                                            "name_other", "gem_parents", "homepage"))
+        add(e["display_name"], e["entity_id"], "entity", n=1 + full)
     alias_ids: dict[str, set] = collections.defaultdict(set)
     alias_rows: list[tuple[str, dict, str]] = []
     for e in ents:
