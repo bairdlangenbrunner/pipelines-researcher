@@ -31,6 +31,8 @@ const MODEL = A.model || 'sonnet'
 const REPO = A.repo
 const STAGING = A.staging
 const COMMODITY = A.commodity || 'gas'
+// Commodity addendum (docs/liquids/brief_addendum.md for oil); appended to every agent brief.
+const ADDENDUM = A.addendum ? '\n\n' + A.addendum : ''
 const COUNTRY = A.country || ''
 const PIDS = A.pids
 const GROUPS = Array.isArray(A.groups) && A.groups.length ? A.groups : PIDS.map(p => [p])
@@ -411,7 +413,7 @@ file is the deliverable, not your message.`
 phase('Audit')
 log(`Critically auditing ${PIDS.length} ${COUNTRY} ${COMMODITY} pipelines in ${GROUPS.length} agent(s)${LEAN ? ' (lean pass)' : ''}${WIKI_ONLY ? ' (wiki-citation recovery)' : ''} (existence+classification first).`)
 const results = await parallel(GROUPS.map(group => () =>
-  agent(contract(group), { label: `audit:${group.join('+')}`, phase: 'Audit', agentType: 'general-purpose', model: MODEL })
+  agent(contract(group) + ADDENDUM, { label: `audit:${group.join('+')}`, phase: 'Audit', agentType: 'general-purpose', model: MODEL })
 ))
 const done = results.filter(Boolean).length
 log(`Audit complete: ${done}/${GROUPS.length} agents returned (${PIDS.length} pipelines). Shards in ${STAGING}/rows/ — run check_shard_coverage --all.`)

@@ -28,6 +28,7 @@ Wiki-citation recovery pass (2026-10-17, Russia P0765): after `wiki_prepass.py -
 gem.wiki citations (pre-screened in wiki_prepass.json), no open-web search.
 """
 import argparse, json, math, os, re, sys
+from pathlib import Path
 from collections import Counter, OrderedDict
 import pandas as pd
 
@@ -157,6 +158,10 @@ def main():
         "pids": pids,
         "roster": [] if args.no_roster else roster,
     }
+    if commodity == "oil":
+        _add = Path(__file__).resolve().parent.parent / "docs" / "liquids" / "brief_addendum.md"
+        if _add.exists():
+            payload["addendum"] = _add.read_text()
     if args.status_review:
         payload["status_review"] = True
     if args.lean:

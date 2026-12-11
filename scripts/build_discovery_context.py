@@ -100,6 +100,10 @@ def main():
 
     payload = {"repo": REPO, "staging": args.staging.rstrip("/"),
                "commodity": args.tracker, "country": args.country, "roster": roster}
+    if args.tracker == "oil":
+        _add = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "liquids", "brief_addendum.md")
+        if os.path.exists(_add):
+            payload["addendum"] = open(_add).read()
     out = json.dumps(payload, indent=1)
     if args.out:
         open(args.out, "w").write(out)

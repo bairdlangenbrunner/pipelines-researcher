@@ -26,8 +26,20 @@ A meeting with an energy-systems modeling group (open-source model, in the famil
 
 The EIA gas pipeline projects workbook rule in `CLAUDE.md` is gas-only. Do not apply it to oil.
 
+## Wiring (2026-12-11)
+
+- `docs/liquids/brief_addendum.md` is appended to every agent brief when the commodity is oil. `build_deepsweep_args.py` and `build_discovery_context.py` put it in the args as `addendum`, and `critical-deep-sweep.js` and `country-discovery.js` append it to each contract. Edit the addendum, not the workflows.
+- `build_ref_worklist.py` still owes `Pressure` on oil rows by default, on purpose: the update wants it, and `UNRESOLVED` with a note of what was searched is a valid outcome. Lean passes defer it like any other blank fill.
+
+## Source checks (2026-12-11)
+
+- EIA refinery capacity and crude-movements-by-pipeline pages load. They are context for plausibility, not per-pipeline refs.
+- PHMSA hazardous-liquid annual data (local zip in `working_files/phmsa/`) is operator-level: miles by commodity, state, diameter and install decade. No pipeline names, so it cannot ref one pipeline's capacity, diameter or pressure. Use it to sanity-check state and operator totals.
+- Oil and Gas Watch pages read through `url_verifier` (200 on a real ref).
+- Texas RRC pipeline layer answers (layer 14, described as transmission only; check whether liquids lines appear before relying on it).
+- FERC oil pages: the guessed URLs 404. Find the Form 6 and tariff pages through FERC eLibrary or a search before citing; page 700 reports barrels and barrel-miles, an indirect throughput check and never a capacity.
+
 ## Open items
 
-- Narrow the default owed fills for oil: `build_ref_worklist.py` owes `Pressure` on every live row by default.
-- Add a commodity switch to the sweep and discovery agent briefs.
+- Pilot on the two staged batches (Permian Express, Delaware Express) to see what capacity, diameter and pressure the operator pages, tariffs and trade press give.
 - Estimated capacity from diameter, pressure and length is staged as `inferred` with the arithmetic in the notes, never as a sourced value. Awaiting Baird's call.

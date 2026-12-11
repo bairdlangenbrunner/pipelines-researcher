@@ -18,6 +18,8 @@ if (!Array.isArray(A.roster) || !A.roster.length) {
 const REPO = A.repo
 const STAGING = A.staging
 const COMMODITY = A.commodity || 'gas'
+// Commodity addendum (docs/liquids/brief_addendum.md for oil); appended to every agent brief.
+const ADDENDUM = A.addendum ? '\n\n' + A.addendum : ''
 const COUNTRY = A.country || ''
 // Model is chosen by the orchestrator at dispatch time (standing rule: cheapest model
 // genuinely good enough for this run) and passed via args.model; 'sonnet' is only the
@@ -277,13 +279,13 @@ phase('Search')
 log(`Discovery sweep for ${COUNTRY} (${COMMODITY}): ${STRATEGIES.length} strategy agents + ${seedChunks.length} seed agents (${SEEDS.length} seeds) vs a roster of ${A.roster.length} existing rows.`)
 await parallel([
   ...STRATEGIES.map(s => () =>
-    agent(searchContract(s), { label: `search:${s.key}`, phase: 'Search', agentType: 'general-purpose', model: MODEL_SEARCH })),
+    agent(searchContract(s) + ADDENDUM, { label: `search:${s.key}`, phase: 'Search', agentType: 'general-purpose', model: MODEL_SEARCH })),
   ...seedChunks.map((c, i) => () =>
-    agent(seedContract(c, i + 1), { label: `seeds:${i + 1}`, phase: 'Search', agentType: 'general-purpose', model: MODEL_SEARCH })),
+    agent(seedContract(c, i + 1) + ADDENDUM, { label: `seeds:${i + 1}`, phase: 'Search', agentType: 'general-purpose', model: MODEL_SEARCH })),
 ])
 
 phase('Consolidate')
-const consolidated = await agent(consolidateContract, {
+const consolidated = await agent(consolidateContract + ADDENDUM, {
   label: 'consolidate', phase: 'Consolidate', agentType: 'general-purpose', schema: QUEUE_SCHEMA, model: MODEL_CONSOLIDATE,
 })
 if (!consolidated) {
@@ -297,7 +299,7 @@ if (SEEDS.length) {
   const missing = SEEDS.filter(s => !have.has(s.seed_id))
   if (missing.length) {
     log(`Seed ledger is missing ${missing.length}/${SEEDS.length} seeds — running one repair agent.`)
-    const repaired = await agent(repairContract(missing), {
+    const repaired = await agent(repairContract(missing) + ADDENDUM, {
       label: 'consolidate:repair', phase: 'Consolidate', agentType: 'general-purpose', schema: QUEUE_SCHEMA, model: MODEL_CONSOLIDATE,
     })
     if (repaired) {
@@ -318,7 +320,7 @@ log(`${consolidated.queue.length} candidates queued for vetting (${consolidated.
 
 phase('Vet')
 const vetted = await parallel(consolidated.queue.map(q => () =>
-  agent(vetContract(q), { label: `vet:${q.slug}`, phase: 'Vet', agentType: 'general-purpose', model: MODEL_VET })
+  agent(vetContract(q) + ADDENDUM, { label: `vet:${q.slug}`, phase: 'Vet', agentType: 'general-purpose', model: MODEL_VET })
 ))
 const done = vetted.filter(Boolean).length
 log(`Vetting complete: ${done}/${consolidated.queue.length}. Shards in ${STAGING}/discovery/vetted/ — next: scripts/merge_discovery_shards.py`)
