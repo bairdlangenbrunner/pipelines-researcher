@@ -1,0 +1,41 @@
+don't forget a filter view :),,,,,,,,,,,,,,,,,,,,,,,,autofill,autofill,autofill,,,,,,,,,,,,,,,,,autofill,,,,,,,,,,,,,autofill,,,,autofill,autofill,autofill,,,,autofill,,,,,,,,autofill,autofill,,,,,,autofill,autofill,autofill,,,,autofill,autofill,,,,,,,,,,,,,,,"not used yet, experimental",autofill,autofill
+=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN(),=COLUMN()
+PipelineNetworkGrouping,AltPipelineNetworkGrouping,PipelineName,SegmentName,Wiki,ProjectID,Researcher,LastUpdated,OtherEnglishNames,OtherLanguagePrimaryPipelineName,OtherLanguageAlternativePipelineNames,OtherLanguageSegmentName,Fuel,Fuel [ref],PipelineType,PipelineType [ref],CountriesOrAreas,Status,Disrupted,Status [ref],AssociatedEthyleneCrackerRMI,ResearcherNotes,Background,Background [ref],Owner,Parent,OwnerEntityIDs,ProposalYear,ProposalMonth,Proposal [ref],ConstructionYear,ConstructionMonth,Construction [ref],StartYear1,StartMonth1,StartYear2,StartYear2Month,StartYear3,StartYear3Month,Start [ref],Delayed,DelayType,Delay [ref],StartYearEarliest,ShelvedYear,Shelved [ref],CancelledYear,CancelledMonth,Cancelled [ref],StopYear,StopMonth,Stop [ref],ShelvedCancelledType,Capacity,CapacityUnits,Capacity [ref],CapacityBOEd,LengthKnown,LengthKnownUnits,Length [ref],LengthKnownKm,LengthEstimateKm,LengthMergedKm,Diameter,DiameterUnits,Diameter [ref],DiameterInMm,FuelSource,FuelSource [ref],StartLocation,StartPrefecture/District,StartState/Province,StartCountryOrArea,StartLocation [ref],StartRegion,StartSubRegion,EndLocation,EndPrefecture/District,EndState/Province,EndCountryOrArea,EndLocation [ref],EndRegion,EndSubRegion,NumberOfCountries,Cost,CostUnits,Cost [ref],CostUSD,CostEuro,FIDStatus,FIDYear,FID [ref],Opposition,Opposition [ref],ESJNotes,EuropeTracker,PCI3,PCI4,PCI5,RouteType,RouteAccuracy,RouteNotes,Route [ref],AlternateRouteProjectIDs,CostUSDPerKm,CostEuroPerKm,OPEC/problems (for AL+NE)
+,,Tikhoretsk-Novorossiysk Oil Pipeline,4,https://www.gem.wiki/Tikhoretsk-Novorossiysk_Oil_Pipeline,P6165,AV,46050,,"Магистральный нефтепровод ""Тихорецк-Новороссийск-4""",,,oil,"https://www.korenovsk.ru/216401-2/, https://docs.cntd.ru/document/420273736?marker=7E60KE",transmission,"https://www.korenovsk.ru/216401-2/, https://docs.cntd.ru/document/420273736?marker=7E60KE",Russia,construction,False,"https://krymsk-region.ru/inflenta/soobshchenie-o-vozmozhnom-ustanovlenii-publichnogo-servituta/, https://www.korenovsk.ru/216401-2/, https://energomost.com/projects/tproduct/252180382-121456922781-smr-pri-stroitelstve-rekonstruktsii-i-te, https://energomost.com/news/tpost/5lnrx2oj71-uspeshno-zavershena-prokladka-3-go-podvo",,"NF 1/9/25: The Minenergo's document from 08.23.24 lists capacity as 23 mtpa. NF 2/5/24: The project was listed in the Minenergo's document dated 11/29/23 https://docs.cntd.ru/document/420273736?marker=7E60KE The document lists increase in capacity to 52 mtpa for all segments of the pipeline, which means that the capacity of this segment should be around",,,"=iferror(
+
+INDEX('Pipeline operators/owners'!$O$3:$O, MATCH(F4,'Pipeline operators/owners'!$F$3:$F,0),0),
+
+    ""unknown [unknown %]""
+    )","=iferror(
+
+INDEX('Owner/parent formatted'!$C$2:$C, MATCH(F4,'Owner/parent formatted'!$A$2:$A,0),0),
+
+    ""unknown [unknown %]""
+    )","=iferror(
+    INDEX('Owner/parent formatted'!$D$2:$D, MATCH(F4,'Owner/parent formatted'!$A$2:$A,0),0),
+    ""unknown""
+    )",,,,2023,,https://www.korenovsk.ru/216401-2/,2025,,,,,,https://energomost.com/chernomortransneft,yes,inferred,https://krymsk-region.ru/inflenta/soobshchenie-o-vozmozhnom-ustanovlenii-publichnogo-servituta/,"=if(
+min(AH4,AJ4,AL4)=0, ""--"",
+min(AH4,AJ4,AL4))",,,,,,,,,,23,mtpa,https://rulaws.ru/goverment/Rasporyazhenie-Pravitelstva-RF-ot-06.05.2015-N-816-r/,"=iferror(BB4 * vlookup(BC4, 'Capacity conversions - oil'!$B:$D, 3, false),
+""--"")",,,,"=if(BG4=""mi"",
+if(BF4<>"""",1.609344*BF4,BI4)
+,if(BF4<>"""",BF4,""--""))","=iferror(
+vlookup(F4,'Length estimates by pipeline'!A:B,2,FALSE),
+""--"")","=if(BI4=""--"",BJ4,BI4)","700, 800",mm,"https://www.korenovsk.ru/216401-2/, https://krymsk-region.ru/inflenta/soobshchenie-o-vozmozhnom-ustanovlenii-publichnogo-servituta/","=iferror(
+    if(regexmatch(BL4, "",""),""--"",
+        if(BM4=""in"",
+            if(BL4<>"""",25.4*BL4,BL4),
+            if(BL4<>"""",1*BL4,""--"")
+        )
+    )
+,""--"")",,,Tikhoretsk,,Krasnodar Krai,Russia,https://web.archive.org/web/20230727222959/https://rulaws.ru/goverment/Rasporyazhenie-Pravitelstva-RF-ot-06.05.2015-N-816-r/,"=iferror(
+index('Country dictionary'!$E$1:$E, match(BU4, 'Country dictionary'!$A$1:$A,0),0),
+""--"")","=iferror(
+index('Country dictionary'!$F$1:$F, match(BU4, 'Country dictionary'!$A$1:$A,0),0),
+""--"")",Novorossiysk,,Krasnodar Krai,Russia,https://web.archive.org/web/20230727222959/https://rulaws.ru/goverment/Rasporyazhenie-Pravitelstva-RF-ot-06.05.2015-N-816-r/,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CB4, 'Country dictionary'!$A$1:$A,0),0),
+""--"")","=iferror(
+index('Country dictionary'!$F$1:$F, match(CB4, 'Country dictionary'!$A$1:$A,0),0),
+""--"")","=len(Q4)-len(REGEXREPLACE(Q4,"","",""""))+1",,,,"=iferror(CG4 * vlookup(CH4,'Currency conversions'!$A$2:$D,3,FALSE),
+""--"")","=iferror(CG4 * vlookup(CH4,'Currency conversions'!$A$2:$D,4,FALSE),
+""--"")",,,,,,,,,,,Mapped route (at any accuracy),medium,"NF 2/2/24: Copied the route from Pipeline 3. The pipeline will connect to the Tikhoretsk-Novorossiysk 3 Oil Pipeline at the segment ""Linear Production and Dispatch Station Krymskaya - Grushovaya Industrial Park"" https://www.korenovsk.ru/216401-2/",https://docs.cntd.ru/document/420273736?marker=7E60KE,,"=iferror(CJ4/BI4,""--"")","=iferror(CK4/BI4,""--"")"
