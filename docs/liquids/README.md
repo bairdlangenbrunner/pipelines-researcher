@@ -36,8 +36,15 @@ The EIA gas pipeline projects workbook rule in `CLAUDE.md` is gas-only. Do not a
 - EIA refinery capacity and crude-movements-by-pipeline pages load. They are context for plausibility, not per-pipeline refs.
 - PHMSA hazardous-liquid annual data (local zip in `working_files/phmsa/`) is operator-level: miles by commodity, state, diameter and install decade. No pipeline names, so it cannot ref one pipeline's capacity, diameter or pressure. Use it to sanity-check state and operator totals.
 - Oil and Gas Watch pages read through `url_verifier` (200 on a real ref).
-- Texas RRC pipeline layer answers (layer 14, described as transmission only; check whether liquids lines appear before relying on it).
+- Texas RRC: layer 14 is gas only. Crude, NGL ("Highly Volatile Liquid"), refined products and CO2 are on layer 13 ("Pipelines"), service path `rrc_public/RRC_Public_Viewer_Srvs`. Query `where=SUBSYSTEM_NAME='<name>'` with `f=geojson&outSR=4326`, no auth, 1000 records per call. It gives operator, commodity, system and subsystem, diameter, T-4 permit, permit miles, interstate flag, status and county. It has no pressure or capacity (pilot 2026-12-11).
 - FERC oil pages: the guessed URLs 404. Find the Form 6 and tariff pages through FERC eLibrary or a search before citing; page 700 reports barrels and barrel-miles, an indirect throughput check and never a capacity.
+
+## Pilot results (2026-12-11, Permian Express and Delaware Express)
+
+- Productive: SEC filings (EDGAR full-text search `efts.sec.gov/LATEST/search-index`, read with `fetch.py --text`), the EIA pipeline projects workbook through a Wayback raw copy, FERC order PDFs, the RRC layer, Wayback copies of operator pages and press releases, company releases.
+- Pressure was not found for any of the six rows in tariffs, 10-Ks, EIA, FERC orders or the RRC layer. Expect `Pressure` to stay mostly blank; untried leads are T-4 and P-5 filings, PHMSA consent agreements and operator fact sheets.
+- Operator capacity statements are often system totals (Medallion 200,000 bpd covers the whole Delaware crude system, not the 61-mile mainline). Check the scope of every capacity figure.
+- Paywalled or bot-walled: RBN, PGJ and TankTerminals shells, marketscreener decks.
 
 ## Open items
 
