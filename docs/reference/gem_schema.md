@@ -12,7 +12,7 @@ engine in `../gem-db-ops` (`goit/pull.py`, `ggit/pull.py`).
 
 | Tab | Commodity | GID | Cols | Rows (approx) | Header row |
 |---|---|---|---|---|---|
-| GOIT (oil/NGL tracker) | crude oil + NGL | `456134080` | 107 | ~2,200 | index 2 |
+| GOIT (oil/NGL tracker) | crude oil + NGL | `456134080` | 110 | ~2,200 | index 2 |
 | GGIT (gas tracker) | gas | `1020144097` | ~140 | ~4,270 | index 2 |
 | Pipeline operators/owners | oil **and** gas | `1489950650` | 44 | ~6,466 | **index 1** |
 
@@ -160,7 +160,7 @@ Save Page Now instruction endpoint `web.archive.org/save/<url>` — see the Wayb
 Identity: `ProjectID`, `PipelineName`, `SegmentName`, `PipelineNetworkGrouping`,
 `OtherEnglishNames`, `Wiki`, `Researcher`, `LastUpdated`.
 Classification: `Fuel`, `PipelineType`, `CountriesOrAreas`, `Status`, `Disrupted`.
-Physical: `Diameter`, `LengthKnown`, `Capacity` (+ units + `[ref]` each).
+Physical: `Diameter`, `LengthKnown`, `Capacity`, `Pressure` (+ units + `[ref]` each). `Pressure`, `PressureUnits` and `Pressure [ref]` were inserted on the Oil/NGL tab 2026-12-11 (columns BE to BG, after `Capacity [ref]`), matching the Gas tab; the US oil sweep fills them where a source states a maximum operating pressure.
 Endpoints: `StartLocation` / `StartState/Province` / `StartCountryOrArea`,
 `EndLocation` / `EndState/Province` / `EndCountryOrArea` (+ `[ref]`).
 Country / territory / subdivision names (incl. occupied or disputed territory — Crimea and the

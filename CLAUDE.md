@@ -26,6 +26,7 @@ Where things live — **read on demand as the workflow dictates, not all at once
   `wiki_pages.md` (gem.wiki pages for new pipelines; the prep for data-team page generation is `wiki/`),
   `annual_update.md` (campaign recipe).
 - **Workflow recipes** (commands, in order): `docs/workflows.md`.
+- **Liquids (oil/NGL) guidance**: `docs/liquids/README.md` — terminology, source leads and the US update plan; gas-specific rules elsewhere do not apply to GOIT.
 - **Reference**: `docs/reference/` — `gem_schema.md`, `controlled_vocab.md`,
   `confidence_tiers.md`, `workbook_conventions.md`, `route_conventions.md`,
   `source_roster.md`, `owner_style.md` (how owner names are written); plus `docs/country_notes/`.
@@ -150,7 +151,7 @@ a gitignored `<snapshot>.colmap.json` (re-derive with `python3 ../gem-db-ops/gem
 --tracker goit|ggit`).
 If it fails on auth, ask Baird to run `gws-gem auth login` (needs a browser) — don't try it
 headlessly. Writes still require per-edit authorization and `gws-gem-write` (see Hard
-requirements). Tabs: Oil/NGL (107 cols, GID 456134080), Gas (134 cols, GID 1020144097),
+requirements). Tabs: Oil/NGL (110 cols, GID 456134080), Gas (134 cols, GID 1020144097),
 Pipeline operators/owners (44 cols, GID 1489950650) — the script pulls all three.
 
 **Header is at CSV row index 2 for the two tracker tabs**: `pd.read_csv(path, header=2, low_memory=False)`.
@@ -520,8 +521,7 @@ staged counts regenerate via `python scripts/staged_summary.py --country <C>
   2026-09-10: batch 5 -> slice 2 -> in-dev/status-review -> discovery -> maybe routes/recon.
   **Discovery's 219 new rows were APPENDED to the live sheet 2026-10-05** (P8091–P8309, gas + operators/owners
   tabs, `scripts/append_new_rows.py`, Baird-authorized; 96 monitor + 31 matched items still pending).
-  **OIL IS OUT OF SCOPE for this cycle** — don't fold it in or propose it; its two staged update
-  batches and the deepwater-export item just wait):** `docs/country_notes/united-states.md`.
+  **OIL WAS REOPENED 2026-12-11** — a separate US crude/NGL/refined-liquids update, guided by `docs/liquids/README.md`; gas sources and rules do not carry over to liquids):** `docs/country_notes/united-states.md`.
   Sliced, never whole-country; recon legs deliberately off (GulfPub has 10 US gas / 0 US oil
   features — nothing to diff).
 - **Pakistan (gas: first-ever full pass 2026-08-07 + SNGPL crosswalk 2026-08-10, staged not applied;

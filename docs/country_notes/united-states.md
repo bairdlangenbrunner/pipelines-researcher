@@ -155,10 +155,7 @@ Lake County — not Illinois), P1997 `Masschusetts`, P0380 `Teaxs` — carried a
    `Unavailable`) and reconciliation.
    **Transco route pass, APPLIED 2026-11-06** on Baird's authorization (`batches/united-states-gas/staging/route-creation-transco-20261106/`, `PROVENANCE.md` there has the method): 11 routeless Transco rows got routes and 2 bad routes were replaced (P2574, P2600), merged to the routes repo (`77d5d304`) and applied to the sheet route columns (backups `notes/sheet-write-2026-11-06-united-states-gas-transco-route-columns.csv` and `…-transco-replacements-route-replacements.csv`). Most loop rows were cut out of the OpenStreetMap Transco mainline and Leidy Line at FERC mileposts and checked against the EIA pipeline map. Still open: P8289, P8282, P8278 and P8283 (no mileposts found), the 5-mile Dillon pipe on P4382, junk features in the P0271 route, P8285's start and end states (the loops run Mississippi to Georgia), and the OpenStreetMap license question.
 
-**OIL IS OUT OF SCOPE for this whole cycle** (Baird 2026-09-10). The 448 GOIT US rows /
-6,140 units are not being worked, and neither are their legs. The two staged oil update
-batches (Delaware Express, Permian Express) stay staged. Do not fold oil into a US pass,
-and do not propose it as a next step.
+**Oil was out of scope from 2026-09-10 until 2026-12-11, when Baird reopened it** for a US crude, NGL and refined-liquids update (capacity, diameter, pressure, state endpoints, in-development status, routes, discovery) for an energy-systems modeling group; plan and terminology in `docs/liquids/README.md`. The 448 GOIT US rows are scoped there. The two staged oil update batches (Delaware Express, Permian Express) get folded in and checked against the new pass. Pressure columns were added to the Oil/NGL tab 2026-12-11.
 
 **Reconciliation is dead for the US on GulfPub** — the extract holds 10 US gas features
 and **0 US oil features**. There is nothing to diff. OSM is the opposite failure (62,221
