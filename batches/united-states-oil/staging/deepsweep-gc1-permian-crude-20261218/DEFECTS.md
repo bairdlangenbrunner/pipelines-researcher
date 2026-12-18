@@ -1,0 +1,1 @@
+- 2026-12-18: check_shard_coverage.py counted a "used" wiki citation as unaccounted when the record cites the copy it was read through (read_via), not the wiki-listed URL. P2645/P2646, Plains 2015 release read as its S3 PDF. Fixed the same day (read_via now counts).

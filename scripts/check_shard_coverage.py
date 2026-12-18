@@ -151,7 +151,9 @@ def check_wiki_reads(staging: Path, pid: str, shard: dict) -> tuple[list[dict], 
             if "fetch" not in tried or not ("wayback" in tried or "archive" in tried):
                 gaps.append({"cite": label, "why": f"{outcome} without the full ladder: `tried` must "
                              "show scripts/fetch.py AND a Wayback/archive lookup"})
-        elif outcome == "used" and not ({_norm_url(u) for u in g["urls"]} | {_norm_url(hit.get("url"))}) & cited:
+        elif outcome == "used" and not ({_norm_url(u) for u in g["urls"]} | {_norm_url(hit.get("url"))}
+                                        | ({_norm_url(hit["read_via"])} if hit.get("read_via") else set())) & cited:
+            # read_via counts: a page read through a copy is cited as that copy (CLAUDE.md, ref rechecks)
             gaps.append({"cite": label, "why": "marked used but no record carries it in proposed_refs"})
         if outcome in ("no_value", "not_this_row") and not str(hit.get("note") or "").strip():
             gaps.append({"cite": label, "why": f"{outcome} needs a note saying what the page does say"})

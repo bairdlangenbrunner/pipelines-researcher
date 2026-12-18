@@ -193,14 +193,22 @@ applied). See docs/workflows.md "Batch artifacts".
 - `deliverables/pipelines_batch_20260904_1355_ET_malaysia-gas_deepsweep.xlsx`
 - `archive/` — 1 superseded/applied file(s)
 
+## nigeria-gas
+
+- `staging/route-creation-akk-20261204` [route-creation] — rows=2 fills=0 updates=0 status-pending=0 refs(none) routes=2 new(none) decided 0a/0h/0r/0s of 2
+
 ## owners-style
 
 - `staging/formlookup-20261022` — no store — invisible to discovery
+- `staging/update-owner-export-20261124` [update] — rows=240 fills=0 updates=243 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 0
 - `staging/update-owner-style-20261022` [update] — rows=2594 fills=0 updates=3258 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 0
 - `staging/update-owner-style-20261022b` [update] — rows=95 fills=0 updates=104 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 0
 - `staging/update-owner-style-20261022c` [update] — rows=4 fills=0 updates=5 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 0
 - `staging/update-owner-style-20261022d` [update] — rows=489 fills=0 updates=568 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 0
 - `staging/update-owner-style-20261023e` [update] — rows=5 fills=0 updates=6 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 0
+- `staging/update-owner-style-20261123` [update] — rows=236 fills=0 updates=268 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 0
+- `staging/update-owner-style-20261124` [update] — rows=11 fills=0 updates=15 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 0
+- `staging/update-owner-style-20261124b` [update] — rows=4 fills=0 updates=5 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 0
 - `deliverables/pipelines_batch_20261022_1438_ET_owners-style_update.xlsx`
 - `archive/` — 3 superseded/applied file(s)
 
@@ -222,25 +230,25 @@ applied). See docs/workflows.md "Batch artifacts".
 ## russia-gas
 
 - `staging/append-new-rows-20261020` — no store — invisible to discovery
-- `staging/deepsweep-r1-fareast` — rows=32 fills=84 updates=0 status-pending=8 refs(REFS_ADDED=258, REF_BLOCKED=8, REF_UNSUPPORTED=10, REVERIFIED=22, UNRESOLVED=37) routes=0 new(none) decided 91a/0h/0r/1s of 380
-- `staging/deepsweep-r2-nw-operating` — rows=28 fills=75 updates=0 status-pending=1 refs(REFS_ADDED=224, REF_BLOCKED=11, REF_UNSUPPORTED=16, REVERIFIED=4, UNRESOLVED=28) routes=0 new(none) decided 132a/1h/1r/1s of 307
+- `staging/deepsweep-r1-fareast` — rows=32 fills=84 updates=0 status-pending=8 refs(REFS_ADDED=258, REF_BLOCKED=8, REF_UNSUPPORTED=10, REVERIFIED=22, UNRESOLVED=37) routes=0 new(none) decided 98a/0h/0r/6s of 380
+- `staging/deepsweep-r2-nw-operating` — rows=28 fills=75 updates=0 status-pending=1 refs(REFS_ADDED=224, REF_BLOCKED=11, REF_UNSUPPORTED=16, REVERIFIED=4, UNRESOLVED=28) routes=0 new(none) decided 146a/1h/1r/3s of 307
 - `staging/deepsweep-r3-nw-indev` — rows=27 fills=63 updates=0 status-pending=7 refs(REFS_ADDED=174, REF_BLOCKED=4, REF_UNSUPPORTED=1, REVERIFIED=2, UNRESOLVED=60) routes=0 new(none) decided 72a/0h/0r/0s of 247
-- `staging/deepsweep-r4a-urals-yanao` — rows=30 fills=13 updates=0 status-pending=1 refs(DEAD_LINK=2, REFS_ADDED=152, REF_UNSUPPORTED=5, REVERIFIED=2, UNRESOLVED=22) routes=0 new(none) decided 64a/0h/0r/0s of 168
+- `staging/deepsweep-r4a-urals-yanao` — rows=30 fills=13 updates=0 status-pending=1 refs(DEAD_LINK=2, REFS_ADDED=152, REF_UNSUPPORTED=5, REVERIFIED=2, UNRESOLVED=22) routes=0 new(none) decided 66a/0h/0r/0s of 168
 - `staging/deepsweep-r4b-urals-south` — rows=23 fills=7 updates=0 status-pending=1 refs(REFS_ADDED=112, REF_UNSUPPORTED=6, UNRESOLVED=38) routes=0 new(none) decided 54a/0h/0r/0s of 122
-- `staging/deepsweep-r5-volga` — rows=31 fills=21 updates=0 status-pending=0 refs(REFS_ADDED=215, REF_UNSUPPORTED=1, UNRESOLVED=59) routes=0 new(none) decided 137a/0h/0r/0s of 236
+- `staging/deepsweep-r5-volga` — rows=31 fills=21 updates=0 status-pending=0 refs(REFS_ADDED=215, REF_UNSUPPORTED=1, UNRESOLVED=59) routes=0 new(none) decided 142a/0h/0r/1s of 236
 - `staging/deepsweep-r6-siberia` — rows=32 fills=11 updates=0 status-pending=4 refs(DEAD_LINK=1, REFS_ADDED=78, REF_UNSUPPORTED=5, REVERIFIED=1, UNRESOLVED=95) routes=0 new(none) decided 36a/0h/0r/0s of 94
-- `staging/deepsweep-r7-central-south` — rows=49 fills=20 updates=0 status-pending=9 refs(REFS_ADDED=300, UNRESOLVED=107) routes=0 new(none) decided 168a/0h/0r/0s of 329
+- `staging/deepsweep-r7-central-south` — rows=49 fills=20 updates=0 status-pending=9 refs(REFS_ADDED=300, UNRESOLVED=107) routes=0 new(none) decided 174a/0h/0r/0s of 329
 - `staging/deepsweep-wiki-recovery-20261017` — rows=285 fills=67 updates=0 status-pending=5 refs(REFS_ADDED=687, REF_BLOCKED=85, UNRESOLVED=175) routes=0 new(none) decided 53a/0h/3r/0s of 760
-- `staging/discovery-d1-d4-merged-20260930` [update] — rows=5 fills=5 updates=0 status-pending=0 refs(none) routes=0 new(monitor=8) decided 0a/0h/0r/0s of 21
+- `staging/discovery-d1-d4-merged-20260930` [update] — rows=5 fills=5 updates=0 status-pending=0 refs(none) routes=0 new(monitor=8) decided 2a/0h/0r/0s of 21
 - `staging/discovery-d1-fareast-20260930` — no store — invisible to discovery
 - `staging/discovery-d2-siberian-20260930` — no store — invisible to discovery
 - `staging/discovery-d3-ural-20260930` — no store — invisible to discovery
 - `staging/discovery-d4-northwest-20260930` — no store — invisible to discovery
-- `staging/discovery-d5-d6-merged-20260930` [update] — rows=5 fills=5 updates=0 status-pending=0 refs(none) routes=0 new(matched_existing=1, monitor=15) decided 0a/0h/0r/0s of 31
+- `staging/discovery-d5-d6-merged-20260930` [update] — rows=5 fills=5 updates=0 status-pending=0 refs(none) routes=0 new(matched_existing=1, monitor=15) decided 1a/0h/0r/0s of 31
 - `staging/discovery-d5-volga-central-20260930` — no store — invisible to discovery
 - `staging/discovery-d6-south-caucasus-20260930` — no store — invisible to discovery
 - `staging/discovery-seeds-20260930` — no store — invisible to discovery
-- `staging/discovery-seeds-rerun-d2-d4-d5-20261001` [update] — rows=6 fills=6 updates=0 status-pending=0 refs(none) routes=0 new(monitor=34) decided 0a/0h/0r/0s of 11
+- `staging/discovery-seeds-rerun-d2-d4-d5-20261001` [update] — rows=6 fills=6 updates=0 status-pending=0 refs(none) routes=0 new(monitor=34) decided 2a/0h/0r/0s of 11
 - `staging/recon-gulfpub-20260914` — recon inputs
 - `staging/scoping-20260914` — no store — invisible to discovery
 - `staging/state-audit-20260914` — no store — invisible to discovery
@@ -287,8 +295,8 @@ applied). See docs/workflows.md "Batch artifacts".
 
 ## ukraine-gas
 
-- `staging/deepsweep-20261002` — rows=47 fills=38 updates=0 status-pending=0 refs(REFS_ADDED=277, UNRESOLVED=90) routes=0 new(none) decided 175a/0h/0r/0s of 315
-- `staging/discovery-20261002` [update] — rows=3 fills=3 updates=0 status-pending=0 refs(none) routes=0 new(monitor=24, new_row=2) decided 2a/0h/0r/0s of 5
+- `staging/deepsweep-20261002` — rows=47 fills=38 updates=0 status-pending=0 refs(REFS_ADDED=277, UNRESOLVED=90) routes=0 new(none) decided 190a/0h/0r/0s of 315
+- `staging/discovery-20261002` [update] — rows=3 fills=3 updates=0 status-pending=0 refs(none) routes=0 new(monitor=24, new_row=2) decided 3a/0h/0r/0s of 5
 - `staging/recon-gulfpub-20260812` — recon inputs
 - `staging/recon-osm-20260812` — recon inputs
 - `deliverables/pipelines_batch_20260812_1409_ET_ukraine-gas_reconciliation-gulfpub.xlsx`
@@ -306,20 +314,21 @@ applied). See docs/workflows.md "Batch artifacts".
 
 - `staging/append-new-rows-20261018` — no store — invisible to discovery
 - `staging/append-new-rows-20261104` — no store — invisible to discovery
+- `staging/append-new-rows-20261130` — no store — invisible to discovery
 - `staging/deepsweep-aged-proposed-20261016` — no store — invisible to discovery
-- `staging/deepsweep-appalachian-operating` — rows=46 fills=146 updates=0 status-pending=0 refs(REFS_ADDED=336, REVERIFIED=3, UNRESOLVED=74) routes=0 new(none) decided 2a/0h/4r/0s of 485
-- `staging/deepsweep-gulf-operating` — rows=50 fills=166 updates=0 status-pending=0 refs(REFS_ADDED=350, REF_UNSUPPORTED=3, REVERIFIED=5, UNRESOLVED=84) routes=0 new(none) decided 2a/0h/3r/0s of 523
-- `staging/deepsweep-remainder` — rows=45 fills=200 updates=0 status-pending=10 refs(REFS_ADDED=279, UNRESOLVED=114) routes=0 new(none) decided 6a/0h/0r/0s of 489
-- `staging/deepsweep-s2-appalachian-indev` — rows=46 fills=145 updates=0 status-pending=25 refs(REFS_ADDED=338, REF_UNSUPPORTED=10, REVERIFIED=27, UNRESOLVED=60) routes=0 new(none) decided 8a/0h/0r/0s of 540
-- `staging/deepsweep-s2-gulf-indev` — rows=44 fills=172 updates=0 status-pending=25 refs(DEAD_LINK=5, REFS_ADDED=356, REF_BLOCKED=5, REF_UNSUPPORTED=12, REVERIFIED=34, UNRESOLVED=36) routes=0 new(none) decided 13a/0h/0r/0s of 587
-- `staging/deepsweep-s2-gulf-se-operating` — rows=41 fills=120 updates=0 status-pending=8 refs(DEAD_LINK=1, REFS_ADDED=318, REF_BLOCKED=1, REF_UNSUPPORTED=4, REVERIFIED=11, UNRESOLVED=48) routes=0 new(none) decided 2a/0h/0r/0s of 465
-- `staging/deepsweep-s2-northeast-alaska` — rows=42 fills=149 updates=0 status-pending=1 refs(DEAD_LINK=2, REFS_ADDED=327, REF_BLOCKED=9, REF_UNSUPPORTED=9, REVERIFIED=18, UNRESOLVED=55) routes=0 new(none) decided 1a/0h/0r/0s of 503
-- `staging/deepsweep-s2-tx-indev` — rows=40 fills=45 updates=0 status-pending=20 refs(DEAD_LINK=1, REFS_ADDED=342, REF_BLOCKED=2, REF_UNSUPPORTED=6, REVERIFIED=12, UNRESOLVED=69) routes=0 new(none) decided 3a/0h/0r/0s of 424
-- `staging/deepsweep-s2-tx-midcon-operating` — rows=41 fills=94 updates=0 status-pending=4 refs(REFS_ADDED=278, REF_BLOCKED=3, REF_UNSUPPORTED=4, REVERIFIED=19, UNRESOLVED=70) routes=0 new(none) decided 0a/0h/2r/0s of 415
-- `staging/deepsweep-s2-west` — rows=42 fills=140 updates=0 status-pending=8 refs(REFS_ADDED=337, REF_BLOCKED=3, REF_UNSUPPORTED=6, REVERIFIED=25, UNRESOLVED=23) routes=0 new(none) decided 6a/0h/0r/0s of 514
-- `staging/deepsweep-tx-operating` — rows=45 fills=24 updates=0 status-pending=0 refs(REFS_ADDED=337, REVERIFIED=1, UNRESOLVED=42) routes=0 new(none) decided 1a/1h/1r/0s of 362
-- `staging/deepsweep-west-operating` — rows=46 fills=168 updates=0 status-pending=0 refs(REFS_ADDED=301, UNRESOLVED=95) routes=0 new(none) decided 0a/0h/0r/0s of 469
-- `staging/discovery-appalachian-se-20261002` [update] — rows=6 fills=6 updates=0 status-pending=0 refs(none) routes=0 new(monitor=28) decided 0a/0h/0r/0s of 51
+- `staging/deepsweep-appalachian-operating` — rows=46 fills=146 updates=0 status-pending=0 refs(REFS_ADDED=336, REVERIFIED=3, UNRESOLVED=74) routes=0 new(none) decided 11a/0h/4r/0s of 485
+- `staging/deepsweep-gulf-operating` — rows=50 fills=166 updates=0 status-pending=0 refs(REFS_ADDED=350, REF_UNSUPPORTED=3, REVERIFIED=5, UNRESOLVED=84) routes=0 new(none) decided 10a/0h/3r/0s of 523
+- `staging/deepsweep-remainder` — rows=45 fills=200 updates=0 status-pending=10 refs(REFS_ADDED=279, UNRESOLVED=114) routes=0 new(none) decided 38a/0h/0r/0s of 489
+- `staging/deepsweep-s2-appalachian-indev` — rows=46 fills=145 updates=0 status-pending=25 refs(REFS_ADDED=338, REF_UNSUPPORTED=10, REVERIFIED=27, UNRESOLVED=60) routes=0 new(none) decided 22a/0h/0r/0s of 540
+- `staging/deepsweep-s2-gulf-indev` — rows=44 fills=172 updates=0 status-pending=25 refs(DEAD_LINK=5, REFS_ADDED=356, REF_BLOCKED=5, REF_UNSUPPORTED=12, REVERIFIED=34, UNRESOLVED=36) routes=0 new(none) decided 28a/0h/0r/0s of 587
+- `staging/deepsweep-s2-gulf-se-operating` — rows=41 fills=120 updates=0 status-pending=8 refs(DEAD_LINK=1, REFS_ADDED=318, REF_BLOCKED=1, REF_UNSUPPORTED=4, REVERIFIED=11, UNRESOLVED=48) routes=0 new(none) decided 17a/0h/0r/0s of 465
+- `staging/deepsweep-s2-northeast-alaska` — rows=42 fills=149 updates=0 status-pending=1 refs(DEAD_LINK=2, REFS_ADDED=327, REF_BLOCKED=9, REF_UNSUPPORTED=9, REVERIFIED=18, UNRESOLVED=55) routes=0 new(none) decided 15a/0h/0r/0s of 503
+- `staging/deepsweep-s2-tx-indev` — rows=40 fills=45 updates=0 status-pending=20 refs(DEAD_LINK=1, REFS_ADDED=342, REF_BLOCKED=2, REF_UNSUPPORTED=6, REVERIFIED=12, UNRESOLVED=69) routes=0 new(none) decided 10a/0h/0r/0s of 424
+- `staging/deepsweep-s2-tx-midcon-operating` — rows=41 fills=94 updates=0 status-pending=4 refs(REFS_ADDED=278, REF_BLOCKED=3, REF_UNSUPPORTED=4, REVERIFIED=19, UNRESOLVED=70) routes=0 new(none) decided 6a/0h/2r/0s of 415
+- `staging/deepsweep-s2-west` — rows=42 fills=140 updates=0 status-pending=8 refs(REFS_ADDED=337, REF_BLOCKED=3, REF_UNSUPPORTED=6, REVERIFIED=25, UNRESOLVED=23) routes=0 new(none) decided 11a/0h/0r/0s of 514
+- `staging/deepsweep-tx-operating` — rows=45 fills=24 updates=0 status-pending=0 refs(REFS_ADDED=337, REVERIFIED=1, UNRESOLVED=42) routes=0 new(none) decided 3a/1h/1r/0s of 362
+- `staging/deepsweep-west-operating` — rows=46 fills=168 updates=0 status-pending=0 refs(REFS_ADDED=301, UNRESOLVED=95) routes=0 new(none) decided 16a/0h/0r/0s of 469
+- `staging/discovery-appalachian-se-20261002` [update] — rows=6 fills=6 updates=0 status-pending=0 refs(none) routes=0 new(monitor=28) decided 2a/0h/0r/0s of 51
 - `staging/discovery-datacenter-appalachian-se-20261016` [update] — rows=1 fills=1 updates=0 status-pending=0 refs(none) routes=0 new(monitor=39) decided 0a/0h/0r/0s of 7
 - `staging/discovery-datacenter-appalachian-se-retry2-20261016` — rows=0 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(monitor=39) decided —
 - `staging/discovery-datacenter-appalachian-se-retry3-20261016` — rows=0 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(matched_existing=1, monitor=17) decided —
@@ -354,13 +363,15 @@ applied). See docs/workflows.md "Batch artifacts".
 - `staging/discovery-datacenter-west-ne-ak-retry3b-20261016` — no store — invisible to discovery
 - `staging/discovery-datacenter-west-ne-ak-retry4-20261016` — rows=0 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(monitor=9) decided 0a/0h/0r/0s of 1
 - `staging/discovery-fsc-laterals-20261105` — rows=0 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(none) decided —
-- `staging/discovery-gulf-20261002` [update] — rows=6 fills=6 updates=0 status-pending=0 refs(none) routes=0 new(monitor=18) decided 0a/0h/0r/0s of 43
+- `staging/discovery-gulf-20261002` [update] — rows=6 fills=6 updates=0 status-pending=0 refs(none) routes=0 new(monitor=18) decided 4a/0h/0r/0s of 43
 - `staging/discovery-header-improvement-20261107` — rows=0 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(none) decided —
-- `staging/discovery-midcon-north-20261002` [update] — rows=4 fills=4 updates=0 status-pending=0 refs(none) routes=0 new(monitor=15) decided 0a/0h/0r/0s of 41
+- `staging/discovery-midcon-north-20261002` [update] — rows=4 fills=4 updates=0 status-pending=0 refs(none) routes=0 new(monitor=15) decided 1a/0h/0r/0s of 41
 - `staging/discovery-seeds-20261002` — no store — invisible to discovery
+- `staging/discovery-silver-spur-20261130` — rows=0 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(none) decided —
 - `staging/discovery-southeast-connector-20261104` — rows=0 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(none) decided —
-- `staging/discovery-tx-permian-20261002` [update] — rows=3 fills=3 updates=0 status-pending=0 refs(none) routes=0 new(monitor=17) decided 0a/0h/0r/0s of 44
-- `staging/discovery-west-ne-ak-20261002` [update] — rows=10 fills=10 updates=0 status-pending=0 refs(none) routes=0 new(monitor=18) decided 1a/0h/0r/0s of 71
+- `staging/discovery-springerville-20261216` — rows=0 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(new_row=1) decided —
+- `staging/discovery-tx-permian-20261002` [update] — rows=3 fills=3 updates=0 status-pending=0 refs(none) routes=0 new(monitor=17) decided 1a/0h/0r/0s of 44
+- `staging/discovery-west-ne-ak-20261002` [update] — rows=10 fills=10 updates=0 status-pending=0 refs(none) routes=0 new(monitor=18) decided 4a/0h/0r/0s of 71
 - `staging/eia-crosswalk-20260910` — no store — invisible to discovery
 - `staging/qc` [assembled packet: handoff] — rows=526 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 0
 - `staging/recovery-20260909` — no store — invisible to discovery
@@ -373,6 +384,7 @@ applied). See docs/workflows.md "Batch artifacts".
 - `staging/route-creation-p7833-20261103` [route-creation] — rows=1 fills=0 updates=0 status-pending=0 refs(none) routes=1 new(none) decided 0a/0h/0r/0s of 1
 - `staging/route-creation-p8318-20261020` [route-creation] — rows=1 fills=0 updates=0 status-pending=0 refs(none) routes=1 new(none) decided 0a/0h/0r/0s of 1
 - `staging/route-creation-p8327-20261020` [route-creation] — rows=1 fills=0 updates=0 status-pending=0 refs(none) routes=1 new(none) decided 1a/0h/0r/0s of 1
+- `staging/route-creation-p8381-20261130` [route-creation] — rows=1 fills=0 updates=0 status-pending=0 refs(none) routes=1 new(none) decided —
 - `staging/route-creation-palo-duro-20261017` [route-creation] — rows=2 fills=0 updates=0 status-pending=0 refs(none) routes=2 new(none) decided 2a/0h/0r/0s of 2
 - `staging/route-creation-transco-20261106` [route-creation] — rows=13 fills=0 updates=0 status-pending=0 refs(none) routes=13 new(none) decided 13a/0h/0r/0s of 13
 - `staging/route-creation-vng-hip-20261107` [route-creation] — rows=2 fills=0 updates=0 status-pending=0 refs(none) routes=2 new(none) decided 0a/0h/0r/0s of 2
@@ -380,26 +392,30 @@ applied). See docs/workflows.md "Batch artifacts".
 - `staging/route-merge-p7853-20261106` — no store — invisible to discovery
 - `staging/state-audit-20260904` — no store — invisible to discovery
 - `staging/state-audit-20260910` — no store — invisible to discovery
+- `staging/update-columbia-gulf-timeline-20261110` [update] — rows=4 fills=12 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 12
 - `staging/update-datacenter-tags-20261016` [update] — rows=10 fills=10 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 10
 - `staging/update-datacenter-tags-loose-20261016` [update] — rows=17 fills=17 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 17
 - `staging/update-datacenter-tags-powerplant-20261019` [update] — rows=11 fills=11 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 11
-- `staging/update-dormancy-fixes-20261108` [update] — rows=2 fills=4 updates=0 status-pending=1 refs(none) routes=0 new(none) decided —
+- `staging/update-dormancy-fixes-20261108` [update] — rows=2 fills=4 updates=0 status-pending=1 refs(none) routes=0 new(none) decided 2a/0h/0r/0s of 5
 - `staging/update-followups-20261014` [update] — rows=6 fills=6 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 6
-- `staging/update-km-to-mi-20261009` [update] — rows=7 fills=7 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 7
+- `staging/update-km-to-mi-20261009` [update] — rows=7 fills=7 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 2a/0h/0r/0s of 7
 - `staging/update-km-to-mi-20261106` [update] — rows=101 fills=101 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 2a/0h/0r/0s of 101
+- `staging/update-lng-tags-20261117` [update] — rows=135 fills=135 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 1a/0h/0r/0s of 135
 - `staging/update-nextera-20261105` [update] — rows=3 fills=1 updates=0 status-pending=0 refs(REFS_ADDED=3, REF_UNSUPPORTED=2) routes=0 new(none) decided 0a/0h/0r/0s of 4
 - `staging/update-owner-parents-20261020` [update] — rows=24 fills=37 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 37
-- `staging/update-p2607-p0145-20261106` [update] — rows=2 fills=5 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 1a/0h/0r/0s of 5
+- `staging/update-p2607-p0145-20261106` [update] — rows=2 fills=5 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 5
 - `staging/update-p5905-proposal-20261008` [update] — rows=1 fills=1 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 1
 - `staging/update-p7814-parent-20261008` [update] — rows=1 fills=5 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 5
 - `staging/update-p7833-south-mississippi-20261102` [update] — rows=1 fills=8 updates=0 status-pending=0 refs(REFS_ADDED=1) routes=0 new(none) decided 0a/0h/0r/0s of 9
 - `staging/update-p7833-south-mississippi-notice-20261103` [update] — rows=1 fills=0 updates=0 status-pending=0 refs(REFS_ADDED=5) routes=0 new(none) decided 0a/0h/0r/0s of 5
 - `staging/update-p8327-cancelled-20261020` [update] — rows=1 fills=3 updates=0 status-pending=1 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 4
+- `staging/update-p8381-datacenter-20261130` [update] — rows=1 fills=1 updates=0 status-pending=0 refs(none) routes=0 new(none) decided —
 - `staging/update-palo-duro-20261017` [update] — rows=2 fills=14 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 15
 - `staging/update-rex-owners-20261008` [update] — rows=5 fills=5 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 5
 - `staging/update-stale-lines-20261014` [update] — rows=3 fills=6 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 6
 - `staging/update-state-fixes-20261014` [update] — rows=20 fills=20 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 5a/0h/0r/0s of 20
 - `staging/update-transco-owners-20261107` [update] — rows=2 fills=1 updates=0 status-pending=0 refs(REFS_ADDED=1) routes=0 new(none) decided 0a/0h/0r/0s of 2
+- `staging/update-transwestern-dsw-20261216` [update] — rows=1 fills=3 updates=0 status-pending=0 refs(none) routes=0 new(none) decided —
 - `staging/update-vng-interconnect-merge-20261107` [update] — rows=2 fills=5 updates=0 status-pending=0 refs(REFS_ADDED=1) routes=0 new(none) decided 0a/0h/0r/0s of 6
 - `deliverables/US_gas_datacenter_monitor_2026-10-18.xlsx`
 - `deliverables/US_gas_datacenter_monitor_2026-10-18_watch.csv`
@@ -456,12 +472,17 @@ applied). See docs/workflows.md "Batch artifacts".
 - `deliverables/pipelines_batch_20261105_1459_ET_united-states-gas_discovery-fsc-laterals.xlsx`
 - `deliverables/pipelines_batch_20261106_1151_ET_united-states-gas_route-creation-mep-gulfsouth.xlsx`
 - `deliverables/pipelines_batch_20261106_1721_ET_united-states-gas_route-creation-transco.xlsx`
+- `deliverables/pipelines_batch_20261117_1205_ET_united-states-gas_lng-tags.xlsx`
+- `deliverables/pipelines_batch_20261130_1329_ET_united-states-gas_route-creation-p8381.xlsx`
 - `archive/` — 55 superseded/applied file(s)
 
 ## united-states-oil
 
+- `staging/deepsweep-gc1-permian-crude-20261218` — rows=46 fills=54 updates=0 status-pending=0 refs(REFS_ADDED=311, REVERIFIED=3, UNRESOLVED=67) routes=0 new(none) decided —
 - `staging/update-delaware-express` [update] — rows=2 fills=0 updates=33 status-pending=0 refs(none) routes=0 new(none) decided —
+- `staging/update-liquids-pilot-20261211` [update] — rows=2 fills=1 updates=0 status-pending=0 refs(REFS_ADDED=2, REF_UNSUPPORTED=2) routes=0 new(none) decided —
 - `staging/update-permian-express` [update] — rows=4 fills=0 updates=20 status-pending=0 refs(none) routes=0 new(none) decided —
+- `deliverables/pipelines_batch_20261218_1245_ET_united-states-oil-gc1_deepsweep.xlsx`
 
 ## uzbekistan-gas
 
