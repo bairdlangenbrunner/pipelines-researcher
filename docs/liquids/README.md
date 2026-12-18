@@ -48,5 +48,7 @@ The EIA gas pipeline projects workbook rule in `CLAUDE.md` is gas-only. Do not a
 
 ## Open items
 
+- **Follow-up email owed to the modeling group (reminder set 2026-12-18).** The group is at the National Laboratory of the Rockies (formerly NREL), building the FINITO model; their ask (crude and non-HVL refined products, so NGL comes last; state-to-state capacities; expansion cost functions) is in the Gmail thread "Introduction - Austin Puckett & Shane Weisberg". Baird asked to be reminded to draft a short note on what is being worked on and when to expect it. Draft only when Baird asks, as a Gmail draft for Baird to send.
+- **Slices.** Crude and refined products only, about 341 US rows; Gulf Coast states 175 (145 operating or in development), Midwest 115, Rockies 38, West 23, East 8. Slice 1 (2026-12-18): 46 Permian and Gulf Coast crude rows from Plains, Energy Transfer, Enterprise and Seaway, `batches/united-states-oil/staging/deepsweep-gc1-permian-crude-20261218/`, lean pass owing Capacity and Diameter fills.
 - Pilot on the two staged batches (Permian Express, Delaware Express) to see what capacity, diameter and pressure the operator pages, tariffs and trade press give.
 - Estimated capacity from diameter, pressure and length is staged as `inferred` with the arithmetic in the notes, never as a sourced value. Awaiting Baird's call.
