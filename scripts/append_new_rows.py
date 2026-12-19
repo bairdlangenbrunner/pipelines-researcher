@@ -245,7 +245,7 @@ def tracker_cells(c, header, unmapped):
         urls = dedup(urls if isinstance(urls, list) else [urls])
         if not urls:
             continue
-        target = REF_ALIAS.get(rc, rc)
+        target = rc if rc in header else REF_ALIAS.get(rc, rc)   # oil tab has StartLocation [ref]
         if not target.endswith(" [ref]"):
             target += " [ref]"
         if target in OWNER_REF_KEYS:

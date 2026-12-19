@@ -112,7 +112,9 @@ def _new_rows_view(wb, title, header, rows):
             urls = [u for u in (urls if isinstance(urls, list) else [urls]) if _nonempty(u)]
             if not urls:
                 continue
-            target = REF_ALIAS.get(rc, rc)
+            # a key that already names a real column (the oil tab has StartLocation [ref]) stays;
+            # only a key the tab lacks is folded onto its alias (the gas tab's Location [ref])
+            target = rc if rc in col_of else REF_ALIAS.get(rc, rc)
             # a ref key MUST name a [ref] column; a bare value-column name (e.g. a
             # mis-keyed "Owner") is coerced so it can never be written into that value cell.
             if not target.endswith(" [ref]"):

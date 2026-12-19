@@ -409,7 +409,7 @@ applied). See docs/workflows.md "Batch artifacts".
 - `staging/update-p7833-south-mississippi-20261102` [update] — rows=1 fills=8 updates=0 status-pending=0 refs(REFS_ADDED=1) routes=0 new(none) decided 0a/0h/0r/0s of 9
 - `staging/update-p7833-south-mississippi-notice-20261103` [update] — rows=1 fills=0 updates=0 status-pending=0 refs(REFS_ADDED=5) routes=0 new(none) decided 0a/0h/0r/0s of 5
 - `staging/update-p8327-cancelled-20261020` [update] — rows=1 fills=3 updates=0 status-pending=1 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 4
-- `staging/update-p8381-datacenter-20261130` [update] — rows=1 fills=1 updates=0 status-pending=0 refs(none) routes=0 new(none) decided —
+- `staging/update-p8381-datacenter-20261130` [update] — rows=1 fills=1 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 1
 - `staging/update-palo-duro-20261017` [update] — rows=2 fills=14 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 15
 - `staging/update-rex-owners-20261008` [update] — rows=5 fills=5 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 5
 - `staging/update-stale-lines-20261014` [update] — rows=3 fills=6 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 6
@@ -478,11 +478,14 @@ applied). See docs/workflows.md "Batch artifacts".
 
 ## united-states-oil
 
-- `staging/deepsweep-gc1-permian-crude-20261218` — rows=46 fills=54 updates=0 status-pending=0 refs(REFS_ADDED=311, REVERIFIED=3, UNRESOLVED=67) routes=0 new(none) decided —
+- `staging/deepsweep-gc1-permian-crude-20261218` — rows=46 fills=54 updates=0 status-pending=0 refs(REFS_ADDED=311, REVERIFIED=3, UNRESOLVED=67) routes=0 new(none) decided 0a/0h/0r/0s of 368
+- `staging/discovery-buckeye-20261218` — rows=0 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(new_row=8) decided —
+- `staging/route-creation-buckeye-20261219` [route-creation] — rows=8 fills=0 updates=0 status-pending=0 refs(none) routes=8 new(none) decided —
 - `staging/update-delaware-express` [update] — rows=2 fills=0 updates=33 status-pending=0 refs(none) routes=0 new(none) decided —
-- `staging/update-liquids-pilot-20261211` [update] — rows=2 fills=1 updates=0 status-pending=0 refs(REFS_ADDED=2, REF_UNSUPPORTED=2) routes=0 new(none) decided —
+- `staging/update-liquids-pilot-20261211` [update] — rows=2 fills=1 updates=0 status-pending=0 refs(REFS_ADDED=2, REF_UNSUPPORTED=2) routes=0 new(none) decided 0a/0h/0r/0s of 3
 - `staging/update-permian-express` [update] — rows=4 fills=0 updates=20 status-pending=0 refs(none) routes=0 new(none) decided —
 - `deliverables/pipelines_batch_20261218_1245_ET_united-states-oil-gc1_deepsweep.xlsx`
+- `deliverables/pipelines_batch_20261218_2004_ET_united-states-oil-buckeye_discovery.xlsx`
 
 ## uzbekistan-gas
 
