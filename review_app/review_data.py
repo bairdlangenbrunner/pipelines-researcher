@@ -1174,17 +1174,26 @@ def _norm(v):
 
 def _existing_by_name(snap, name, rec):
     """Sheet rows already carrying a new-pipeline candidate's name (PipelineName or an other
-    English name), as [{pid, name, wiki, sheet_row}] so the card can link the existing pipeline
-    and its wiki page. The candidate's own Wiki value (if it staged one) is returned as `wiki_staged`."""
-    want = {_norm(name), _norm((rec.get("values") or {}).get("PipelineName"))} - {""}
+    English name), as [{pid, name, segment, same_segment, wiki, sheet_row}] so the card can link the
+    existing pipeline and its wiki page. `same_segment` is False only when the candidate names a
+    segment and the sheet row carries a different one: a new segment of a pipeline already on the
+    sheet lists its siblings, which are not duplicates (Transwestern / Springerville Lateral,
+    2026-12-19). The candidate's own Wiki value (if it staged one) is returned as `wiki_staged`."""
+    vals = rec.get("values") or {}
+    want = {_norm(name), _norm(vals.get("PipelineName"))} - {""}
+    seg = _norm(vals.get("SegmentName"))
     found, seen = [], set()
     for sr, row in snap.rows:
         pid = row.get("ProjectID", "").strip()
         names = {_norm(row.get("PipelineName"))} | {_norm(x) for x in str(row.get("OtherEnglishNames") or "").split(",")}
         if pid and pid not in seen and want & (names - {""}):
             seen.add(pid)
-            found.append({"pid": pid, "name": row.get("PipelineName", ""), "wiki": row.get("Wiki", ""), "sheet_row": sr})
-    return {"matches": found, "wiki_staged": str((rec.get("values") or {}).get("Wiki") or "")}
+            rseg = str(row.get("SegmentName") or "").strip()
+            found.append({"pid": pid, "name": row.get("PipelineName", ""), "segment": rseg,
+                          "same_segment": not seg or _norm(rseg) == seg,
+                          "wiki": row.get("Wiki", ""), "sheet_row": sr})
+    return {"matches": found, "segment": str(vals.get("SegmentName") or "").strip(),
+            "wiki_staged": str(vals.get("Wiki") or "")}
 
 
 def _fold_status_covers(lines, recs, stats):
