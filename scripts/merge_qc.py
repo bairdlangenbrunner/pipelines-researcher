@@ -122,6 +122,8 @@ def independence_qc(refs, tier, independent, notes, high_min=1):
 
     Returns (tier, independent, notes).
     """
+    if isinstance(refs, dict):   # {ref column: [urls]}: iterating it gave column names, so every high new row read "0 publishers" (2026-12-18)
+        refs = [u for us in refs.values() for u in (us if isinstance(us, list) else [us])]
     hosts = {h for h in (publisher_key(u) for u in (refs or [])) if h}
     n, nh = len(refs or []), len(hosts)
     msgs = []

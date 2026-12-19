@@ -69,8 +69,8 @@ def main():
         for col, val in bad_cost_units(values).items():
             print(f"  WARN {os.path.basename(p)}: {col}={val!r} — units must be a bare "
                   "currency code; put the magnitude in the cost number (fix the shard)")
-        d_tier, d_indep, notes = independence_qc(
-            refs, d.get("tier", ""), d.get("independent", False), notes)
+        d_tier, d_indep, notes = independence_qc(   # the URLs, not the {ref column: urls} dict (2026-12-18)
+            [u for us in refs.values() for u in us], d.get("tier", ""), d.get("independent", False), notes)
         candidates.append({
             "slug": d.get("slug", os.path.basename(p)[:-5]), "class": cls,
             "name": d.get("name", ""), "matched_project_id": d.get("matched_project_id", ""),
