@@ -79,7 +79,7 @@ def counted(rows):
     """The rows that count as segments. A SYSTEM/NETWORK INFO row restates its whole pipeline, so beside that pipeline's
     own segments it would count the length twice (China–Russia East, P4482, 2026-11-13); alone it is the segment."""
     n = collections.Counter(r["PipelineName"] for r in rows)
-    return [r for r in rows if not (r["SegmentName"].strip().upper().startswith("SYSTEM/NETWORK") and n[r["PipelineName"]] > 1)]
+    return [r for r in rows if not (B.is_system_row(r["SegmentName"]) and n[r["PipelineName"]] > 1)]
 
 
 def mix(pg, rows):
@@ -125,7 +125,7 @@ def local_name(s, page, rows):
     every row agrees on, else none. Never another page's lead (the Guangdong-Fujian connector's Wiki cell points at the
     Fujian page, whose name it took) and never one segment's name for the whole pipeline (陕京4线, 中亚管线A)."""
     v = lambda r: r["OtherLanguagePrimaryPipelineName"].strip()
-    whole = [v(r) for r in rows if (not r["SegmentName"].strip() or r["SegmentName"].strip().upper().startswith("SYSTEM/NETWORK")) and v(r)]
+    whole = [v(r) for r in rows if (not r["SegmentName"].strip() or B.is_system_row(r["SegmentName"])) and v(r)]
     vals = {v(r) for r in rows if v(r)}   # a blank row is no disagreement (West-East 3, P6019)
     name = whole[0] if whole else vals.pop() if len(vals) == 1 else ""
     # a cell with unbalanced brackets is broken text on the sheet (Power of Siberia 2), not a name to publish

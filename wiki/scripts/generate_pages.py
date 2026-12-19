@@ -258,7 +258,7 @@ def location_phrase(rows):
             if a and a == z:
                 return f"in {a}, {country_name(cs[0])}"
         return f"in {country_name(cs[0])}"
-    whole = [r for r in rows if not r["SegmentName"].strip() or r["SegmentName"].upper().startswith("SYSTEM/NETWORK")]
+    whole = [r for r in rows if not r["SegmentName"].strip() or B.is_system_row(r["SegmentName"])]
     if len(rows) > 1 and len(whole) != 1:
         # segments with no system row: the first segment's ends are not the pipeline's (Arab Gas Pipeline
         # read "from Egypt to Egypt", 2026-11-18), so name every country in route order
@@ -279,7 +279,7 @@ def intro(pg, rows, tracker):
     # on a many-segment page a segment's aliases name that segment, not the pipeline: only the
     # system row (or rows with no segment name) speak for the whole page
     # (no fallback to the first segment: its local name, 柳州支线, is not the pipeline's alias; 2026-11-10)
-    whole = [r for r in rows if not r["SegmentName"].strip() or r["SegmentName"].upper().startswith("SYSTEM/NETWORK")] or (rows if len(rows) == 1 else [])
+    whole = [r for r in rows if not r["SegmentName"].strip() or B.is_system_row(r["SegmentName"])] or (rows if len(rows) == 1 else [])
     for col in ("OtherEnglishNames", "OtherLanguageAlternativePipelineNames"):
         for r in whole:
             for n in re.split(r"[;,]", r[col] or ""):
@@ -491,9 +491,12 @@ def map_block(pg, rows):
         pg.shapes[sk] = map_sketch_svg(drawn, clat, clon, zoom)
         ph = f'<div class="gem-mapph">[[File:{sk}|{SKETCH_W}px|link=|alt=]]</div>'
     pg.log.append(f"map sketch: {'yes' if ph else 'no'} ({len(mapped)} mapped segments, {len(allp)} points)")
+    # a blank line (<br />) between the route note and this one, so the two notes read apart (Baird 2026-12-04)
+    sysnote = "\n<br />\n" + B.system_route_note() if len(mapped) > 1 and any(
+        (r["SegmentName"] or "").strip().casefold() == B.FULL_SYSTEM.casefold() for r in mapped) else ""
     return ((f'{text}\n\n' if text else "") + f'<templatestyles src="{MAP_STYLES_PAGE}" />\n'
             f'<div class="gem-mapwrap">{ph}\n'
-            f"{{{{#display_map:\n|lines={body}|center={mid}|width=100%|height=400|type=map|zoom={zoom}}}}}\n</div>{legend}\n\n{B.route_note(pg.tracker)}",
+            f"{{{{#display_map:\n|lines={body}|center={mid}|width=100%|height=400|type=map|zoom={zoom}}}}}\n</div>{legend}\n\n{B.route_note(pg.tracker)}{sysnote}",
             len(allp))
 
 

@@ -107,6 +107,21 @@ def route_note(tracker='gas'):
             f"and route accuracy varies. Full route and accuracy information is available for download "
             f"[{DOWNLOAD_URL[tracker]} here].</div>")
 
+# A "Full system/network info" row carries the route and length of a whole network that no other row draws, and release
+# outputs keep it; a SYSTEM/NETWORK INFO row restates a network its segments already cover, and release outputs drop it
+# (Baird 2026-12-04, Transco). Both speak for the whole pipeline on its page, and both show as "Full system/network info".
+FULL_SYSTEM = "Full system/network info"
+
+def is_system_row(segment):
+    s = (segment or '').strip()
+    return s.upper().startswith('SYSTEM/NETWORK') or s.casefold() == FULL_SYSTEM.casefold()
+
+# under the route note on a page whose map draws a full system/network route beside other routes (Baird 2026-12-04): that
+# route is complex, often several parallel lines, and expansion rows such as loops run beside or on top of it
+def system_route_note():
+    return (f'<div class="gem-routenote" style="{NOTE_STYLE}">Also note: the {FULL_SYSTEM} route maps the whole pipeline '
+            f"system. It is complex, and in some places it may overlap the routes of other segments on this page.</div>")
+
 def parent_text(cell):
     # the gas tab's Parent cell as the backend has it, shares kept where known (Baird 2026-11-06): parents are the
     # ownership team's research, the page only shows them. 'Williams Companies Inc [unknown %]; X [59.10%]' gives
