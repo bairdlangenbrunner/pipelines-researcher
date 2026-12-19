@@ -157,6 +157,8 @@ Lake County — not Illinois), P1997 `Masschusetts`, P0380 `Teaxs` — carried a
 
 **Oil was out of scope from 2026-09-10 until 2026-12-11, when Baird reopened it** for a US crude, NGL and refined-liquids update (capacity, diameter, pressure, state endpoints, in-development status, routes, discovery) for an energy-systems modeling group; plan and terminology in `docs/liquids/README.md`. The 448 GOIT US rows are scoped there. The two staged oil update batches (Delaware Express, Permian Express) get folded in and checked against the new pass. Pressure columns were added to the Oil/NGL tab 2026-12-11.
 
+**Buckeye refined-products rows, APPLIED 2026-12-19** from the review app accepts: 12 new Oil/NGL rows P8382-P8393 (Buckeye Products Pipeline segments, Laurel Altoona-Sinking Spring, West Shore, Wood River; `batches/united-states-oil/staging/discovery-buckeye-20261218/`), written into the tab's pre-made formula rows 2100-2111 (`append_new_rows.py` fills those in place on the oil tab, which has no ProjectID buffer rows). Eight of them got routes from Buckeye's public asset map at medium accuracy (routes repo merge `1f8aa26a`, sheet route columns through `apply_route_candidates.py`; `route-creation-buckeye-20261219/`). The Wood River route is 26% shorter than the staged 1,000 miles and was accepted as drawn.
+
 **Reconciliation is dead for the US on GulfPub** — the extract holds 10 US gas features
 and **0 US oil features**. There is nothing to diff. OSM is the opposite failure (62,221
 US gas ways vs 529 rows); treat it as a route source for §8, not a recon input.

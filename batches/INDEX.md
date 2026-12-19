@@ -478,9 +478,10 @@ applied). See docs/workflows.md "Batch artifacts".
 
 ## united-states-oil
 
+- `staging/append-new-rows-20261219` — no store — invisible to discovery
 - `staging/deepsweep-gc1-permian-crude-20261218` — rows=46 fills=54 updates=0 status-pending=0 refs(REFS_ADDED=311, REVERIFIED=3, UNRESOLVED=67) routes=0 new(none) decided 0a/0h/0r/0s of 368
-- `staging/discovery-buckeye-20261218` — rows=0 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(new_row=12) decided —
-- `staging/route-creation-buckeye-20261219` [route-creation] — rows=8 fills=0 updates=0 status-pending=0 refs(none) routes=8 new(none) decided —
+- `staging/discovery-buckeye-20261218` — rows=0 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 12
+- `staging/route-creation-buckeye-20261219` [route-creation] — rows=8 fills=0 updates=0 status-pending=0 refs(none) routes=8 new(none) decided 0a/0h/0r/0s of 8
 - `staging/update-delaware-express` [update] — rows=2 fills=0 updates=33 status-pending=0 refs(none) routes=0 new(none) decided —
 - `staging/update-liquids-pilot-20261211` [update] — rows=2 fills=1 updates=0 status-pending=0 refs(REFS_ADDED=2, REF_UNSUPPORTED=2) routes=0 new(none) decided 0a/0h/0r/0s of 3
 - `staging/update-permian-express` [update] — rows=4 fills=0 updates=20 status-pending=0 refs(none) routes=0 new(none) decided —

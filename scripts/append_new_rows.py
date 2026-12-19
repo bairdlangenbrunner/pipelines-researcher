@@ -16,6 +16,9 @@ What a plan does
   * the next free ProjectID = 1 + the highest P-number on the two tracker tabs; the whole range is then
     checked against EVERY tab holding a ProjectID column (trackers, operators/owners, hydrogen, the
     Removed tabs, the Copy tab) and the plan aborts on any hit
+  * the Oil/NGL tab has no buffer rows: it ends in pre-made rows holding only formulas (and an unticked
+    Disrupted checkbox), with no ProjectID. The plan fills the first of those in place with the next free
+    ProjectIDs and inserts nothing (2026-12-19, P8382-P8393)
   * the tab's FORMULA columns are copied down from the last buffer row, re-rowed (A4354 -> A4400; an
     absolute $4354 is left alone), after a self-test that re-rowing the second-to-last buffer row
     reproduces the last one exactly
@@ -160,13 +163,13 @@ def tab_pids(title):
     return {r[0].strip() for r in col if r and pid_num(r[0]) is not None}
 
 
-def tail_state(title, header_row, props):
-    """(header, rows) for the tab's tail: header + the last 40 grid rows, FORMULA render."""
+def tail_state(title, header_row, props, first=None):
+    """(header, rows) for the tab's tail: header + the last 40 grid rows (from `first` when that is earlier), FORMULA render."""
     n = props["rowCount"]
     LAST_COL[title] = max(LAST_COL[title], props["gridProperties"].get("columnCount", 0))   # columns added since (DataCenter, 2026-10-16)
     header = get_range(f"'{title}'!A{header_row}:{a1(LAST_COL[title] - 1)}{header_row}", "FORMULA")[0]
     header += [""] * (LAST_COL[title] - len(header))
-    first = max(header_row + 1, n - 39)
+    first = min(max(header_row + 1, n - 39), first or n)
     rows = get_range(f"'{title}'!A{first}:{a1(LAST_COL[title] - 1)}{n}", "FORMULA")
     rows = [r + [""] * (LAST_COL[title] - len(r)) for r in rows]
     rows += [[""] * LAST_COL[title]] * (n - first + 1 - len(rows))
@@ -186,6 +189,31 @@ def buffer_rows(header, tail, key_cols):
         else:
             break
     return sorted(out)
+
+
+def formula_slots(title, header_row, props, header):
+    """The Oil/NGL tab's tail (2026-12-19): pre-made rows that hold only formulas, with no ProjectID, name or
+    status, running to the grid's last row. Returns those row numbers when every non-formula cell in the
+    block is empty and the row above it is a real row; [] otherwise."""
+    n = props["rowCount"]
+    keys = [header.index(c) for c in ("ProjectID", "PipelineName", "Status")]
+    cols = {i: [r[0] if r else "" for r in get_range(f"'{title}'!{a1(i)}1:{a1(i)}{n}", "FORMULA")] for i in keys}
+    for i in cols:
+        cols[i] += [""] * (n - len(cols[i]))
+    out = []
+    for r in range(n, header_row, -1):
+        if any(nonempty(cols[i][r - 1]) for i in keys):
+            break
+        out.append(r)
+    out.sort()
+    if not out or not nonempty(cols[header.index("PipelineName")][out[0] - 2]):
+        return []
+    rows = get_range(f"'{title}'!A{out[0]}:{a1(LAST_COL[title] - 1)}{n}", "FORMULA")
+    rows += [[]] * (len(out) - len(rows))
+    for r, row in zip(out, rows):
+        if any(nonempty(v) and v is not False and not str(v).startswith("=") for v in row):   # False = an unticked checkbox (Disrupted)
+            sys.exit(f"ABORT {title}: tail row {r} has a value that is not a formula; inspect it before appending")
+    return out
 
 
 def formula_template(header, tail, row):
@@ -307,7 +335,10 @@ def split_owners(owner):
         if not part:
             continue
         m = STAKE.match(part)
-        if m:
+        u = re.match(r"^(.*?)\s*\[\s*unknown\s*%?\s*\]$", part, re.I)   # 'A [unknown %]': the share is not stated, its cell stays blank
+        if u:
+            out.append((u.group(1).strip(), None))
+        elif m:
             out.append((m.group(1).strip(), round(float(m.group(2)) / 100, 6)))
         else:
             out.append((part, None))
@@ -343,6 +374,7 @@ def build_plan(dirs, commodity):
     oo_header, oo_tail = tail_state(OO_TITLE, OO_HEADER_ROW, oo_props)
     buf = buffer_rows(header, tail, ("PipelineName", "Status"))
     last = t_props["rowCount"]
+    slots = []
     if buf and buf[-1] != last:
         sys.exit(f"ABORT {title}: buffer rows {buf} do not run to the grid's last row {last}")
     if buf:
@@ -350,10 +382,20 @@ def build_plan(dirs, commodity):
         tmpl_row = buf[-1]
     else:   # no buffer left (the 2026-10-05 append used it up): the tab ends in a real row, which is the template
         name_i = header.index("PipelineName")
-        if not nonempty(tail[last][name_i]):
-            sys.exit(f"ABORT {title}: no buffer rows and the last grid row {last} is not a real row")
-        selftest_rerow(header, tail, [last - 1, last])
-        tmpl_row = last
+        if nonempty(tail[last][name_i]):
+            selftest_rerow(header, tail, [last - 1, last])
+            tmpl_row = last
+        else:   # the Oil/NGL tab ends in formula-only rows with no ProjectID: fill the first ones in place, no insert
+            slots = formula_slots(title, hdr_row, t_props, header)
+            if not slots:
+                sys.exit(f"ABORT {title}: no buffer rows and the last grid row {last} is not a real row")
+            if len(slots) < len(cands):
+                sys.exit(f"ABORT {title}: {len(cands)} candidates but only {len(slots)} formula-only rows at the tail")
+            slots = slots[:len(cands)]
+            header, tail = tail_state(title, hdr_row, t_props, first=slots[0])
+            if len(slots) >= 2:
+                selftest_rerow(header, tail, slots[:2])
+            tmpl_row = slots[0]
     tmpl = formula_template(header, tail, tmpl_row)
     header_formula_marker.clear()
     header_formula_marker.update(tmpl)
@@ -387,7 +429,7 @@ def build_plan(dirs, commodity):
     unmapped = Counter()
     rows = []
     writes = []           # {tab, cell, row, column, value, kind, pid}
-    structural = [{"tab": title, "sheetId": sheet_id, "insert_at": t_props["rowCount"], "count": n_new},
+    structural = [{"tab": title, "sheetId": sheet_id, "insert_at": t_props["rowCount"], "count": 0 if slots else n_new},
                   {"tab": OO_TITLE, "sheetId": OO_SHEET_ID, "insert_at": oo_last, "count": 0}]
     oo_next = oo_last
     bad_style = []
@@ -395,6 +437,8 @@ def build_plan(dirs, commodity):
     for k, (src, idx, c) in enumerate(cands):
         if k < len(buf):
             row, pid, is_new = buf[k], buf_pids[k], False
+        elif slots:
+            row, pid, is_new = slots[k], new_pids[k], True
         else:
             row, pid, is_new = t_props["rowCount"] + 1 + (k - len(buf)), new_pids[k - len(buf)], True
         cells, oo_refs = tracker_cells(c, header, unmapped)
@@ -408,7 +452,7 @@ def build_plan(dirs, commodity):
         if is_new:
             writes.append({"tab": title, "row": row, "column": "ProjectID", "cell": f"{col_letter_of(header, 'ProjectID')}{row}",
                            "value": pid, "kind": "pid", "pid": pid})
-            for col, f in tmpl.items():
+            for col, f in ({} if slots else tmpl).items():     # a formula-only slot row already has its formulas
                 writes.append({"tab": title, "row": row, "column": col, "cell": f"{col_letter_of(header, col)}{row}",
                                "value": rerow(f, tmpl_row, row), "kind": "formula", "pid": pid})
         for col, v in stamps.items():
@@ -445,7 +489,7 @@ def build_plan(dirs, commodity):
     # preconditions the apply re-checks
     pre = {
         "grid": {title: t_props["rowCount"], OO_TITLE: oo_last},
-        "buffer_rows": {str(r): tail[r] for r in buf},
+        "buffer_rows": {str(r): tail[r] for r in buf + slots},
         "template": {"tab": title, "row": tmpl_row, "formulas": tmpl},
         "oo_template": {"row": oo_last, "formulas": oo_tmpl},
         "oo_buffer_rows": {str(oo_row_of[p]): oo_tail[oo_row_of[p]] for p in buf_pids if p in oo_row_of},
@@ -487,7 +531,7 @@ def check_pre(plan):
             sys.exit(f"ABORT grid of '{tab}' is {props[tab]['rowCount']} rows, plan expects {n}")
     title = plan["tab"]
     hdr_row = TRACKER[plan["commodity"]][2]
-    header, tail = tail_state(title, hdr_row, props[title])
+    header, tail = tail_state(title, hdr_row, props[title], first=min((int(r) for r in pre["buffer_rows"]), default=None))
     if header != pre["header"]:
         sys.exit("ABORT tracker header changed since the plan")
     for r, row in pre["buffer_rows"].items():
