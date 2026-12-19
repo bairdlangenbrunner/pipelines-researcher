@@ -2242,6 +2242,7 @@ def order_background(pg, kept, rows):
 
 def color_background_status(pg, kept):
     """Put the map-colored status dot before each status in the Background table; a re-run replaces the old dot."""
+    kept = re.sub(r"(?m)^\|\|\}$", "|\n|}", kept)   # repair a table an older build closed as "||}" (see below)
     tm = re.search(r"(?ms)^\{\|[^\n]*\n!Segment\n!Status\n!Background\n(.*?)^\|\}", kept)
     if not tm:
         return kept
@@ -2253,7 +2254,9 @@ def color_background_status(pg, kept):
 
     body = re.sub(r"(?m)(^\|-\s*\n\|[^\n]*\n\|)([^\n]*)$", dot, tm.group(1))
     # a Background cell holding only a dash (older builds) goes blank: an empty Background cell carries no dash, other empty cells keep theirs (Baird 2026-11-10)
-    body = re.sub(r"(?m)^\|\n[–-]\s*$", "|", body)
+    # [ \t]*, not \s*: \s also eats the newline, and on the last row that glued the cell to the table's "|}" as "||}", so
+    # the table never closed and swallowed Articles and resources (Transwestern, 2026-12-19)
+    body = re.sub(r"(?m)^\|\n[–-][ \t]*$", "|", body)
     return kept[:tm.start(1)] + body + kept[tm.end(1):]
 
 
