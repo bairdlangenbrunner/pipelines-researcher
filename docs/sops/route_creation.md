@@ -116,6 +116,8 @@ China 2026-07-30 batch truncated notes at assembly (~635 chars, mid-sentence on
 (`notes/sheet-write-2026-07-30-china-gas-routenotes-extension.csv`) rebuilt from
 `research_results_merged.json`. Pass the complete corridor + researcher notes.
 
+**A route for a new row that is not on the sheet yet (first case: Buckeye, 2026-12-19).** `build_route_candidate.py` needs a ProjectID, and a discovery candidate has none until it is appended. To put the route on the new-row card in the review app, stage the record with `project_id` set to the card's id (`new:<slug>`, the slug from `staged_new.json`) and name the file `candidate_routes/new-<slug>.geojson`, from a small script in the route-creation folder that reuses the builder's functions (`batches/united-states-oil/staging/route-creation-buckeye-20261219/build_routes.py`). The format check refuses that file name; record it as a warning, not a failure. When the row is appended, rename the file to `<ProjectID>.geojson` and set the record's `project_id` before any routes-repo step.
+
 ## The validation gate (`validate_route_candidate.py`)
 
 Three legs, on every candidate before delivery. `errors` ⇒ FAIL (red QC cell, listed
