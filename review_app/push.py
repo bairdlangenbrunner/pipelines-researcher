@@ -113,6 +113,7 @@ OO_TITLE, OO_HEADER = "Pipeline operators/owners", 1
 PUSH_KINDS = {"ref", "fill", "status", "oo"}
 NUM = re.compile(r"^-?\d+(\.\d+)?$")
 PCT = re.compile(r"^-?\d+(\.\d+)?%$")
+GROUPED = re.compile(r"^-?\d{1,3}(,\d{3})+(\.\d+)?$")   # '350,000.00': a staged figure with thousands separators
 AGENT = "CB"            # the agent's own initials; REPLACES the Researcher cell, never appended (Baird 2026-10-02)
 
 
@@ -285,6 +286,8 @@ def same_value(cur, v):
 
 def coerce(v, col=""):
     s = str(v).strip()
+    if GROUPED.match(s) and re.search(r"Capacity|Cost|Length", str(col)):    # never Diameter, where '500,530' is two values; under RAW '350,000.00' would land as text the km/bcm formulas cannot read (2026-12-20, P2557)
+        s = s.replace(",", "")
     if "Month" in str(col) and month_number(s) is not None:
         return month_number(s)
     if PCT.match(s):        # '75.00%' -> 0.75; under RAW the string would land as text the % columns can't sum
