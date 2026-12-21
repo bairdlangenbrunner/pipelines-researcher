@@ -365,8 +365,15 @@ def check(units: list[dict], fills: list[dict], sheet=None, pid: str = ""
         # real record keeps its unresearched seed. Stating the value only in researcher_notes
         # reads as done and is not (2026-09-09: appalachian P0310 shipped all 9 of its
         # columns this way and passed coverage, because a record existed for each).
+        # A CLEAR (every value cell staged blank, e.g. the diameter of a zero-length expansion) leaves
+        # the cells empty, and an empty cell carries no ref (Baird 2026-12-21, P2566 MoGas): it stages
+        # no URL at all, and push.py empties the [ref] cell with the value.
+        clear_ = bool(f.get("values")) and not any(str(v).strip() for v in f["values"].values())
+        if clear_ and f.get("proposed_refs"):
+            why.append("every value is cleared but `proposed_refs` is set — a cleared cell carries no "
+                       "ref; drop the URLs (cite the source for the clear on the line that keeps a value)")
         if f.get("_leg") != "refs" and (f.get("class_out") or "").upper() in SOURCED_OUT \
-                and not any(
+                and not clear_ and not any(
                 str(v).strip() for v in (f.get("values") or {}).values()):
             why.append("class_out is sourced but `values` is empty — put the value the refs "
                        "state in `values` (the SAME value, when they agree with the sheet); "
@@ -378,7 +385,7 @@ def check(units: list[dict], fills: list[dict], sheet=None, pid: str = ""
         # dropped every ref and only gate E caught one of them). A column with no [ref] pair
         # (OtherEnglishNames; `ref_col` empty) has nowhere to put a ref, so it is exempt.
         if f.get("_leg") != "refs" and (f.get("class_out") or "").upper() in SOURCED_OUT \
-                and f.get("ref_col") and not f.get("proposed_refs"):
+                and f.get("ref_col") and not f.get("proposed_refs") and not clear_:
             why.append("class_out is sourced but `proposed_refs` is empty"
                        + (" (refs are under `refs` — use `proposed_refs` + `verifications`)"
                           if f.get("refs") else "")
