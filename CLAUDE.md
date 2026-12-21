@@ -382,7 +382,7 @@ diff. **Adding a dataset is config, not engine code** — drop a new manifest an
   by a staged proposal; removing one is a separate, explicit call. `review_app/push.py` implements
   this (live cell text kept verbatim + missing URLs appended).
   **Additive ONLY while the value they support stays the same (Baird 2026-10-01):** a value that is
-  CLEARED takes its `[ref]` with it (unless the cell's cluster keeps a value), and a staged clear proposes no URL at all (Baird 2026-12-21, P2566 MoGas: an empty cell carries no ref; `check_shard_coverage.py` blocks one), and a value CHANGED to a
+  CLEARED takes its `[ref]` with it (unless the cell's cluster keeps a value), and a staged clear proposes no URL, and the URLs that justify it go in its `researcher_notes` as evidence (Baird 2026-12-21, P2566 MoGas: an empty cell carries no ref; `check_shard_coverage.py` blocks a clear with `proposed_refs`), and a value CHANGED to a
   different one has its `[ref]` replaced by the proposed refs (the old ones supported the old value;
   no proposed ref = the change is not pushed). `push.py` does both (`ref_write`).
 - **Never propose REMOVING an existing ref (Baird 2026-10-02).** If a recorded ref cannot be loaded
