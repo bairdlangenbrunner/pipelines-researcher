@@ -6,10 +6,26 @@ hand-edit. Layout: `batches/<country>-<commodity>/` holds
 `deliverables/` (current workbooks), `archive/` (superseded or
 applied). See docs/workflows.md "Batch artifacts".
 
+## azerbaijan-gas
+
+- `staging/update-expansion-zero-length-20261220` [update] — rows=1 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(none) decided —
+
 ## belarus-gas
 
 - `staging/deepsweep-20261005` — rows=12 fills=0 updates=0 status-pending=0 refs(DEAD_LINK=2, REF_BLOCKED=44, REF_UNSUPPORTED=5, REVERIFIED=17, UNRESOLVED=42) routes=0 new(none) decided —
 - `staging/recon-gulfpub-20261005` — recon inputs
+
+## belgium-gas
+
+- `staging/update-expansion-zero-length-20261220` [update] — rows=1 fills=1 updates=0 status-pending=0 refs(REFS_ADDED=1) routes=0 new(none) decided 0a/0h/0r/0s of 2
+
+## canada-gas
+
+- `staging/update-expansion-zero-length-20261220` [update] — rows=1 fills=1 updates=0 status-pending=0 refs(REFS_ADDED=1) routes=0 new(none) decided 0a/0h/0r/0s of 2
+
+## canada-oil
+
+- `staging/update-expansion-zero-length-20261220` [update] — rows=1 fills=1 updates=0 status-pending=0 refs(REFS_ADDED=1) routes=0 new(none) decided 0a/0h/0r/0s of 2
 
 ## china-gas
 
@@ -146,6 +162,10 @@ applied). See docs/workflows.md "Batch artifacts".
 - `deliverables/pipelines_batch_20260723_1606_ET_israel-gas_p8001-mari-b-ashdod-wiki.txt`
 - `deliverables/pipelines_batch_20260723_1606_ET_israel-gas_p8003-karish-tanin-wiki.txt`
 
+## italy-gas
+
+- `staging/update-expansion-zero-length-20261220` [update] — rows=4 fills=6 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 6
+
 ## kazakhstan-gas
 
 - `staging/annual` — rows=11 fills=5 updates=0 status-pending=3 refs(DEAD_LINK=1, REFS_ADDED=19, REF_BLOCKED=1, REF_UNSUPPORTED=34, REVERIFIED=65, UNRESOLVED=11) routes=0 new(none) decided 0a/0h/0r/0s of 92
@@ -227,6 +247,10 @@ applied). See docs/workflows.md "Batch artifacts".
 - `deliverables/pipelines_batch_20260812_1359_ET_pakistan-gas_reconciliation-gulfpub.xlsx`
 - `archive/` — 3 superseded/applied file(s)
 
+## poland-gas
+
+- `staging/update-expansion-zero-length-20261220` [update] — rows=3 fills=1 updates=0 status-pending=0 refs(REFS_ADDED=1) routes=0 new(none) decided 0a/0h/0r/0s of 2
+
 ## russia-gas
 
 - `staging/append-new-rows-20261020` — no store — invisible to discovery
@@ -268,6 +292,10 @@ applied). See docs/workflows.md "Batch artifacts".
 - `deliverables/pipelines_batch_20261019_1825_ET_russia-gas_deepsweep-wiki-recovery.xlsx`
 - `archive/` — 14 superseded/applied file(s)
 
+## russia-oil
+
+- `staging/update-expansion-zero-length-20261220` [update] — rows=1 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(none) decided —
+
 ## saudi-arabia-gas
 
 - `staging/annual` — rows=22 fills=23 updates=0 status-pending=0 refs(REFS_ADDED=78, REF_UNSUPPORTED=2, REVERIFIED=99, UNRESOLVED=1) routes=0 new(new_row=3) decided —
@@ -288,6 +316,14 @@ applied). See docs/workflows.md "Batch artifacts".
 - `staging/ref-sweep` — rows=3 fills=0 updates=0 status-pending=0 refs(REFS_ADDED=20, REF_UNSUPPORTED=9, REVERIFIED=6) routes=0 new(none) decided —
 - `staging/ref-sweep-10row` — rows=10 fills=0 updates=0 status-pending=0 refs(REFS_ADDED=67, REF_BLOCKED=10, REF_UNSUPPORTED=15, REVERIFIED=10, UNRESOLVED=6) routes=0 new(none) decided 0a/0h/0r/0s of 102
 - `deliverables/pipelines_batch_20260717_1804_ET_saudi-arabia_discovery.xlsx`
+
+## spain-gas
+
+- `staging/update-expansion-zero-length-20261220` [update] — rows=4 fills=8 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 8
+
+## turkey-gas
+
+- `staging/update-expansion-zero-length-20261220` [update] — rows=1 fills=1 updates=0 status-pending=0 refs(REFS_ADDED=1) routes=0 new(none) decided 0a/0h/0r/0s of 2
 
 ## uganda-oil
 
@@ -369,7 +405,7 @@ applied). See docs/workflows.md "Batch artifacts".
 - `staging/discovery-seeds-20261002` — no store — invisible to discovery
 - `staging/discovery-silver-spur-20261130` — rows=0 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(none) decided —
 - `staging/discovery-southeast-connector-20261104` — rows=0 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(none) decided —
-- `staging/discovery-springerville-20261216` — rows=0 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(new_row=1) decided —
+- `staging/discovery-springerville-20261216` — rows=0 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(new_row=1) decided 1a/0h/0r/0s of 1
 - `staging/discovery-tx-permian-20261002` [update] — rows=3 fills=3 updates=0 status-pending=0 refs(none) routes=0 new(monitor=17) decided 1a/0h/0r/0s of 44
 - `staging/discovery-west-ne-ak-20261002` [update] — rows=10 fills=10 updates=0 status-pending=0 refs(none) routes=0 new(monitor=18) decided 4a/0h/0r/0s of 71
 - `staging/eia-crosswalk-20260910` — no store — invisible to discovery
@@ -384,7 +420,7 @@ applied). See docs/workflows.md "Batch artifacts".
 - `staging/route-creation-p7833-20261103` [route-creation] — rows=1 fills=0 updates=0 status-pending=0 refs(none) routes=1 new(none) decided 0a/0h/0r/0s of 1
 - `staging/route-creation-p8318-20261020` [route-creation] — rows=1 fills=0 updates=0 status-pending=0 refs(none) routes=1 new(none) decided 0a/0h/0r/0s of 1
 - `staging/route-creation-p8327-20261020` [route-creation] — rows=1 fills=0 updates=0 status-pending=0 refs(none) routes=1 new(none) decided 1a/0h/0r/0s of 1
-- `staging/route-creation-p8381-20261130` [route-creation] — rows=1 fills=0 updates=0 status-pending=0 refs(none) routes=1 new(none) decided —
+- `staging/route-creation-p8381-20261130` [route-creation] — rows=1 fills=0 updates=0 status-pending=0 refs(none) routes=1 new(none) decided 0a/0h/0r/0s of 1
 - `staging/route-creation-palo-duro-20261017` [route-creation] — rows=2 fills=0 updates=0 status-pending=0 refs(none) routes=2 new(none) decided 2a/0h/0r/0s of 2
 - `staging/route-creation-transco-20261106` [route-creation] — rows=13 fills=0 updates=0 status-pending=0 refs(none) routes=13 new(none) decided 13a/0h/0r/0s of 13
 - `staging/route-creation-vng-hip-20261107` [route-creation] — rows=2 fills=0 updates=0 status-pending=0 refs(none) routes=2 new(none) decided 0a/0h/0r/0s of 2
@@ -397,6 +433,7 @@ applied). See docs/workflows.md "Batch artifacts".
 - `staging/update-datacenter-tags-loose-20261016` [update] — rows=17 fills=17 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 17
 - `staging/update-datacenter-tags-powerplant-20261019` [update] — rows=11 fills=11 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 11
 - `staging/update-dormancy-fixes-20261108` [update] — rows=2 fills=4 updates=0 status-pending=1 refs(none) routes=0 new(none) decided 2a/0h/0r/0s of 5
+- `staging/update-expansion-zero-length-20261220` [update] — rows=7 fills=10 updates=0 status-pending=0 refs(REFS_ADDED=4) routes=0 new(none) decided 0a/0h/0r/0s of 14
 - `staging/update-followups-20261014` [update] — rows=6 fills=6 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 6
 - `staging/update-km-to-mi-20261009` [update] — rows=7 fills=7 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 2a/0h/0r/0s of 7
 - `staging/update-km-to-mi-20261106` [update] — rows=101 fills=101 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 2a/0h/0r/0s of 101
@@ -415,7 +452,7 @@ applied). See docs/workflows.md "Batch artifacts".
 - `staging/update-stale-lines-20261014` [update] — rows=3 fills=6 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 6
 - `staging/update-state-fixes-20261014` [update] — rows=20 fills=20 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 5a/0h/0r/0s of 20
 - `staging/update-transco-owners-20261107` [update] — rows=2 fills=1 updates=0 status-pending=0 refs(REFS_ADDED=1) routes=0 new(none) decided 0a/0h/0r/0s of 2
-- `staging/update-transwestern-dsw-20261216` [update] — rows=1 fills=3 updates=0 status-pending=0 refs(none) routes=0 new(none) decided —
+- `staging/update-transwestern-dsw-20261216` [update] — rows=1 fills=3 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 3
 - `staging/update-vng-interconnect-merge-20261107` [update] — rows=2 fills=5 updates=0 status-pending=0 refs(REFS_ADDED=1) routes=0 new(none) decided 0a/0h/0r/0s of 6
 - `deliverables/US_gas_datacenter_monitor_2026-10-18.xlsx`
 - `deliverables/US_gas_datacenter_monitor_2026-10-18_watch.csv`
@@ -479,10 +516,11 @@ applied). See docs/workflows.md "Batch artifacts".
 ## united-states-oil
 
 - `staging/append-new-rows-20261219` — no store — invisible to discovery
-- `staging/deepsweep-gc1-permian-crude-20261218` — rows=46 fills=54 updates=0 status-pending=0 refs(REFS_ADDED=311, REVERIFIED=3, UNRESOLVED=67) routes=0 new(none) decided 0a/0h/0r/0s of 368
+- `staging/deepsweep-gc1-permian-crude-20261218` — rows=46 fills=54 updates=0 status-pending=0 refs(REFS_ADDED=311, REVERIFIED=3, UNRESOLVED=67) routes=0 new(none) decided 0a/0h/2r/0s of 368
 - `staging/discovery-buckeye-20261218` — rows=0 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 12
 - `staging/route-creation-buckeye-20261219` [route-creation] — rows=8 fills=0 updates=0 status-pending=0 refs(none) routes=8 new(none) decided 0a/0h/0r/0s of 8
 - `staging/update-delaware-express` [update] — rows=2 fills=0 updates=33 status-pending=0 refs(none) routes=0 new(none) decided —
+- `staging/update-expansion-zero-length-20261220` [update] — rows=13 fills=11 updates=0 status-pending=0 refs(REFS_ADDED=9) routes=0 new(none) decided 0a/0h/0r/0s of 20
 - `staging/update-liquids-pilot-20261211` [update] — rows=2 fills=1 updates=0 status-pending=0 refs(REFS_ADDED=2, REF_UNSUPPORTED=2) routes=0 new(none) decided 0a/0h/0r/0s of 3
 - `staging/update-permian-express` [update] — rows=4 fills=0 updates=20 status-pending=0 refs(none) routes=0 new(none) decided —
 - `deliverables/pipelines_batch_20261218_1245_ET_united-states-oil-gc1_deepsweep.xlsx`
