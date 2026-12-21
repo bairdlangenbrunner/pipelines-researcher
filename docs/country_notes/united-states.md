@@ -48,8 +48,7 @@ verdicts there, the first batch start-to-finish on the fixed rule-4(e) contract 
 E/F/I/I'/J/L 0, staged not applied. Headlines: four "cancelled"
 rows were built (P0376, P0380, P2008 — re-scoped into Texas Eastern's TEAM projects — and P0317);
 P0171 Constitution cancelled -> proposed on its 2025 revival; **P2649 and P4381 are one pipe**
-(FERC CP15-504) on two rows; P2041 is crude/water gathering (classification flag only, oil is out
-of scope); ownership moved on PNGTS (BlackRock + MSIP, 2024-08), Black Bear (Enstor, 2025-11) and
+(FERC CP15-504) on two rows; P2041 is crude/water gathering (resolved 2026-12-21: the whole Taproot Baja system, P0386 + P2041, now lives on the Oil/NGL tab only; the 2018 gas plan was never seen built; `notes/sheet-write-2026-12-21-taproot-move-to-oil.csv`; P2041's straight-line route ends near Idaho Springs and needs redrawing); ownership moved on PNGTS (BlackRock + MSIP, 2024-08), Black Bear (Enstor, 2025-11) and
 Guardian/Midwestern (DT Midstream, 2024-12). P2588/P2631 end in Maine, not Quebec.
 P3162 North Bakken Expansion is now `Status = N/A` (was blank) and is out of scope.
 **Slice 2 = 296 rows, never swept** (recounted 2026-09-10 against batches 1-5): 108 operating
