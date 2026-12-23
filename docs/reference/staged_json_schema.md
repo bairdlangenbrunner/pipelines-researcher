@@ -115,7 +115,8 @@ Nothing in either file is ever auto-applied. Every URL has passed
 | `tier` | str | `high` (≥1 validated ref; status change ≥2 independent) \| `medium` \| `low` |
 | `independent` | bool | ≥2 independent sources reached |
 | `source_language` | str | e.g. `"en"`, `"ar"` |
-| `researcher_notes` | str | rationale; `[QC]`-prefixed notes were added at merge |
+| `researcher_notes` | str | rationale, **written for a person**: short first paragraph, then labeled sections of "- " lines, with real line breaks, per `notes_style.md`. No script output, ever |
+| `qc_log` | [str]? | the merge's own messages (`[QC] tier high -> medium …`), kept for debugging and shown nowhere; `scripts/clean_notes.py` moves them here from the notes |
 | `tab` | str? | `"operators_owners"` = targets the ProjectID-keyed operators/owners tab (GID 1489950650), not the tracker |
 | `wiki` | str? | gem.wiki page visited (never cited) |
 

@@ -30,6 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ref_classes import ATTENTION_SET, attention_class  # noqa: E402
+from clean_notes import clean_store  # noqa: E402
 from merge_qc import (verified_refs, iter_shards, qc_note, independence_qc,  # noqa: E402
                       relevance_qc, validated_tier)
 
@@ -150,6 +151,7 @@ def main():
     meta["ref_research_applied"] = applied
     meta["ref_class_out_counts"] = dict(collections.Counter(
         r.get("class_out") for r in res if r.get("class_in") in ("HAS_REF", "MISSING_REF")))
+    clean_store(res)          # engine messages go to qc_log, never the notes a person reads
     json.dump({"meta": meta, "resolutions": res}, open(prior_path, "w"), indent=1, ensure_ascii=False)
 
     print(f"applied ref research to {applied} unit(s) across {n_shards} shard(s) -> {prior_path}")

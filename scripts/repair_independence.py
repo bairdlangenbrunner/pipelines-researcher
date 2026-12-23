@@ -25,6 +25,7 @@ import argparse, glob, json, os, sys, collections
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from clean_notes import clean_store  # noqa: E402
 from merge_qc import independence_qc  # noqa: E402
 
 
@@ -46,6 +47,7 @@ def repair(path, apply=False):
     if apply and flipped:
         meta = doc.setdefault("meta", {})
         meta["independence_repaired"] = {"flipped": flipped, "tier_demoted": demoted}
+        clean_store(doc)
         json.dump(doc, open(path, "w"), indent=1, ensure_ascii=False)
     return flipped, demoted, len(res)
 

@@ -320,6 +320,8 @@ python scripts/build_discovery_context.py --tracker gas --country "<Country>" --
 #     queue.json's seed_ledger (queued/matched/monitor/dropped/already_handled), the consolidate step
 #     gates on full coverage with one repair agent, and the run returns seeds_unadjudicated.
 #     seedsOnly=true = a coverage re-run; priorStaging=[earlier run dirs] = don't re-research what they decided
+#     stopBeforeVet=true = return the queue unvetted for a scope decision (use it when >5 candidate clusters are likely)
+#     vetQueue=[{slug,name,note}] = vet only these candidates from an earlier stopBeforeVet run's queue.json (no search or consolidation); launch one chunk at a time
 #     a non-OSM seed source sets seedIntro / seedSearch and a per-seed `length` label, e.g. the US EIA seeds:
 #     batches/united-states-gas/staging/discovery-seeds-20261002/build_slice_args.py)
 #   (retries: seedRetry=true re-researches seeds a priorStaging run left monitor/dropped instead of skipping

@@ -942,7 +942,7 @@ Subagents are not perfectly consistent; normalize deterministically at merge:
 - **Strip any `proposed_ref` whose verification is not `ok && contains_value`** (a
   live-but-non-matching page is not a valid ref — no orphan/unsupported refs).
 - **Downgrade to `UNRESOLVED`** any `REFS_ADDED`/`REVERIFIED` record (or a `DEAD_LINK`/`REF_*` one) left with
-  zero valid refs after stripping; add a `[QC]` note.
+  zero valid refs after stripping; the `[QC]` message goes to the record's `qc_log`, never its notes (`clean_notes.clean_store`, called before every write).
 - **The converse of the strip rule is a shard-authoring requirement, and it is where evidence
   actually gets lost.** `verified_refs` reads the shard's OWN verification objects — it never
   re-fetches — so a manual confirmation of a false-negative page (bot-wall, large CJK PDF,
@@ -983,6 +983,10 @@ Subagents are not perfectly consistent; normalize deterministically at merge:
   the upstream field/plant, not the fuel type; `gem_schema.md`).
 - Re-assert the pre-delivery invariants (below) on the merged file: 0 unverified refs,
   0 blocklisted URLs, every UNRESOLVED has a note.
+
+## Writing the notes
+
+**Notes** (`researcher_notes`, `recommendation`, `monitor_reason`) follow the shared guide `../gem-review-app/docs/notes_style.md` plus `docs/reference/notes_style.md`: a short first paragraph, then labeled sections of short lines, each source with its URL and where the value is. Both workflow prompts, the brief template and `build_refsweep_briefs.py` carry the short version, so a hand-written dispatch prompt must too.
 
 ## Tier → color
 Applied to each `[ref]` cell on the `<Cmdty>_Backend` and `<Cmdty>_OperatorsOwners` tabs (and the tier cell on the bucket tabs):

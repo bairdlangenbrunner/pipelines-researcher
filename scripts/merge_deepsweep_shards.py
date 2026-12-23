@@ -26,6 +26,7 @@ import argparse, json, os, collections, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from clean_notes import clean_store  # noqa: E402
 from merge_qc import (bad_cost_units, verified_refs, iter_shards, qc_note,  # noqa: E402
                       status_qc, is_ref_only, independence_qc, relevance_qc, BLOCK,
                       validated_tier, is_status_change, STATUS_CHANGE_MIN_PUBLISHERS,
@@ -451,6 +452,7 @@ def main():
         r.get("concern_type") for r in new_validity if r.get("verdict") == "concern"))
     meta["status_verdict_counts"] = dict(collections.Counter(r.get("verdict") for r in new_status))
 
+    clean_store(merged)          # engine messages go to qc_log, never the notes a person reads
     json.dump({"meta": meta, "resolutions": merged}, open(cur_path, "w"), indent=1)
     print(f"shards merged: {n_shards} | missing PIDs: {len(missing)} {missing if missing else ''}")
     if n_refonly:

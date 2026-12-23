@@ -29,6 +29,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from clean_notes import clean_store  # noqa: E402
 from build_recon_workbook import (  # noqa: E402
     CONF_FILL, HEADER_FILL, J, _style_header, _write_sheet,
 )
@@ -241,6 +242,7 @@ def main() -> None:
         sys.exit(f"refusing to overwrite existing {out} (use a fresh <stamp>)")
 
     data = json.loads((Path(args.staging) / "staged_new.json").read_text())
+    clean_store(data)          # engine messages stay out of every notes column
     meta = data.get("meta", {})
     candidates = data.get("candidates", [])
     prefix = (meta.get("scope", {}).get("tracker") or "gas").capitalize()

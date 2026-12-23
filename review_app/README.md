@@ -53,7 +53,7 @@ snapshot flag is `review_data.py --snapshot`, not a server flag.
 Routes: `GET /`, `/api/data`, `/api/decisions?dir=`, `/geo/<path>`, `POST /api/decide`, `/api/item`,
 `/api/refresh`, `/api/push/plan`, `/api/push`, `/api/whoami` (`{reviewer, caps}`; `caps` drive which controls the
 UI shows). Keyboard: `j/k` next/previous line, `J/K` next/previous pipeline, `o` open the line's
-first ref, `d` toggle details, `/` search, `?` help. The header's **how to** button opens a
+first ref, `n` show or hide the notes (`d` does the same), `/` search, `?` help. The header's **how to** button opens a
 plain-language page (`info` in gem-review-app `trackers/pipelines/web/ext.js`): what a change is, the four calls, and that an accept is
 logged at once but reaches the backend sheet only through a later push. The local server's **push changes** button (needs the decision store) pulls the store, plans against the live sheet, lists every cell, and writes only after a click on "write N cells" (same `push.py` plan/apply, backup CSV and read-back), then refreshes the backend snapshot itself so pushed lines gray out as `in_backend` (a failed refresh is reported; the push stands). Clicking outside any popup closes it. Filters combine; `in_backend` lines are
 hidden by default. With several `--country` values the filter bar leads with one checkbox per
@@ -90,7 +90,7 @@ to that cell: `fill` (empty cell → value / refs; an empty cell is drawn empty)
 refs are green, changed values amber (a concern's differing candidate is a third, orange "concern
 candidate" row with its own accept button); each added URL gets one
 verification mark (`✓`, or the failed checks). Class, default, language, batch dir, notes and
-verification notes sit under "notes & record". Clicking the pipeline name (or the **Everything**
+verification notes sit under "notes" (the page keeps line breaks and turns web addresses into links; how notes are written: `../gem-review-app/docs/notes_style.md`, pipelines additions in `docs/reference/notes_style.md`). Clicking the pipeline name (or the **Everything**
 tab) shows every line on the pipeline, filters ignored, then its items, on one page.
 
 - `review_data.py` turns one scope's pending staging dirs into `work/review_data.json`:

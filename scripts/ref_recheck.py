@@ -203,6 +203,17 @@ def records(obj, path=()):
             yield from records(v, path + (i,))
 
 
+def candidate_refs(d):
+    """(candidate, ref column, urls) for each `candidates[]` entry of a discovery store. A new-row
+    candidate keeps its URLs in `refs` ({ref column: [url]}), not `proposed_refs`, so until
+    2026-12-23 this audit checked none of them and still reported 0 dead."""
+    for c in (d.get("candidates") or []) if isinstance(d, dict) else []:
+        refs = c.get("refs") if isinstance(c, dict) else None
+        for col, urls in (refs.items() if isinstance(refs, dict) else [("", refs)] if isinstance(refs, list) else []):
+            urls = [urls] if isinstance(urls, str) else urls or []
+            yield c, col, [u for u in urls if isinstance(u, str)]
+
+
 def _pid_of(rec, file_path: Path):
     return rec.get("project_id") or rec.get("pid") or (file_path.stem if file_path.stem.startswith("P") else "")
 
@@ -216,6 +227,7 @@ def self_reported_ok(rec, url) -> bool:
 
 def audit(staging_dirs, refresh=False):
     found = []          # (file, path, rec, pid)
+    cands = []          # (file, candidate, ref column, urls)
     urls = []
     for s in staging_dirs:
         for f in staged_files(s):
@@ -227,8 +239,19 @@ def audit(staging_dirs, refresh=False):
                 pid = _pid_of(rec, f) or (path and isinstance(d, dict) and d.get("project_id")) or ""
                 found.append((f, path, rec, pid))
                 urls += [u for u in rec["proposed_refs"] if isinstance(u, str) and not _is_archive(u)]
+            if f.name == "staged_new.json":
+                for c, col, us in candidate_refs(d):
+                    cands.append((f, c, col, us))
+                    urls += [u for u in us if not _is_archive(u)]
     live = liveness(urls, refresh=refresh, quiet=False)
     dead = []
+    for f, c, col, us in cands:
+        for u in us:
+            e = live.get(u.strip())
+            if e and e["dead"]:
+                dead.append({"file": f, "path": (), "pid": c.get("name") or c.get("slug") or "", "unit": col,
+                             "url": u, "status": e["status"], "self_reported_ok": self_reported_ok(c, u),
+                             "candidate": True})
     for f, path, rec, pid in found:
         for u in rec["proposed_refs"]:
             e = live.get(str(u).strip())
@@ -250,6 +273,10 @@ def _dump_like(original: str, data) -> str | None:
 
 def fix_wayback(dead, apply=False):
     snaps, fixed, unfixed = {}, [], []
+    # a discovery candidate is corrected in its vetted shard and re-merged, never swapped here
+    for d in [x for x in dead if x.get("candidate")]:
+        unfixed.append((d["file"], d["pid"], d["unit"], d["url"]))
+    dead = [x for x in dead if not x.get("candidate")]
     for u in sorted({d["url"] for d in dead}):
         snaps[u] = wayback_capture(u)
         print(f"  {'capture ' + snaps[u] if snaps[u] else 'NO usable capture'}  <-  {u}")
@@ -323,6 +350,9 @@ def main():
         flag = "  [the shard said it loaded]" if d["self_reported_ok"] else ""
         print(f"  DEAD {d['status']} {d['pid']:6} {str(d['unit'])[:28]:28} {d['url']}{flag}"
               f"  ({d['file'].relative_to(ROOT)})")
+    if a.staging and not n:
+        print("NOTHING WAS CHECKED: no proposed ref found there, so this is not a pass.")
+        sys.exit(2)
     if a.fix_wayback and dead:
         fixed, unfixed = fix_wayback(dead, apply=a.apply)
         print(f"\n{len(fixed)} unit ref(s) {'swapped' if a.apply else 'would be swapped'} for a capture; "

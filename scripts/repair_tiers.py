@@ -22,6 +22,7 @@ import argparse, glob, json, os, sys, collections
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from clean_notes import clean_store  # noqa: E402
 from merge_qc import (independence_qc, validated_tier, is_status_change,  # noqa: E402
                       load_sheet, STATUS_CHANGE_MIN_PUBLISHERS)
 
@@ -93,14 +94,16 @@ def repair(path, apply=False):
         if not chg:
             tier, notes = validated_tier(refs, source_verifs(r), tier, notes,
                                          cls=r.get("class_out"), ref_col=r.get("ref_col"))
-        if (tier0 == "high" and PROMO in notes and (r.get("class_out") == "UNRESOLVED"
+        if (tier0 == "high" and PROMO.strip() in " ".join([notes, *(r.get("qc_log") or [])]) and (r.get("class_out") == "UNRESOLVED"
                                                   or r.get("ref_col") == "__VALIDITY__")):
             tier, notes = "medium", notes.replace(PROMO, "").replace("  ", " ").strip()
+            r["qc_log"] = [m for m in r.get("qc_log") or [] if PROMO.strip() not in m]
         if tier != tier0:
             c[f"{tier0}->{tier}"] += 1
             r["tier"], r["researcher_notes"] = tier, notes
     if apply and c:
         doc.setdefault("meta", {})["tiers_repaired_20260930"] = dict(c)
+        clean_store(doc)
         json.dump(doc, open(path, "w"), indent=1, ensure_ascii=False)
     return c, len(res), sheet is not None
 

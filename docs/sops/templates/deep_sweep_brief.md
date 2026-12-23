@@ -137,7 +137,7 @@ parent-trunk rows and restate the aggregate-vs-segment rule for them.>`
                                                // __STATUS__ sentinel.
  "tier":"high",                                // high | medium | low | inferred | presumed
  "independent":true,                           // ≥2 AGREEING independent sources — rule 4
- "researcher_notes":"what you searched (incl. for the 2nd source), what you found, what you rejected and why, which OTHER cells/rows this document served"}
+ "researcher_notes":"laid out per 'How to write notes' below: what is proposed, where to find it, why, what was not found, which other rows this document covers"}
 ```
 
 Also emit:
@@ -157,6 +157,18 @@ Also emit:
 105.12 million m3/day → `105.12` + `mill.Sm3/day`). Never convert to the sheet's current unit; change the `*Units` value too.
 **Restore miles:** if the ref states the length in miles and the sheet holds a km conversion of it, stage a change back to the ref's figure + `mi` (old km value in `researcher_notes`); no second ref needed.
 A conversion may appear in `researcher_notes`, never in `values`.
+
+## How to write notes
+
+A GEM researcher who has never seen this repo reads `researcher_notes` at the bottom of a review card. Read `../gem-review-app/docs/notes_style.md` (the guide all GEM trackers share, relative to the repo root) and `docs/reference/notes_style.md` once before your first note. In short:
+
+* **Layout:** a short first paragraph that says what is proposed, naming the column and the values. Then labeled sections, each label on its own line ("Where to find it", "Why", "Why the sources differ", "What I could not find", "Watch out"), followed by short lines that start with "- ", with a blank line between sections. Real line breaks (`\n` in the JSON), never one block of text.
+* **Sources:** each named by what it is, with its full URL and the PDF page, section, table or row that holds the value, its key words quoted exactly. Never quote or locate something you did not see.
+* **Words:** short full sentences, no repo jargon (ref, tier, staged, shard, unit, class codes, rule numbers), abbreviations spelled out on first use, no em-dashes, arrows or slashes between alternatives.
+* **Not found:** say what was not found and where you looked.
+* **Phrases a script needs** (`fetch.py` for a page that was blocked) go on their own line at the end.
+
+## Vocabulary
 
 Controlled vocabulary is LOCKED and lowercase: `Status`, `RouteAccuracy`, `PipelineType`,
 `DelayType`, `ShelvedCancelledType`, `Delayed`, `Opposition`. Only `FIDStatus` is capitalized

@@ -61,6 +61,13 @@ CONTRACT = [
     "Key every record with `ref_col` and a `class_out` of REFS_ADDED / REVERIFIED / "
     "UNRESOLVED / DEAD_LINK / REF_BLOCKED / REF_UNSUPPORTED. Anything else is dropped without a word at workbook build — "
     "the research is done and vanishes.",
+    "researcher_notes are read by a person at the bottom of a review card. Read "
+    "../gem-review-app/docs/notes_style.md and docs/reference/notes_style.md once before the first "
+    "note. Lay each note out to be scanned: a short first paragraph that says what is proposed, "
+    "then labeled sections ('Where to find it', 'Why', 'What I could not find') of short lines "
+    "starting with '- ', a blank line between sections, real line breaks. Name each source with "
+    "its full URL and the page, table or row that holds the value, quoted exactly. Plain full "
+    "sentences, no repo jargon.",
     "BEFORE YOU FINISH run the coverage_gate command above. It names every unit you left "
     "unreported and every record that cannot merge. It is blocking: do not finish red.",
 ]

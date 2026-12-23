@@ -106,7 +106,7 @@ Add to the shard: "status_reviews": [
     "proposed_refs": ["https://...verified..."],
     "verifications": [{"url":"https://...","ok":true,"contains_value":true}],
     "tier": "high|medium|low", "independent": true, "source_language": "en",
-    "researcher_notes": "<what you searched, the newest dated evidence, your reasoning>" }
+    "researcher_notes": "<laid out as in How to write notes: the status, the newest dated evidence and where to find it, your reasoning, what you searched>" }
 ]` : ''
 
 const leanInstr = LEAN ? `
@@ -303,6 +303,22 @@ other research, never instead of it.
    not propagate across a fan-out by themselves). Limit: a SYSTEM figure is never a ref for a
    SEGMENT cell (aggregate-vs-segment rule) -- note it and file a validity concern instead.
 
+## How to write notes (every researcher_notes, recommendation, monitor_reason and verification note)
+A GEM researcher who has never seen this repo reads them at the bottom of a review card. Before your first
+note, read \`../gem-review-app/docs/notes_style.md\` and \`docs/reference/notes_style.md\` once. In short:
+- Lay the note out to be scanned: a short first paragraph that says what is proposed, naming the column and the
+  values. Then labeled sections, each label on its own line ("Where to find it", "What the sources say", "Why",
+  "Why the sources differ", "What I could not find", "Watch out"), each followed by short lines that start with
+  "- ", with a blank line between sections. Real line breaks (\\n in the JSON), never one block of text. A single
+  fact from a single source can be one short paragraph.
+- Name each source by what it is, with its full URL, and say where the value is: the PDF page, the section or
+  table, the row, and the key words quoted exactly. Never quote or locate something you did not see.
+- Plain words, short full sentences. No repo jargon (ref, tier, staged, shard, leg, unit, class codes, rule
+  numbers). Spell out abbreviations on first use. No em-dashes, arrows, or slashes between alternatives.
+- Say what was not found, and where you looked. Every note makes sense read alone.
+- Phrases a script needs (fetch.py for a blocked page, "OtherEnglishNames suggestion: <name>") go on their own
+  line at the end.
+
 ## What to do, IN THIS PRIORITY ORDER (existence + classification FIRST)
 1. EXISTENCE — Is this pipeline real? Find independent evidence it physically exists/is being built.
    If the ONLY traces are GEM-derived, or the sheet's cited source does not actually name this
@@ -372,7 +388,7 @@ Your upserts produce \`${STAGING}/rows/${pid}.json\` = a single JSON object EXAC
       "concern_type": "existence|duplicate|classification|attribution|spec|none",
       "recommendation": "<short human next step, e.g. 'reclassify as NGL' / 'merge into P####' / 'verify endpoint'>",
       "contested": {"<backend column the finding disputes>": "<candidate value, or \"\" if the evidence only says the current value is wrong>"},
-      "researcher_notes": "<the full finding — what you checked, what the sheet's own sources say, what independent sources say vs GEM, your reasoning>",
+      "researcher_notes": "<the full finding, laid out in labeled sections: what is in doubt, what the sheet's own sources say, what independent sources say, your reasoning>",
       "proposed_refs": ["https://...verified..."], "tier": "high|medium|low",
       "independent": true, "source_language": "en" }
   ],
@@ -383,7 +399,7 @@ Your upserts produce \`${STAGING}/rows/${pid}.json\` = a single JSON object EXAC
       "verifications": [{"url":"https://...","ok":true,"contains_value":true,"name_found":true,
                           "note":"<the phrase on the page that states the value and names the line>"}],
       "class_out": "REFS_ADDED|UNRESOLVED", "tier": "high|medium|low", "independent": true,
-      "source_language": "en", "researcher_notes": "<why this value / source; what you searched for a 2nd source>" }
+      "source_language": "en", "researcher_notes": "<laid out as in How to write notes: what is proposed, where to find it, why, what was not found>" }
   ],
   "cross_row_leads": [
     { "project_id": "<other PID from the roster>", "url": "https://...verified...",

@@ -261,6 +261,22 @@ LengthKnown and Capacity go in the unit the source states, with the matching uni
 Every filled value needs a verified ref in the matching "<X> [ref]" key — no orphan values, no
 orphan refs.
 
+## How to write notes (every researcher_notes, recommendation, monitor_reason and verification note)
+A GEM researcher who has never seen this repo reads them at the bottom of a review card. Before your first
+note, read \`../gem-review-app/docs/notes_style.md\` and \`docs/reference/notes_style.md\` once. In short:
+- Lay the note out to be scanned: a short first paragraph that says what is proposed, naming the column and the
+  values. Then labeled sections, each label on its own line ("Where to find it", "What the sources say", "Why",
+  "Why the sources differ", "What I could not find", "Watch out"), each followed by short lines that start with
+  "- ", with a blank line between sections. Real line breaks (\\n in the JSON), never one block of text. A single
+  fact from a single source can be one short paragraph.
+- Name each source by what it is, with its full URL, and say where the value is: the PDF page, the section or
+  table, the row, and the key words quoted exactly. Never quote or locate something you did not see.
+- Plain words, short full sentences. No repo jargon (ref, tier, staged, shard, leg, unit, class codes, rule
+  numbers). Spell out abbreviations on first use. No em-dashes, arrows, or slashes between alternatives.
+- Say what was not found, and where you looked. Every note makes sense read alone.
+- Phrases a script needs (fetch.py for a blocked page, "OtherEnglishNames suggestion: <name>") go on their own
+  line at the end.
+
 ## Output — write a shard, then return a summary
 Write ${STAGING}/discovery/vetted/${q.slug}.json EXACTLY shaped:
 { "slug": "${q.slug}", "class": "new_row|monitor|matched_existing",
@@ -271,9 +287,22 @@ Write ${STAGING}/discovery/vetted/${q.slug}.json EXACTLY shaped:
   "verifications": [ {"url":"https://...","ok":true,"contains_value":true} ],
   "tier": "high|medium|low", "independent": true, "source_language": "en",
   "monitor_reason": "<for monitor: which threshold leg failed>",
-  "researcher_notes": "<what you confirmed, sources, confidence tier, route notes>" }
+  "researcher_notes": "<laid out as in How to write notes: what the pipeline is, then labeled sections for status, length and capacity, owner, route, what was not found>" }
 Before finishing: \`python -c "import json; json.load(open('${STAGING}/discovery/vetted/${q.slug}.json'))"\`.
 Return ONLY a 2-line summary (class + strongest evidence). The shard is the deliverable.`
+
+const vetAll = (queue) => parallel(queue.map(q => () =>
+  agent(vetContract(q) + ADDENDUM, { label: `vet:${q.slug}`, phase: 'Vet', agentType: 'general-purpose', model: MODEL_VET })))
+
+// args.vetQueue = [{slug, name, note}] = vet only these already-queued candidates: no search, no consolidation.
+// Follows a stopBeforeVet run, one chunk per launch; queue.json must already hold every slug.
+if (Array.isArray(A.vetQueue)) {
+  if (!A.vetQueue.length) throw new Error('args.vetQueue is empty')
+  phase('Vet')
+  log(`Vet-only run: ${A.vetQueue.length} queued candidates.`)
+  const got = (await vetAll(A.vetQueue)).map((r, i) => ({ slug: A.vetQueue[i].slug, summary: r }))
+  return { queued: got.length, vetted: got.filter(g => g.summary).length, results: got }
+}
 
 phase('Search')
 log(`Discovery sweep for ${COUNTRY} (${COMMODITY}): ${STRATEGIES.length} strategy agents + ${seedChunks.length} seed agents (${SEEDS.length} seeds) vs a roster of ${A.roster.length} existing rows.`)
@@ -317,11 +346,15 @@ if (!consolidated.queue.length) {
   return { queued: 0, matched: consolidated.matched, seeds_unadjudicated: unadjudicated }
 }
 log(`${consolidated.queue.length} candidates queued for vetting (${consolidated.matched || 0} matched to existing rows, ${consolidated.dropped || 0} dropped).`)
+// args.stopBeforeVet = return the queue without vetting, so a run past the escalation threshold (>5 candidate
+// clusters in one country) gets a scope decision before one agent per candidate is spent (US crude, 2026-12-22).
+if (A.stopBeforeVet) {
+  log(`stopBeforeVet: ${consolidated.queue.length} candidates left in ${STAGING}/discovery/queue.json for a scope decision.`)
+  return { queued: consolidated.queue.length, vetted: 0, matched: consolidated.matched || 0, queue: consolidated.queue, seeds_unadjudicated: unadjudicated }
+}
 
 phase('Vet')
-const vetted = await parallel(consolidated.queue.map(q => () =>
-  agent(vetContract(q) + ADDENDUM, { label: `vet:${q.slug}`, phase: 'Vet', agentType: 'general-purpose', model: MODEL_VET })
-))
+const vetted = await vetAll(consolidated.queue)
 const done = vetted.filter(Boolean).length
 log(`Vetting complete: ${done}/${consolidated.queue.length}. Shards in ${STAGING}/discovery/vetted/ — next: scripts/merge_discovery_shards.py`)
 return { queued: consolidated.queue.length, vetted: done, matched: consolidated.matched || 0, seeds_unadjudicated: unadjudicated }

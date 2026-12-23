@@ -396,9 +396,8 @@ commodities, license, notes). Fetched by `fetch_arcgis.py` / `fetch_overpass.py`
 endpoints found during a run get appended there + a line here.
 
 - **Texas RRC** (`rrc_pipelines`) — the Railroad Commission's public pipeline layer, `gis.rrc.texas.gov/.../RRC_Public_Viewer_Srvs/MapServer/14`, answers `/query` with `f=geojson` (verified 2026-10-20 on T-4 permit 10370, the Hugh Brinson Abilene laterals). It names operator, system, subsystem, diameter and permit miles, so a feature can be tied to a row by permit number. The bare layer URL returns 403 to `url_verifier.py`; cite the query URL.
-- **BOEM** (US offshore) — ArcGIS REST; seeded as an entry with
-  an empty `url` + portal/discovery notes (no guessed FeatureServer paths — standing
-  rule 2). **NPMS** blocks bulk export → human cross-check only, not an entry.
+- **BOEM** (`boem_pipelines`, US offshore): the 2024 fourth quarter copy, selected by segment number. **NPMS** blocks bulk export, so it is a human cross-check only and has no entry.
+- **US crude layers** (added 2026-12-23): Texas crude is layer 13 of the `rrc_pipelines` service; `wyoming_pipelines`, `utah_pipelines` and `michigan_crude_pipelines` are state maps; `eia_crude_trunk_pipelines` is the last resort and never above `low`, since it draws 200 miles with as few as four points.
 - **Israel Land Registry plan store** (`israel_itur_tabot`) — statutory-plan (תמ"א/תב"ע)
   GIS bundles at `apps.land.gov.il/IturTabotData/download/<bucket>/<planID>.zip`: scanned
   blueprint JPG + JGW world file (EPSG:2039) = exact georeferencing, no GCP fit. Verified
@@ -406,10 +405,8 @@ endpoints found during a run get appended there + a line here.
   (רספ"ן; official gov.il pages Cloudflare-403, mirrors work) publish pipe-lay corridors as
   coordinate polygons — a citable vector source for offshore lines (NtM 113/2024 precedent).
 - **FERC eLibrary** (`ferc_elibrary`) — route figures from US interstate gas filings (Resource Report 1, environmental assessments). The site is a JavaScript app, but its JSON API answers plain POSTs: `AdvancedSearch` by docket finds the filings and `DownloadP8File` by file id returns the document (verified 2026-10-20; recipe in the yml entry). Public documents only, never CEII alignment sheets. The `filedownload?fileid=` link is the citable form; `url_verifier.py` reads the file behind it through the download API (2026-10-20), so it verifies like any PDF. Name the accession number in notes too. Its Resource Report figures are often GeoPDFs that carry the route as a vector path; read that path rather than tracing the picture (yml entry, P8327).
-- **OSM (Overpass)** — `man_made=pipeline`; every feature carries ODbL provenance.
-  **Caution:** ODbL is a share-alike license; whether it's acceptable for a GEM tracker
-  is **Baird's review call**, surfaced end-to-end (workbook License column), never
-  decided by the agent.
+- **OSM (Overpass)** — `man_made=pipeline`; every feature keeps its way ids and attribution. An ordinary route source with no license question at review (Baird 2026-12-23).
+- **Any other public web map** — oilandgasmaps and similar sites, public ArcGIS layers, company web maps. Scraping geometry from them is encouraged (Baird 2026-12-23); record the site and layer URL. Selection rule: `docs/sops/route_creation.md`.
 
 ## Facility gazetteer (GOGET / GOGPT — internal, non-citable)
 

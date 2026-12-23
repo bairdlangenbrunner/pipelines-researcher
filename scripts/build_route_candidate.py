@@ -439,7 +439,7 @@ def main() -> None:
                            "attribution": (prov or {}).get("attribution",
                                                            "© OpenStreetMap contributors"),
                            "osm_ids": (prov or {}).get("osm_ids", [])})
-            notes_bits.append("OSM/ODbL geometry — licensing acceptability is Baird's review call.")
+            notes_bits.append("The line comes from OpenStreetMap.")
         if args.method == "traced":
             gr = (fc.get("features", [{}])[0].get("properties") or {}).get("georef")
             georef = gr

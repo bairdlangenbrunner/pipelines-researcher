@@ -53,7 +53,7 @@ operational sequence.
    duplicate entities. It also prints the name in the ownership team's style
    (`docs/reference/owner_style.md`): stage THAT in `Owner<N>`, and put the source's spelling
    + any dropped acronym in `researcher_notes` (and the acronym in `data/owner_aliases.json`).
-6. Stage findings as `batches/<scope>/staging/<run>/staged_updates.json` (committed
+6. **Notes** (`researcher_notes`, `recommendation`, `monitor_reason`) follow the shared guide `../gem-review-app/docs/notes_style.md` plus `docs/reference/notes_style.md`: a short first paragraph, then labeled sections of short lines, each source with its URL and where the value is. Stage findings as `batches/<scope>/staging/<run>/staged_updates.json` (committed
    audit trail).
 7. Build the update workbook (no generic builder yet — copy the per-batch
    `build_update_workbook.py` pattern from `batches/united-states-oil/staging/update-delaware-express/`;

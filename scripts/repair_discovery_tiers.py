@@ -19,6 +19,7 @@ import argparse, glob, json, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from clean_notes import clean_store  # noqa: E402
 from merge_qc import independence_qc  # noqa: E402
 
 BOGUS = re.compile(r"\s*\[QC\] ([^\[]*?on [1-9]\d* surviving ref\(s\) from 0 publisher\(s\)[^\[]*?)(?=\s*\[QC\]|$)")   # 0 refs = a true message
@@ -27,7 +28,8 @@ INDEP_MSG = "independent=yes claimed"
 
 
 def repair(c):
-    notes = c.get("researcher_notes") or ""
+    # the message lives in qc_log since 2026-12-23, in the notes of older stores
+    notes = " ".join([c.get("researcher_notes") or "", *(c.get("qc_log") or [])]).strip()
     m = BOGUS.search(notes)
     if not m:
         return None
@@ -39,6 +41,8 @@ def repair(c):
     tier, indep, clean = independence_qc(urls, tier0, indep0, clean)
     before = (c.get("tier"), c.get("independent"))
     c["tier"], c["independent"], c["researcher_notes"] = tier, indep, clean
+    c.pop("qc_log", None)
+    clean_store(c)          # what is left of the old messages goes back to qc_log
     return before, (tier, indep)
 
 

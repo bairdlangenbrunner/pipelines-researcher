@@ -80,6 +80,9 @@ from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from clean_notes import split_note  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[1]
 ROUTES_REPO = REPO.parent / "GOIT-GGIT-pipeline-routes"
 SHEET_ID = "1foPLE6K-uqFlaYgLPAUxzeXfDO5wOOqE7tibNHeqTek"
@@ -269,7 +272,7 @@ def build_plan(args, tab: str, col_letter: dict, pid_letter: str) -> list[dict]:
             items.append({"pid": r["project_id"], "sheet_row": rows[0] + 4,
                           "proposed": r["proposed_sheet"], "acc": acc,
                           "cur_acc": (r.get("current_route_accuracy") or "").strip(),
-                          "researcher_notes": (r.get("researcher_notes") or "").strip()})
+                          "researcher_notes": split_note(r.get("researcher_notes") or "")[0].strip()})
 
     # SYNC GATE: never write route columns for a PID whose geometry is not live
     # in the routes repo (CLAUDE.md cardinal rule — the two halves are one unit).

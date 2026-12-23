@@ -44,6 +44,7 @@ from functools import lru_cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from clean_notes import MACHINE_TEXT, NOTE_FIELDS  # noqa: E402
 from merge_qc import BLOCK, is_ref_only, load_sheet, off_schema_keys, sheet_value  # noqa: E402
 
 
@@ -176,6 +177,18 @@ def load_scope_sheet(staging: Path):
 
 
 GAS_FUEL_VALUES = {"gas", "hydrogen", "gas and hydrogen", "coke oven gas"}  # lowercase since 2026-10-20
+# The oil/NGL tab's own Fuel words (GOIT snapshot 2026-12-21). An oil batch is judged against these,
+# never the gas list: the gas check rejected P3825 Laurel's 'oil products (only)' on 2026-12-22.
+OIL_FUEL_VALUES = {"oil", "NGL", "oil products (only)", "LPG", "oil, NGL", "NGL, oil products", "CO2",
+                   "oil, oil products", "condensate", "naphtha (only)", "oil, condensate",
+                   "naphtha, oil products", "condensate/NGL"}
+
+
+def _fuel_values(sheet) -> tuple[set, str]:
+    """(allowed Fuel words, tab label) for the tracker the sheet snapshot belongs to."""
+    if sheet is not None and "CapacityBcm/y" not in sheet.columns and "StartLocation [ref]" in sheet.columns:
+        return OIL_FUEL_VALUES, "oil/NGL"
+    return GAS_FUEL_VALUES, "gas"
 PIPELINE_TYPE_VALUES = {"transmission", "gathering", "distribution", "both transmission and gathering",
                         "both transmission and distribution", "both gathering and distribution"}
 DATA_CENTER_VALUES = {"yes", ""}  # Baird 2026-10-16: `yes` or blank, never `no` or `Yes`
@@ -299,11 +312,13 @@ def check(units: list[dict], fills: list[dict], sheet=None, pid: str = ""
                            "two decimals and a percent sign (\"100.00%\", \"1.00%\"), never 1 or 100")
         # `Fuel` on the gas tab takes one of four values (Baird 2026-10-09): never "natural gas",
         # "Natural Gas" or lowercase "gas". A value equal to the sheet's own is carried, not checked.
-        if "Fuel" in vals_ and str(vals_["Fuel"]).strip() not in GAS_FUEL_VALUES:
+        fuel_ok, fuel_tab = _fuel_values(sheet)
+        if "Fuel" in vals_ and str(vals_["Fuel"]).strip() not in fuel_ok:
             cur_fuel = sheet_value(sheet, pid, f.get("sheet_row"), "Fuel") if sheet is not None else None
             if str(vals_["Fuel"]).strip() != str(cur_fuel or "").strip():
-                why.append(f"`Fuel` = {vals_['Fuel']!r} — the gas tab takes only "
-                           + ", ".join(sorted(GAS_FUEL_VALUES)) + " (a plain gas pipeline is `gas`)")
+                why.append(f"`Fuel` = {vals_['Fuel']!r} — the {fuel_tab} tab takes only "
+                           + ", ".join(sorted(fuel_ok))
+                           + (" (a plain gas pipeline is `gas`)" if fuel_tab == "gas" else ""))
         # `PipelineType` takes transmission / gathering / distribution or a combination of two (Baird
         # 2026-10-14): never lateral, expansion, interstate, intrastate (EIA's labels) or free text.
         if "PipelineType" in vals_ and str(vals_["PipelineType"]).strip() \
@@ -542,6 +557,19 @@ def _aged_proposed(s: dict, sheet, pid: str) -> str:
             f"inferred, year = newest dated source + 2 shelved / + 4 cancelled) or say in researcher_notes why the project is alive")
 
 
+def _machine_text(o, where=""):
+    """(record, note field, the matched words) for every note that carries engine text."""
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k in NOTE_FIELDS and isinstance(v, str) and (m := MACHINE_TEXT.search(v)):
+                yield where, k, m.group(0)
+            elif isinstance(v, (dict, list)) and k != "qc_log":
+                yield from _machine_text(v, f"{where}.{k}" if where else k)
+    elif isinstance(o, list):
+        for i, v in enumerate(o):
+            yield from _machine_text(v, f"{where}[{i}]")
+
+
 def check_findings(shard: dict, sheet=None, pid: str = "") -> list[dict]:
     """The same ref-encoding defect, in the records `check()` never sees.
 
@@ -556,6 +584,10 @@ def check_findings(shard: dict, sheet=None, pid: str = "") -> list[dict]:
     fills[] checks, because none of it is a fill.
     """
     out: list[dict] = []
+    # script output in a note a person reads (Baird 2026-12-23, P2609)
+    for where, field, m in _machine_text(shard):
+        out.append({"ref_col": where, "why": f"{field} holds script output ({m!r}) -- say it in plain words "
+                                             "or leave it out (docs/reference/notes_style.md)"})
     # validity[] shape (Russia R6 DEFECTS #2): the merge recovers these, but the agent is
     # still running and can write the contract's shape in place.
     for i, v in enumerate(shard.get("validity") or []):

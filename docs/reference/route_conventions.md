@@ -100,11 +100,7 @@ reconciliation engine compares it spatially to the GEM route:
   done only after review.
 - **OSM geometry is not interchangeable with GulfPub's here.** It needs a wider
   overlap buffer (10 km vs 2 km) and, being Tier 3, never justifies a replacement on
-  its own. It also carries a **licensing** question GulfPub doesn't: ODbL is
-  share-alike, so whether OSM-derived coordinates may ship in a GEM route is **Baird's
-  call, surfaced end-to-end** (workbook License column) — never the agent's. Reading
-  OSM to *corroborate* an attribute is not redistribution; copying its coordinates
-  into a GEM route is.
+  its own. OSM-derived coordinates may be used in a GEM route like any other public geometry; there is no license question at review (Baird 2026-12-23).
 - If the GEM route is already `high`/`very high` and the geometries disagree badly,
   that is a `Route_Conflicts` review item, **not** a replacement.
 
@@ -141,8 +137,7 @@ cap. Distinct from a sweep suggestion (corridor + endpoints prose, `ROUTE_SUGGES
 - **No fabricated coordinates** (standing rule 2): lon/lat only from a vector source, a
   fitted georeference transform, or a sourced endpoint. Traces are pixels; GCPs carry
   `source_ref`.
-- **OSM/ODbL provenance** rides through to the workbook License column; ODbL
-  acceptability is Baird's review call, never the agent's.
+- **Source attribution** (OSM way ids included) rides through to the workbook License column; it is a record, not a review question (Baird 2026-12-23).
 - **GOGET/GOGPT facility gazetteer** anchors endpoints internally only — never a
   `[ref]`, never a corroboration source (standing rule 1).
 - **Replacement framing:** an existing GEM route → the candidate is flagged

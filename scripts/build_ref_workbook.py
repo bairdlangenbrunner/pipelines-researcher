@@ -81,6 +81,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_recon_workbook import (  # noqa: E402
     CONF_FILL, HEADER_FILL, J, _style_header, _write_sheet,
 )
+from clean_notes import clean_store, quiet_period  # noqa: E402
 from ref_pairs import OO_PRIMARY  # noqa: E402  (oo-tab ref cols: Owner/Operator [ref])
 from build_discovery_workbook import (  # noqa: E402  (discovery tabs in handoff mode)
     _compact_columns, _new_rows_view, _owner_refs_view,
@@ -406,7 +407,7 @@ def _status_columns(with_source=False):
         ("Proposed status", g("proposed_status"), 13),
         ("Proposed changes", lambda r: J([f"{k}={v}" for k, v in r.get("values", {}).items()]), 36),
         ("Evidence date", g("evidence_date"), 12),
-        ("Staleness rule", g("staleness_rule"), 13),
+        ("Quiet period", lambda r: quiet_period(r.get("staleness_rule")), 30),
         ("Proposed ref(s)", lambda r: J(r.get("proposed_refs", [])), 52),
         ("Verification status", _verif_summary, 22),
         ("Corroboration tier", g("tier"), 13),
@@ -2110,7 +2111,7 @@ def _build_handoff(staging: Path, out: Path, meta: dict, parts: dict, actions: d
                        f"{len(route_candidates)} — §8 candidate route GEOMETRY (staged "
                        "<PID>.geojson files, destination: the ROUTES REPO via a human branch+PR). "
                        "Method sets suggested RouteAccuracy (sidecar/gis/osm=high, digitized=medium, "
-                       "endpoints=low). License 'ODbL' = OSM-derived, acceptability is Baird's call. "
+                       "endpoints=low). License 'ODbL' = drawn from OpenStreetMap. "
                        "Red QC result = failed the validation gate (still listed, not applied). "
                        "Yellow Replacement? = a route already exists — review before replacing; a "
                        "route is NEVER auto-replaced."))
@@ -2392,6 +2393,7 @@ def main() -> None:
     data = json.loads(re.sub(r'("[A-Za-z0-9_]*Month[A-Za-z0-9_]*"\s*:\s*)"(January|February|March|April|May|June|July|August|September|October|November|December)"',
                              lambda m: m[1] + str(["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"].index(m[2]) + 1),
                              (Path(args.staging) / "staged_resolutions.json").read_text()))   # month names -> 1-12 (Baird 2026-10-14)
+    clean_store(data)          # engine messages stay out of every notes column
     meta = data.get("meta", {})
     # Optional: class-level escalations that no individual row action can carry (a whole
     # class of GEM values is wrong, an ingest defect, a scope ruling). Without this they
@@ -2764,7 +2766,7 @@ def main() -> None:
                            f"{len(route_candidates)} — §8 candidate route GEOMETRY (staged <PID>.geojson, "
                            "destination: the ROUTES REPO via a human branch+PR). Method sets suggested "
                            "RouteAccuracy (sidecar/gis/osm=high, digitized=medium, endpoints=low). License "
-                           "'ODbL' = OSM-derived (Baird's licensing call). Red QC result = failed the "
+                           "'ODbL' = drawn from OpenStreetMap. Red QC result = failed the "
                            "validation gate (listed, not applied). Yellow Replacement? = a route already "
                            "exists — a route is NEVER auto-replaced."))
 

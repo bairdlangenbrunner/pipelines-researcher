@@ -21,6 +21,7 @@ import argparse, collections, json, os, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from clean_notes import clean_store  # noqa: E402
 from merge_qc import bad_cost_units, verified_refs, iter_shards, qc_note, independence_qc  # noqa: E402
 
 
@@ -130,6 +131,7 @@ def main():
         meta["seed_ledger"] = ledger
         meta["seed_dispositions"] = dict(collections.Counter(e.get("disposition", "") for e in ledger))
     out_path = os.path.join(S, "staged_new.json")
+    clean_store(candidates)          # engine messages go to qc_log, never the notes a person reads
     json.dump({"meta": meta, "candidates": candidates}, open(out_path, "w"), indent=1)
     print(f"wrote {out_path}: {meta['class_counts']}")
 

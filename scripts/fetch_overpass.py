@@ -9,9 +9,8 @@ feature carries ODbL provenance:
                   attribution: "© OpenStreetMap contributors", ...osm tags}
 
 That provenance is MANDATORY and must survive into candidates.json, the staged
-record, and the workbook's License column — OSM is ODbL, and whether it can ship
-in a GEM tracker is Baird's licensing call at review, so it is never laundered into
-an unlabelled coordinate. Gaps between ways are kept as separate MultiLineString
+record, and the workbook's License column — OSM may be used
+like any other public source (Baird 2026-12-23), but its origin is always labeled. Gaps between ways are kept as separate MultiLineString
 parts; disconnected ways are NEVER bridged (no fabricated pipe).
 
 Usage:
@@ -332,11 +331,11 @@ def main() -> None:
         "include_lifecycle": bool(args.include_lifecycle),
         "lifecycle_keys": list(LIFECYCLE_KEYS) if args.include_lifecycle else ["man_made"],
         "fetched_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "notes": "ODbL — licensing acceptability for a GEM tracker is Baird's review call.",
+        "notes": "OpenStreetMap geometry; keep the attribution and way ids.",
     }
     (out_dir / f"{base}.meta.json").write_text(json.dumps(meta, indent=2))
     print(f"wrote {base}.geojson — {len(feats)} feature(s) from {len(lines)} OSM way(s); "
-          f"license: ODbL (flagged for review)")
+          f"license: ODbL (attribution kept)")
 
 
 if __name__ == "__main__":

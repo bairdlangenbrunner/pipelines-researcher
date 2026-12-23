@@ -60,6 +60,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 import normalize as N
+from clean_notes import clean_store
 from ref_pairs import OO_PRIMARY
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -291,6 +292,7 @@ def load_staged_context(staging_dirs: list[str | Path]) -> dict:
         f = d / "staged_resolutions.json"
         if f.exists():
             data = json.loads(f.read_text())
+            clean_store(data)
             loaded = True
             for r in data.get("resolutions", []):
                 pid = r.get("project_id", "")
@@ -359,6 +361,7 @@ def load_staged_context(staging_dirs: list[str | Path]) -> dict:
         f = d / "staged_new.json"
         if f.exists():
             data = json.loads(f.read_text())
+            clean_store(data)
             loaded = True
             for c in data.get("candidates", []):
                 if c.get("applied"):
@@ -375,6 +378,7 @@ def load_staged_context(staging_dirs: list[str | Path]) -> dict:
         f = d / "staged_updates.json"
         if f.exists():
             data = json.loads(f.read_text())
+            clean_store(data)
             loaded = True
             for pid, row in (data.get("rows") or {}).items():
                 ctx["researched_pids"].add(pid)

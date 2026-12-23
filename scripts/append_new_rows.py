@@ -58,6 +58,7 @@ sys.path.insert(0, str(ROOT / "review_app"))
 
 import entity_style  # noqa: E402
 from apply_route_candidates import SHEET_ID, a1  # noqa: E402
+from clean_notes import split_note  # noqa: E402
 from build_discovery_workbook import OWNER_REF_KEYS, REF_ALIAS  # noqa: E402
 
 ET = ZoneInfo("America/New_York")
@@ -284,7 +285,7 @@ def tracker_cells(c, header, unmapped):
             unmapped[rc] += 1
     for col, urls in refs.items():
         cells[col] = ", ".join(dedup(urls))
-    notes = str(c.get("researcher_notes") or "").strip()
+    notes = split_note(str(c.get("researcher_notes") or ""))[0].strip()     # goes to the live ResearcherNotes cell
     parent = str((c.get("values") or {}).get("Parent") or "").strip()
     if parent and parent.lower() not in notes.lower():
         notes = (notes + " " if notes else "") + f"Parent company named by the sources: {parent}."

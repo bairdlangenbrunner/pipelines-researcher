@@ -66,6 +66,7 @@ import scopes  # noqa: E402
 import staged_store  # noqa: E402
 import store  # noqa: E402
 from trackers.pipelines.config import make_key  # noqa: E402  (store puts ../gem-review-app on sys.path)
+from clean_notes import clean_store  # noqa: E402
 from ref_pairs import OO_PRIMARY  # noqa: E402
 from adapter_base import geodesic_km  # noqa: E402
 from build_ref_workbook import J, _annotate_kept_refs, _ref_cell_text  # noqa: E402
@@ -225,7 +226,9 @@ def _listish(v):
 
 
 def _read_json(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    d = json.loads(Path(path).read_text(encoding="utf-8"))
+    clean_store(d)          # engine messages never reach a card, whatever wrote the store (Baird 2026-12-23)
+    return d
 
 
 def _rel(d, root):
@@ -1273,6 +1276,7 @@ def _item(e):
     r = e.rec
     obj = {k: v for k, v in r.items() if v not in ("", None, [], {}, False)}
     obj.pop("project_id", None)
+    obj.pop("qc_log", None)          # the merge's own messages
     if e.kind == "concern" and e.colid.startswith("ref-check:"):
         obj["concern_type"] = "ref_unverified"
         obj.setdefault("recommendation", _REF_CHECK_TEXT.get(r.get("class_out"), ""))

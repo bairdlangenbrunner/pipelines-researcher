@@ -27,9 +27,8 @@ What each row carries beyond the raw diff:
     replaces let 52 traces be filed as one undifferentiated pile.
   * `coverage` — 'partial' when the reference covers a sliver of the GEM row, so a
     0.1 km OSM stub is never read as corroborating a 105 km pipeline.
-  * `license` — from the source manifest. OSM is ODbL share-alike; whether its
-    coordinates may ship in a GEM route is Baird's call, never laundered into an
-    unlabelled value.
+  * `license` — from the source manifest. Kept as a record of origin;
+    OSM coordinates may be used in a GEM route (Baird 2026-12-23).
 Nothing here is applied, and a single Tier-2/3 value never reaches green alone.
 """
 from __future__ import annotations

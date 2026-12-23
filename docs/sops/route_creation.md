@@ -51,13 +51,9 @@ transform is not trusted — emit whatever partial geometry is possible AND a
 suggestions, the verified refs, the endpoints) so the map can be finished by hand in
 QGIS. Registration failure is productive, not a dead end.
 
-**OSM / ODbL.** Every OSM feature carries `{source: "OSM", license: "ODbL",
-attribution: "© OpenStreetMap contributors", osm_ids}` end-to-end into the workbook's
-License column. Whether ODbL is acceptable for a GEM tracker is **Baird's call at
-review** — the workflow surfaces it, never decides it. Disconnected OSM ways stay
-separate `MultiLineString` parts — **gaps are never bridged**.
+**Which geometry sources may be used (Baird 2026-12-23): all of them.** Always check the Texas Railroad Commission layer for any line that touches Texas, plus any other geometry that can be found online: other state maps, federal layers, company maps, public ArcGIS layers, OpenStreetMap, oilandgasmaps, and any other web map that turns up. Scraping geometry from a public web map is encouraged. Licensing is not a review question, because the routes are processed here and never borrowed directly. Keep the source name, layer URL, OSM way ids and attribution in the feature properties, the License column and PROVENANCE.md, but do not ask about the license in a note or a card. Disconnected OSM ways stay separate `MultiLineString` parts — **gaps are never bridged**. Two limits remain: never get around a login or token, and hold back anything that looks like it was posted by mistake (a contractor's unverified working file, a copy of the restricted National Pipeline Mapping System) and tell Baird.
 
-**When OSM may be used (Baird 2026-11-05).** OSM is not trusted by default (2026-10-02, 2026-10-20 for US gas). Use an OSM line only when it is explicitly high resolution and much better than every other available source, and write the comparison against the best non-OSM source into PROVENANCE.md. First case: P4457 Lowman (OSM way 1282145901, 555 points, 0.2 km mean gap to the company-map trace).
+**Choosing between sources (replaces the 2026-11-05 OSM rule).** OSM is an ordinary route source. Use the most detailed source that matches the row on operator, end points, diameter and length, and say in PROVENANCE.md which others were compared. A line that fits on length alone is not a match.
 
 **The EIA ArcGIS natural gas pipeline layer is a last resort (Baird 2026-11-06).** It is generalized (MEP: 21 points over 487 miles). Look first for OSM (under the rule above), then a map found online: company system or segment maps, FERC eLibrary GeoPDFs or resource report figures, state GIS shapefiles, or another scrapable web map, extracted or traced. Use the EIA layer only when none of those exists, and say in PROVENANCE.md what was searched first. It can still serve as a coarse cross-check (P0213 and P5926, 2026-11-06).
 
@@ -164,8 +160,7 @@ Workbook: `batches/<scope>/deliverables/pipelines_batch_<stamp>_<scope>_route-cr
   escalation/**conflict**, never a replacement (mirrors `replacement_candidate()`).
 - **GOGET/GOGPT drive geometry internally only** — never a `[ref]`, never a
   corroboration source.
-- **OSM/ODbL** provenance rides through end-to-end; the licensing acceptability call is
-  Baird's at review.
+- **Source attribution** (OSM way ids included) rides through end-to-end; there is no license question at review (Baird 2026-12-23).
 - **Multi-segment PIDs → one merged file.** Never point a deep-sweep merge
   (`merge_deepsweep_shards.py`) at a route-creation staging dir — it drops `__ROUTE__`
   records on re-merge.
@@ -181,8 +176,7 @@ and GEM-free. Full checklist: `docs/sops/qc.md`.
 ## Escalation gates
 
 Stop and report rather than mass-producing weak geometry if: **>30%** of a batch lands
-on rung 3/4 (weak sourcing across the country); a candidate is **ODbL-only** geometry
-(licensing decision); a replacement is proposed **against a `high`/`very high` GEM
+on rung 3/4 (weak sourcing across the country); a replacement is proposed **against a `high`/`very high` GEM
 route** (conflict, not replacement); or a whole class of length ratios looks
 systematically off (likely a segment-vs-network granularity misread, not a finding).
 

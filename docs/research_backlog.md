@@ -93,6 +93,7 @@ Roster `applied` is blank for every country, deliverable presence is not a signa
 
 ## 4. Decisions needed from Baird
 
+- **US crude: is Four Corners East, Four Corners West or Bonito still running?** All three were real crude lines missing from the tracker, held off the new-row list because no source settles the status (Baird 2026-12-23: leave open). Four Corners East (about 105 mi) and West (77 mi, Bisti to the Gallup refinery) lost their customer when the refinery idled in August 2020; Bonito (71 mi, offshore Louisiana) was last described as flowing in December 2020. Sources are on the monitor cards in `batches/united-states-oil/staging/discovery-crude-20261222/staged_new.json`.
 - **Repair the `independent` flag across the staged batches and rebuild their workbooks** — one command
   (`repair_independence.py --all --apply`), but it changes researchers' current review surfaces. The gate was
   tightened 2026-09-04 to count distinct PUBLISHERS rather than ref count (two articles on one outlet were
