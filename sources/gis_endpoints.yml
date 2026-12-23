@@ -32,10 +32,11 @@ rrc_pipelines:
     SUBSYSTEM_NAME, DIAMETER, T4PERMIT, T4PERMIT_MILES, COMMODITY, INTERSTATE, STATUS,
     COUNTY_NAME. Select by T4PERMIT (the T-4 permit number) or OPERATOR plus SUBSYSTEM_NAME.
     The bare layer URL returns 403 to url_verifier.py; the query URL returns data.
+    Crude oil lines are in layer 13 of the same service (verified 2026-12-23, same fields). Ask for geometry in batches of about 60 object IDs; larger pages return HTTP 500.
 
 boem_pipelines:
   kind: arcgis
-  url: ""
+  url: "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/Oil_And_Natural_Gas_Pipelines_Gulf_2024Q4/FeatureServer/0"
   portal: "https://www.data.boem.gov/Mapping/Files/PipelinesArcGIS.html"
   coverage: "US Gulf of Mexico OCS — offshore pipelines"
   commodities: [oil, gas]
@@ -43,6 +44,47 @@ boem_pipelines:
   notes: >
     BOEM offshore pipeline geometry. Offshore lines: expect the landfall/endpoint
     checks in validate_route_candidate.py to run in offshore-lenient mode.
+    The url is the 2024 fourth quarter copy (verified 2026-12-23). Select by segment number.
+
+wyoming_pipelines:
+  kind: arcgis
+  url: "https://gis.deq.wyo.gov/arcgis/rest/services/RS_RMP_WEB_MAP/WY_BLM_WPCI_ELECTRIC_COMPARE/MapServer/279"
+  portal: "https://gis.deq.wyo.gov/arcgis/rest/services"
+  coverage: "Wyoming, USA: pipelines of all kinds, company names from the 1990s and 2000s"
+  commodities: [oil, gas, ngl]
+  license: "Public state map server; no origin or terms stated"
+  notes: >
+    Fields OPER_NM, PIPELN_NM, DIAMETER, CMDTY_DESC, PIPE_STATU. Match on the old operator name, pipe size and ends (verified 2026-12-23 on six crude lines).
+
+utah_pipelines:
+  kind: arcgis
+  url: "https://services5.arcgis.com/Mc2lczOZGUNC7Ov5/arcgis/rest/services/ENERGY_AND_MINING_Oil_and_Gas/FeatureServer/17"
+  portal: "https://services5.arcgis.com/Mc2lczOZGUNC7Ov5/arcgis/rest/services/ENERGY_AND_MINING_Oil_and_Gas/FeatureServer"
+  coverage: "Utah, USA: oil, products and gas pipelines"
+  commodities: [oil, gas, ngl]
+  license: "Public map; no license stated"
+  notes: >
+    Fields Owner, Product, Diameter, Comments. "Petroleum" means crude and "Petroleum Products" means refined (verified 2026-12-23).
+
+michigan_crude_pipelines:
+  kind: arcgis
+  url: "https://services3.arcgis.com/943LBv9FP414WfDO/arcgis/rest/services/LIQUID_TRANSMISSION_PIPELINES_CRUDE_SIMPLE_MI/FeatureServer/15"
+  portal: "https://services3.arcgis.com/943LBv9FP414WfDO/arcgis/rest/services/LIQUID_TRANSMISSION_PIPELINES_CRUDE_SIMPLE_MI/FeatureServer"
+  coverage: "Michigan, USA: crude oil transmission lines by operator"
+  commodities: [oil]
+  license: "Public map; no license stated"
+  notes: >
+    Names the operator only, with no line name or pipe size (verified 2026-12-23).
+
+eia_crude_trunk_pipelines:
+  kind: arcgis
+  url: "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/Crude_Oil_Trunk_Pipelines_1/FeatureServer/0"
+  portal: "https://atlas.eia.gov/"
+  coverage: "USA: 236 crude oil trunk lines"
+  commodities: [oil]
+  license: "US federal public record"
+  notes: >
+    Last resort only, accuracy low: a line of 200 miles can have four points (verified 2026-12-23). Fields Opername, Pipename.
 
 # NPMS (npms.phmsa.dot.gov) is intentionally NOT an arcgis entry: the National
 # Pipeline Mapping System blocks bulk/programmatic export (public viewer is
@@ -72,11 +114,11 @@ osm_overpass:
   portal: "https://www.openstreetmap.org/"
   coverage: "worldwide — man_made=pipeline ways/relations"
   commodities: [all]
-  license: "ODbL — © OpenStreetMap contributors (Baird's licensing call at review)"
+  license: "ODbL — © OpenStreetMap contributors"
   notes: >
     Not a per-layer URL — driven by fetch_overpass.py --area/--bbox --substance.
-    Every feature ships with source=OSM/license=ODbL provenance; whether ODbL
-    geometry can enter a GEM tracker is decided at review, never assumed.
+    Every feature ships with source=OSM/license=ODbL provenance as a record;
+    OSM geometry may be used like any other public source (Baird 2026-12-23).
 
 ferc_elibrary:
   kind: download
