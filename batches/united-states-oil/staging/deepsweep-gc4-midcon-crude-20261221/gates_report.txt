@@ -1,0 +1,82 @@
+sweep gates — 410 records, 30 rows
+
+A  source diversity (<2 distinct hosts on a sourced row)  (3)
+    P0139: 11 sourced unit(s), hosts=['sec.gov']
+    P2633: 9 sourced unit(s), hosts=['sec.gov']
+    P2634: 9 sourced unit(s), hosts=['sec.gov']
+
+B  tier `high` without a verified ref (status changes: 2 refs on 2 hosts)  (0)
+    PASS — every high tier is backed (status changes on 2+ independent origins)
+
+C  `high` leaning on a dominant document (>=15 units)  (12)
+    P0060 Fuel [ref]: dominant ['https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm']
+    P0060 Status [ref]: dominant ['https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm']
+    P0060 Capacity [ref]: dominant ['https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm']
+    P0060 Owner [ref]: dominant ['https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm']
+    P0060 __STATUS__: dominant ['https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm']
+    P0060 StartLocation [ref]: dominant ['https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm']
+    P0060 EndLocation [ref]: dominant ['https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm']
+    P0060 __VALIDITY__: dominant ['https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm']
+    P2598 Fuel [ref]: dominant ['https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm']
+    P2598 Owner [ref]: dominant ['https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm']
+    P2598 StartLocation [ref]: dominant ['https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm']
+    P2598 EndLocation [ref]: dominant ['https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm']
+
+D  independent=true with <2 verified refs  (0)
+    PASS — the independence flag matches the rubric
+
+E  orphan refs / unsourced sourced-values  (0)
+    PASS — no orphans in either direction
+
+F  banned or GEM sources  (0)
+    PASS — 0 GEM surfaces, 0 blocklisted
+
+G/H  skipped — no harvest_screen.json (pass --pool to enable)
+
+I  relevance: sourced unit whose refs do NOT name the pipeline (name_found=false)  (0)
+    PASS — every checked ref names the pipeline
+
+I' relevance UNCHECKED (no name_found on any ok verification)  (0)
+    PASS — every sourced unit carries a relevance check
+
+J  owed blanks with no record at all (fills owed 29, FILL records staged 108)  (0)
+    PASS — every owed blank was reported on (filled or honest UNRESOLVED)
+
+L  uncited values NEVER WORKED (MISSING_REF units owed 235; 7 more unresolved but with notes)  (0)
+    PASS — every value the sheet carries uncited was reported on (sourced or honest UNRESOLVED)
+
+M  prose where a pasteable value belongs (values{} / contested{} entry)  (0)
+    PASS — every proposed value is cell content, not a recommendation
+
+N  values{} / contested{} key that is not a sheet column (ambiguous + dropped by the workbook)  (0)
+    PASS — every proposed value names a real backend header
+
+O  owner names not in the ownership team's style (proposed Owner<N> / Operator values; docs/reference/owner_style.md)  (0)
+    PASS — every proposed owner name is team-styled
+
+O' owner names with no legal form (team omits it only when a quick search finds none)  (0)
+    PASS — every proposed owner carries a legal form
+
+O'' owner names with an unadopted canonical candidate (alias / fuzzy / form conflict — decide by hand)  (1)
+    P0084 Owner1: 'Great Salt Plains Midstream Crude LLC' ~ 'Great Salt Plains Midstream Holdings LLC'
+
+P  value changed on an older EIA release without the newest (EIA-NaturalGasPipelineProjectsOct2026.xlsx)  (0)
+    PASS — every EIA-based value change cites the newest release
+
+K  REFS_ADDED on exactly one verified ref (informational: green, not yet independent)  (53)
+    P0084 Fuel [ref]
+    P0084 Capacity [ref]
+    P0090 Fuel [ref]
+    P0090 Capacity [ref]
+    P0090 Operator [ref]
+    P0093 Fuel [ref]
+    P0093 FuelSource [ref]
+    P0093 StartLocation [ref]
+    P0100 Status [ref]
+    P0100 Start [ref]
+    … 43 more
+
+dominant documents (one origin carrying many units):
+     31  https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm
+     22  https://www.sec.gov/Archives/edgar/data/1276187/000127618726000013/et-20251231.htm
+     16  https://www.enbridge.com/~/media/Enb/Documents/Factsheets/FS_EnergyInfrastructureAssets.pdf?la=en
