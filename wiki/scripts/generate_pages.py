@@ -37,7 +37,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, "scripts"))
-sys.path.insert(0, os.path.join(REPO, "..", "goit-ggit-data-ops", "gem-wiki"))
+sys.path.insert(0, os.path.join(REPO, "..", "oil-gas-data-ops", "gem-wiki"))
 os.chdir(REPO)  # wiki_common reads data/ paths relative to the repo
 
 import _common as C  # noqa: E402

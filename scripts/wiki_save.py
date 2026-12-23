@@ -43,7 +43,7 @@ import argparse, json, re, sys, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'goit-ggit-data-ops' / 'gem-wiki'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'oil-gas-data-ops' / 'gem-wiki'))
 import gemwiki as g
 import wiki_log
 

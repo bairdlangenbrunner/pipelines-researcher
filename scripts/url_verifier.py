@@ -88,7 +88,7 @@ _UA = "Mozilla/5.0 (compatible; pipelines-researcher/1.0)"
 # bot walls. GEM's infra admin recognizes a specific leading token in this string in
 # the firewall logs (a Cloudflare rule keyed on it let this traffic through Under Attack
 # Mode, 2026-08-07 to 08-11). That token is a credential, so it is never committed: it is
-# read from the GEMWIKI_USER_AGENT env var, the same one goit-ggit-data-ops/gem-wiki/
+# read from the GEMWIKI_USER_AGENT env var, the same one oil-gas-data-ops/gem-wiki/
 # gemwiki.py reads, so both repos present as one client. Ask Baird for the value. With
 # the variable unset, fetches still work while Cloudflare is quiet; if gem.wiki starts
 # 403ing "cf-mitigated: challenge", set it first.

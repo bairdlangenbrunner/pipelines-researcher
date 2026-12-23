@@ -214,7 +214,7 @@ def record(title, summary, text=None):
 
 
 def from_history(since):
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'goit-ggit-data-ops' / 'gem-wiki'))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'oil-gas-data-ops' / 'gem-wiki'))
     import gemwiki as g
     s = g.session(login=True)
     contribs = g.user_contribs(s, 'Baird Langenbrunner', end=f'{since}T00:00:00Z')
@@ -230,7 +230,7 @@ def from_history(since):
 
 
 def live_texts(titles):
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'goit-ggit-data-ops' / 'gem-wiki'))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'oil-gas-data-ops' / 'gem-wiki'))
     import gemwiki as g
     s, out = g.session(login=True), {}
     for i in range(0, len(titles), 50):
