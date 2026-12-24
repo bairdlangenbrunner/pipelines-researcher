@@ -1,4 +1,4 @@
-import sys,json; sys.path.insert(0,"<local folder>/gis"); from look import *
+import sys,json; sys.path.insert(0,"<local folder>//gis"); from look import *
 OUT="batches/united-states-oil/staging/route-creation-crude-20261223/source_geometry/"
 WL="https://gis.deq.wyo.gov/arcgis/rest/services/RS_RMP_WEB_MAP/WY_BLM_WPCI_ELECTRIC_COMPARE/MapServer/279"
 UL="https://services5.arcgis.com/Mc2lczOZGUNC7Ov5/arcgis/rest/services/ENERGY_AND_MINING_Oil_and_Gas/FeatureServer/17"
@@ -56,7 +56,7 @@ def O(ids): return [{"type":"Feature","properties":{"osm_way":e["id"],**e.get("t
 def gen(b): return [e["id"] for e in els if "Genesis" in e["tags"].get("operator","") and b[0]<e["geometry"][0]["lon"]<b[1] and b[2]<e["geometry"][0]["lat"]<b[3]]
 OS=("OpenStreetMap","https://www.openstreetmap.org/"); LIC="Open Database License (ODbL), credit OpenStreetMap contributors"
 def osm(slug,ids,sel,opn=(),why='no company, state or federal map found shows it.'):
-    f=O(set(ids)); assert len(f)==len(set(ids)); big=max(f,key=lambda x:L(x["geometry"]["coordinates"]))["properties"]["osm_way"]; dump(slug,f,[("OpenStreetMap, longest piece",f"https://www.openstreetmap.org/way/{big}")],"high","This is a mapped route for the new row, taken from OpenStreetMap.",sel,["OpenStreetMap was used because it draws this line in detail and "+why],["OpenStreetMap data carries its own license, which asks for credit. Please confirm it may go in the routes repository.",*opn],license=LIC,odbl=True)
+    f=O(set(ids)); assert len(f)==len(set(ids)); big=max(f,key=lambda x:L(x["geometry"]["coordinates"]))["properties"]["osm_way"]; dump(slug,f,[("OpenStreetMap, longest piece",f"https://www.openstreetmap.org/way/{big}")],"high","This is a mapped route for the new row, taken from OpenStreetMap.",sel,["OpenStreetMap was used because it draws this line in detail and "+why],[*opn],license=LIC,odbl=True)
     print("  ids",sorted(ids)); [print("   ",x["properties"].get("name"),x["properties"].get("description","")[:80]) for x in f if x["properties"].get("description")]
     big=max(f,key=lambda x:L(x["geometry"]["coordinates"]))["properties"]["osm_way"]; q=OUT+slug+"-oil-pipeline.geojson"; d=json.load(open(q)); d["selection"]["refs"]=[f"https://www.openstreetmap.org/way/{big}"]; d["selection"]["selection"]+=" Way numbers: "+", ".join(map(str,sorted(set(ids))))+"."; json.dump(d,open(q,"w"))
 osm("jay",gen((-88.4,-86.6,30.5,31.6)),"Pieces used: every line of operator Genesis Pipeline in southern Alabama and the Florida panhandle, from Castleberry and Black Jack Creek to Jay and on to Saraland.")

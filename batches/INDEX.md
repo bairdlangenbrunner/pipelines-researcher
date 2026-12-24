@@ -520,21 +520,28 @@ applied). See docs/workflows.md "Batch artifacts".
 ## united-states-oil
 
 - `staging/append-new-rows-20261219` — no store — invisible to discovery
+- `staging/append-new-rows-20261223` — no store — invisible to discovery
 - `staging/deepsweep-gc1-permian-crude-20261218` — rows=46 fills=54 updates=0 status-pending=0 refs(REFS_ADDED=311, REVERIFIED=3, UNRESOLVED=67) routes=0 new(none) decided 0a/0h/2r/0s of 368
 - `staging/deepsweep-gc2-louisiana-gulf-crude-20261221` — rows=36 fills=68 updates=0 status-pending=0 refs(REFS_ADDED=224, UNRESOLVED=76) routes=0 new(none) decided 0a/0h/0r/0s of 292
 - `staging/deepsweep-gc3-texas-crude-20261221` — rows=64 fills=182 updates=0 status-pending=5 refs(REFS_ADDED=351, REVERIFIED=1, UNRESOLVED=165) routes=0 new(none) decided 0a/0h/0r/0s of 539
 - `staging/deepsweep-gc4-midcon-crude-20261221` — rows=30 fills=92 updates=0 status-pending=0 refs(REFS_ADDED=158, UNRESOLVED=83) routes=0 new(none) decided 0a/0h/0r/0s of 250
 - `staging/deepsweep-mw-crude-20261221` — rows=53 fills=166 updates=0 status-pending=2 refs(REFS_ADDED=315, REF_UNSUPPORTED=1, UNRESOLVED=164) routes=0 new(none) decided 2a/0h/0r/0s of 483
+- `staging/deepsweep-products-20261223` — rows=26 fills=87 updates=0 status-pending=4 refs(REFS_ADDED=69, REF_BLOCKED=1, REF_UNSUPPORTED=2, REVERIFIED=10, UNRESOLVED=27) routes=0 new(none) decided —
 - `staging/deepsweep-west-crude-20261222` — rows=33 fills=80 updates=0 status-pending=1 refs(REFS_ADDED=139, REF_UNSUPPORTED=5, REVERIFIED=5, UNRESOLVED=49) routes=0 new(none) decided 1a/0h/0r/0s of 225
 - `staging/discovery-buckeye-20261218` — rows=0 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 12
-- `staging/discovery-crude-20261222` [update] — rows=4 fills=4 updates=0 status-pending=0 refs(none) routes=0 new(matched_existing=18, monitor=13, new_row=109) decided 0a/0h/0r/0s of 131
+- `staging/discovery-crude-20261222` [update] — rows=4 fills=4 updates=0 status-pending=0 refs(none) routes=0 new(matched_existing=18, monitor=13) decided 0a/0h/0r/0s of 131
+- `staging/discovery-products-20261223` [update] — rows=1 fills=1 updates=0 status-pending=0 refs(none) routes=0 new(matched_existing=7, monitor=13, new_row=121) decided —
 - `staging/discovery-seeds-crude-20261222` — no store — invisible to discovery
+- `staging/discovery-seeds-products-20261223` — no store — invisible to discovery
 - `staging/route-creation-buckeye-20261219` [route-creation] — rows=8 fills=0 updates=0 status-pending=0 refs(none) routes=8 new(none) decided 0a/0h/0r/0s of 8
-- `staging/route-creation-crude-20261223` [route-creation] — rows=51 fills=0 updates=0 status-pending=0 refs(none) routes=51 new(none) decided —
+- `staging/route-creation-crude-20261223` [route-creation] — rows=95 fills=0 updates=0 status-pending=0 refs(none) routes=95 new(none) decided 0a/0h/0r/0s of 95
+- `staging/route-creation-crude-sunoco-20261224` [route-creation] — rows=2 fills=0 updates=0 status-pending=0 refs(none) routes=2 new(none) decided 0a/0h/0r/0s of 2
+- `staging/route-creation-products-20261223` [route-creation] — rows=119 fills=0 updates=0 status-pending=0 refs(none) routes=119 new(none) decided —
 - `staging/route-creation-taproot-20261221` [route-creation] — rows=1 fills=0 updates=0 status-pending=0 refs(none) routes=1 new(none) decided —
 - `staging/update-delaware-express` [update] — rows=2 fills=0 updates=33 status-pending=0 refs(none) routes=0 new(none) decided —
 - `staging/update-expansion-zero-length-20261220` [update] — rows=13 fills=11 updates=0 status-pending=0 refs(REFS_ADDED=9) routes=0 new(none) decided 0a/0h/0r/0s of 20
 - `staging/update-liquids-pilot-20261211` [update] — rows=2 fills=1 updates=0 status-pending=0 refs(REFS_ADDED=2, REF_UNSUPPORTED=2) routes=0 new(none) decided 0a/0h/0r/0s of 3
+- `staging/update-p0140-wood-river-20261223` [update] — rows=1 fills=9 updates=0 status-pending=0 refs(none) routes=0 new(none) decided —
 - `staging/update-permian-express` [update] — rows=4 fills=0 updates=20 status-pending=0 refs(none) routes=0 new(none) decided —
 - `deliverables/pipelines_batch_20261218_1245_ET_united-states-oil-gc1_deepsweep.xlsx`
 - `deliverables/pipelines_batch_20261219_1142_ET_united-states-oil-buckeye_discovery.xlsx`
@@ -543,10 +550,11 @@ applied). See docs/workflows.md "Batch artifacts".
 - `deliverables/pipelines_batch_20261221_2236_ET_united-states-oil-gc4_deepsweep.xlsx`
 - `deliverables/pipelines_batch_20261222_1323_ET_united-states-oil-mw_deepsweep.xlsx`
 - `deliverables/pipelines_batch_20261222_1408_ET_united-states-oil-west_deepsweep.xlsx`
-- `deliverables/pipelines_batch_20261223_1258_ET_united-states-oil-crude_discovery.xlsx`
 - `deliverables/pipelines_batch_20261223_1323_ET_united-states-oil-crude_discovery.xlsx`
-- `deliverables/pipelines_batch_20261223_1352_ET_united-states-oil-crude_route-creation.xlsx`
-- `archive/` — 1 superseded/applied file(s)
+- `deliverables/pipelines_batch_20261223_1416_ET_united-states-oil-crude_route-creation.xlsx`
+- `deliverables/pipelines_batch_20261223_1852_ET_united-states-oil-products_deepsweep.xlsx`
+- `deliverables/pipelines_batch_20261224_0329_ET_united-states-oil-products_discovery.xlsx`
+- `archive/` — 4 superseded/applied file(s)
 
 ## uzbekistan-gas
 

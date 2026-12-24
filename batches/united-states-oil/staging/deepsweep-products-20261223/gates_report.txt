@@ -1,0 +1,79 @@
+sweep gates — 259 records, 26 rows
+
+A  source diversity (<2 distinct hosts on a sourced row)  (1)
+    P7273: 6 sourced unit(s), hosts=['kindermorgan.com']
+
+B  tier `high` without a verified ref (status changes: 2 refs on 2 hosts)  (6)
+    P2647 Status [ref]: 1 verified ref(s), hosts=['dog.dnr.alaska.gov']
+    P7273 Status [ref]: 1 verified ref(s), hosts=['kindermorgan.com']
+    P7351 Status [ref]: 1 verified ref(s), hosts=['bicmagazine.com']
+    P7358 Status [ref]: 1 verified ref(s), hosts=['kindermorgan.com']
+    P7360 Status [ref]: 1 verified ref(s), hosts=['kindermorgan.com']
+    P7361 Status [ref]: 1 verified ref(s), hosts=['kindermorgan.com']
+
+C  `high` leaning on a dominant document (>=15 units)  (7)
+    P0115 Status [ref]: dominant ['https://www.kindermorgan.com/Operations/Products/Index']
+    P0115 Length [ref]: dominant ['https://www.kindermorgan.com/Operations/Products/Index']
+    P0115 __STATUS__: dominant ['https://www.kindermorgan.com/Operations/Products/Index']
+    P7358 Length [ref]: dominant ['https://www.kindermorgan.com/Operations/Products/Index']
+    P7361 Length [ref]: dominant ['https://www.kindermorgan.com/Operations/Products/Index']
+    P7362 Length [ref]: dominant ['https://www.kindermorgan.com/Operations/Products/Index']
+    P7362 Status [ref]: dominant ['https://www.kindermorgan.com/Operations/Products/Index']
+
+D  independent=true with <2 verified refs  (0)
+    PASS — the independence flag matches the rubric
+
+E  orphan refs / unsourced sourced-values  (0)
+    PASS — no orphans in either direction
+
+F  banned or GEM sources  (0)
+    PASS — 0 GEM surfaces, 0 blocklisted
+
+G/H  skipped — no harvest_screen.json (pass --pool to enable)
+
+I  relevance: sourced unit whose refs do NOT name the pipeline (name_found=false)  (0)
+    PASS — every checked ref names the pipeline
+
+I' relevance UNCHECKED (no name_found on any ok verification)  (0)
+    PASS — every sourced unit carries a relevance check
+
+J  owed blanks with no record at all (fills owed 22, FILL records staged 96)  (0)
+    PASS — every owed blank was reported on (filled or honest UNRESOLVED)
+
+L  uncited values NEVER WORKED (MISSING_REF units owed 64; 3 more unresolved but with notes)  (0)
+    PASS — every value the sheet carries uncited was reported on (sourced or honest UNRESOLVED)
+
+M  prose where a pasteable value belongs (values{} / contested{} entry)  (2)
+    P0115 FuelSource [ref]/values:FuelSource [over 120 chars]: 'oil products come from nine refineries in Mississippi and Louisiana, from other products pipeline systems, and'
+    P7272 Background [ref]/values:Background [https://]: 'AL: "The Diamondback Brownsville Expansion Project would convert an 8-inch diameter propane pipeline and a pre'
+
+N  values{} / contested{} key that is not a sheet column (ambiguous + dropped by the workbook)  (0)
+    PASS — every proposed value names a real backend header
+
+O  owner names not in the ownership team's style (proposed Owner<N> / Operator values; docs/reference/owner_style.md)  (0)
+    PASS — every proposed owner name is team-styled
+
+O' owner names with no legal form (team omits it only when a quick search finds none)  (0)
+    PASS — every proposed owner carries a legal form
+
+O'' owner names with an unadopted canonical candidate (alias / fuzzy / form conflict — decide by hand)  (1)
+    P6489 Owner1: 'Enterprise TE Products Pipeline Co LLC' ~ 'Enterprise Products Co'
+
+P  value changed on an older EIA release without the newest (EIA-NaturalGasPipelineProjectsOct2026.xlsx)  (0)
+    PASS — every EIA-based value change cites the newest release
+
+K  REFS_ADDED on exactly one verified ref (informational: green, not yet independent)  (74)
+    P0006 Start [ref]
+    P0006 Length [ref]
+    P0006 StartLocation [ref]
+    P0006 Diameter [ref]
+    P0115 Fuel [ref]
+    P0115 Diameter [ref]
+    P0115 EndLocation [ref]
+    P0136 Fuel [ref]
+    P0136 Status [ref]
+    P0136 StartLocation [ref]
+    … 64 more
+
+dominant documents (one origin carrying many units):
+     20  https://www.kindermorgan.com/Operations/Products/Index
