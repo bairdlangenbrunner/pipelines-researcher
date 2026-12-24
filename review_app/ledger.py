@@ -158,7 +158,7 @@ def main(argv=None):
     except StoreError as e:
         sys.exit(f"{e}\nnothing was recorded (not in the store, not in a staging dir)")
     for r in saved:
-        what = r.get("call") or r.get("decision")
+        what = r.get("call") or r.get("decision") or ""
         print(f"{'UNDO ' if r.get('undecided') else ''}{what:<14} {r['key']}  store row {r.get('row')}  id {r['id']}")
     print(f"{len(saved)} records in the store and in {len({r['dir'] for r in saved})} staging dir(s). "
           "Accepted cells reach the sheet only via review_app/push.py (plan, ask Baird, --apply).")

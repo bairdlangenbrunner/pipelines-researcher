@@ -9,7 +9,7 @@ Route candidates for 119 of the 121 new rows staged in `../discovery-products-20
 - `build_routes.py` turns the picks into `candidate_routes/`, `candidates.json`, `staged_resolutions.json` and `worklist.json`. To add a line, add a source file and run it again.
 - No gap inside a mapped line is bridged. Thirteen rows with no map are straight sketches between places with a published location. A few more are partly mapped, with one straight last part that is marked in the source file and stated in the note.
 
-The rows have no ProjectID yet. Each candidate is keyed `new:<slug>` and its file is `candidate_routes/new-<slug>.geojson`. Rename it when the row is appended.
+The rows were appended to the sheet on 2026-12-24 as P8503 to P8623. Each candidate is now keyed and named by its ProjectID, and `project_ids.json` maps the original short names to the ProjectIDs.
 
 ## Sources
 
