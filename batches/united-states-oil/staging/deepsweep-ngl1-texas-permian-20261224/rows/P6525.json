@@ -1,0 +1,376 @@
+{
+ "project_id": "P6525",
+ "pipeline_name": "EPIC NGL Pipeline",
+ "sheet_row": 66,
+ "wiki": "https://www.gem.wiki/EPIC_NGL_Pipeline",
+ "validity": [
+  {
+   "segment_name": "Capacity Expansion",
+   "verdict": "concern",
+   "concern_type": "spec",
+   "recommendation": "Keep the row. Change capacity to 125000 bpd and expected start to late 2026, and clear the diameter.",
+   "contested": {
+    "Capacity": "125000",
+    "StartYear1": "2026",
+    "Diameter": ""
+   },
+   "researcher_notes": "The expansion is real, but Capacity, StartYear1 and Diameter look out of date or wrong.\n\nWhy\n- The 2023 plan was 75000 bpd more, to 250000: https://web.archive.org/web/20230913122453/https://rbnenergy.com/ready-for-it-part-5-permian-basin-production-growth-drives-ngl-pipeline-buildout\n- It became 175000 to 225000 (done in 2025) and then to 350000: https://www.sec.gov/Archives/edgar/data/1534701/000153470125000153/psx-20250930_ex991.htm and https://www.sec.gov/Archives/edgar/data/1534701/000153470126000035/psx-2026930_ex991.htm\n- The first step added pumps, not pipe.\n\nOtherEnglishNames suggestion: Coastal Bend Pipeline",
+   "proposed_refs": [
+    "https://web.archive.org/web/20230913122453/https://rbnenergy.com/ready-for-it-part-5-permian-basin-production-growth-drives-ngl-pipeline-buildout",
+    "https://www.sec.gov/Archives/edgar/data/1534701/000153470125000153/psx-20250930_ex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000035/psx-2026930_ex991.htm"
+   ],
+   "tier": "medium",
+   "independent": true,
+   "source_language": "en"
+  }
+ ],
+ "fills": [
+  {
+   "segment_name": "Capacity Expansion",
+   "sheet_row": 66,
+   "ref_col": "Construction [ref]",
+   "value_cols": [
+    "ConstructionYear"
+   ],
+   "primary_value_col": "ConstructionYear",
+   "values": {
+    "ConstructionYear": "2023"
+   },
+   "primary_value": "2023",
+   "proposed_refs": [
+    "https://web.archive.org/web/20230913122453/https://rbnenergy.com/ready-for-it-part-5-permian-basin-production-growth-drives-ngl-pipeline-buildout"
+   ],
+   "verifications": [
+    {
+     "url": "https://web.archive.org/web/20230913122453/https://rbnenergy.com/ready-for-it-part-5-permian-basin-production-growth-drives-ngl-pipeline-buildout",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Read in full with fetch.py. The automatic checker timed out on the Internet Archive."
+    }
+   ],
+   "class_out": "REFS_ADDED",
+   "tier": "medium",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "ConstructionYear 2023 now has a source.\n\nWhere to find it\n- https://web.archive.org/web/20230913122453/https://rbnenergy.com/ready-for-it-part-5-permian-basin-production-growth-drives-ngl-pipeline-buildout (September 2023), section on the EPIC Y-Grade Pipeline Expansion: \"EPIC is adding up to 75 Mb/d of capacity ... via additional pump stations and minor modifications to existing ones.\"\n\nWhy\n- The article describes the work as under way in 2023. It does not give the day work started."
+  },
+  {
+   "segment_name": "Capacity Expansion",
+   "sheet_row": 66,
+   "ref_col": "Diameter [ref]",
+   "value_cols": [
+    "Diameter",
+    "DiameterUnits"
+   ],
+   "primary_value_col": "Diameter",
+   "values": {
+    "Diameter": "",
+    "DiameterUnits": ""
+   },
+   "primary_value": "",
+   "proposed_refs": [],
+   "verifications": [],
+   "class_out": "REFS_ADDED",
+   "tier": "medium",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "I propose clearing Diameter (24) and DiameterUnits (in). This expansion adds pumps, not new pipe.\n\nWhere to find it\n- https://web.archive.org/web/20230913122453/https://rbnenergy.com/ready-for-it-part-5-permian-basin-production-growth-drives-ngl-pipeline-buildout , EPIC expansion section: capacity is added \"via additional pump stations and minor modifications to existing ones.\"\n\nWhy\n- GEM leaves diameter blank and length 0 for an expansion with no new pipe. The 24 inch figure belongs on the main line, P2675."
+  },
+  {
+   "segment_name": "Capacity Expansion",
+   "sheet_row": 66,
+   "ref_col": "StartLocation [ref]",
+   "value_cols": [
+    "StartLocation",
+    "StartState/Province",
+    "StartCountryOrArea"
+   ],
+   "primary_value_col": "StartLocation",
+   "values": {
+    "StartLocation": "Loving",
+    "StartState/Province": "New Mexico",
+    "StartCountryOrArea": "United States"
+   },
+   "primary_value": "Loving",
+   "proposed_refs": [
+    "https://epicmid.com/wp-content/uploads/2022/06/FERC-No.-2.11.0.pdf"
+   ],
+   "verifications": [
+    {
+     "url": "https://epicmid.com/wp-content/uploads/2022/06/FERC-No.-2.11.0.pdf",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Page loads and states the value."
+    }
+   ],
+   "class_out": "REFS_ADDED",
+   "tier": "high",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "I propose StartLocation Loving and StartState/Province New Mexico. The sheet says \"Loving NM / Crane TX (Permian)\" in Texas.\n\nWhere to find it\n- https://epicmid.com/wp-content/uploads/2022/06/FERC-No.-2.11.0.pdf , rate table: \"DLK Black River Gas Processing Plant near Loving, New Mexico\" is an origin point.\n\nWhy\n- Loving is the town in New Mexico, not Loving County, Texas. The same tariff lists a separate origin in Loving County, Texas.\n- I found no source giving Crane, Texas as a start point."
+  },
+  {
+   "segment_name": "Capacity Expansion",
+   "sheet_row": 66,
+   "ref_col": "EndLocation [ref]",
+   "value_cols": [
+    "EndLocation",
+    "EndState/Province",
+    "EndCountryOrArea"
+   ],
+   "primary_value_col": "EndLocation",
+   "values": {
+    "EndLocation": "Robstown TX (+ 165-mi Sweeny Lateral)",
+    "EndState/Province": "Texas",
+    "EndCountryOrArea": "United States"
+   },
+   "primary_value": "Robstown TX (+ 165-mi Sweeny Lateral)",
+   "proposed_refs": [
+    "https://epicmid.com/epic-y-grade-announces-completion-of-ngl-super-system-stretching-from-corpus-christi-to-sweeny-texas-including-strategic-connections-to-premium-purity-markets/",
+    "https://web.archive.org/web/20250723104048/https://www.businesswire.com/news/home/20211005006201/en/EPIC-Y-Grade-Announces-Completion-of-NGL-Super-System-Stretching-From-Corpus-Christi-to-Sweeny-Texas-Including-Strategic-Connections-to-Premium-Purity-Markets"
+   ],
+   "verifications": [
+    {
+     "url": "https://epicmid.com/epic-y-grade-announces-completion-of-ngl-super-system-stretching-from-corpus-christi-to-sweeny-texas-including-strategic-connections-to-premium-purity-markets/",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Page loads and states the value."
+    },
+    {
+     "url": "https://web.archive.org/web/20250723104048/https://www.businesswire.com/news/home/20211005006201/en/EPIC-Y-Grade-Announces-Completion-of-NGL-Super-System-Stretching-From-Corpus-Christi-to-Sweeny-Texas-Including-Strategic-Connections-to-Premium-Purity-Markets",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Read in full with fetch.py. The automatic checker timed out on the Internet Archive."
+    }
+   ],
+   "class_out": "REFS_ADDED",
+   "tier": "high",
+   "independent": true,
+   "source_language": "en",
+   "researcher_notes": "EndLocation is confirmed.\n\nWhere to find it\n- https://epicmid.com/epic-y-grade-announces-completion-of-ngl-super-system-stretching-from-corpus-christi-to-sweeny-texas-including-strategic-connections-to-premium-purity-markets/ , first paragraph: \"165-mile pipeline from the EPIC Robstown, Texas, fractionation complex, to the Sweeny fractionation and storage complex\".\n- https://web.archive.org/web/20250723104048/https://www.businesswire.com/news/home/20211005006201/en/EPIC-Y-Grade-Announces-Completion-of-NGL-Super-System-Stretching-From-Corpus-Christi-to-Sweeny-Texas-Including-Strategic-Connections-to-Premium-Purity-Markets is the archived newswire copy of the same company release.\n\nHow I opened the pages: with fetch.py. The newswire page refused it, so I read the Internet Archive copy."
+  },
+  {
+   "segment_name": "Capacity Expansion",
+   "sheet_row": 66,
+   "ref_col": "Owner [ref]",
+   "value_cols": [
+    "Owner1",
+    "Owner1%",
+    "Owner2",
+    "Owner2%",
+    "Owner3",
+    "Owner3%",
+    "Owner4",
+    "Owner4%",
+    "Owner5",
+    "Owner5%",
+    "Owner6",
+    "Owner6%",
+    "Owner7",
+    "Owner7%",
+    "Owner8",
+    "Owner8%",
+    "Owner9",
+    "Owner9%",
+    "Owner10",
+    "Owner10%",
+    "Owner11",
+    "Owner11%"
+   ],
+   "primary_value_col": "Owner1",
+   "values": {
+    "Owner1": "Coastal Bend Y-Grade Pipeline LP",
+    "Owner1%": "100.00%",
+    "Owner2": "",
+    "Owner2%": "",
+    "Owner3": "",
+    "Owner3%": "",
+    "Owner4": "",
+    "Owner4%": "",
+    "Owner5": "",
+    "Owner5%": "",
+    "Owner6": "",
+    "Owner6%": "",
+    "Owner7": "",
+    "Owner7%": "",
+    "Owner8": "",
+    "Owner8%": "",
+    "Owner9": "",
+    "Owner9%": "",
+    "Owner10": "",
+    "Owner10%": "",
+    "Owner11": "",
+    "Owner11%": ""
+   },
+   "primary_value": "Coastal Bend Y-Grade Pipeline LP",
+   "proposed_refs": [
+    "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-2025_12x31xex21.htm",
+    "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm"
+   ],
+   "verifications": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-2025_12x31xex21.htm",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Page loads and states the value."
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Page loads and states the value."
+    }
+   ],
+   "class_out": "REFS_ADDED",
+   "tier": "medium",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "I propose Owner1 Coastal Bend Y-Grade Pipeline LP (100.00%) in place of Phillips 66, its parent.\n\nWhere to find it\n- https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm , business combinations note: Phillips 66 bought EPIC Y-Grade, LP on April 1, 2025 and calls the business Coastal Bend.\n- https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-2025_12x31xex21.htm , subsidiary list: \"Coastal Bend Y-Grade Pipeline, LP\".\n\nWhy\n- GEM records the company that holds the line, not the parent.\n\nWhat I could not find\n- No source says the subsidiary by name owns the added capacity, or that nobody shares in it. The pipeline table shows a 78 percent interest in the line as a whole.",
+   "tab": "operators_owners",
+   "oo_sheet_row": 5178
+  },
+  {
+   "segment_name": "Capacity Expansion",
+   "sheet_row": 66,
+   "ref_col": "Capacity [ref]",
+   "value_cols": [
+    "Capacity",
+    "CapacityUnits"
+   ],
+   "primary_value_col": "Capacity",
+   "values": {
+    "Capacity": "125000",
+    "CapacityUnits": "bpd"
+   },
+   "primary_value": "125000",
+   "proposed_refs": [
+    "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000035/psx-2026930_ex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/1534701/000153470125000153/psx-20250930_ex991.htm"
+   ],
+   "verifications": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000035/psx-2026930_ex991.htm",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Page loads and states the value."
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1534701/000153470125000153/psx-20250930_ex991.htm",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Page loads and states the value."
+    }
+   ],
+   "class_out": "REFS_ADDED",
+   "tier": "medium",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "I propose Capacity 125000 bpd for this row, up from 75000. It is the added amount still being built.\n\nWhere to find it\n- https://www.sec.gov/Archives/edgar/data/1534701/000153470125000153/psx-20250930_ex991.htm (October 2025): the first phase raised capacity \"from 175 MBD to 225 MBD\". MBD means thousand barrels per day.\n- https://www.sec.gov/Archives/edgar/data/1534701/000153470126000035/psx-2026930_ex991.htm (October 2026), strategic update bullets: \"full ramp-up to 350 MBD in early 2027\".\n\nWhy\n- 350000 minus 225000 is 125000. The completed 50000 is counted in the main line, P2675.\n- The old 75000 matches a 2023 plan to reach 250000: https://web.archive.org/web/20230913122453/https://rbnenergy.com/ready-for-it-part-5-permian-basin-production-growth-drives-ngl-pipeline-buildout\n- If you would rather keep the main line at 175000, this row would be 175000."
+  },
+  {
+   "segment_name": "Capacity Expansion",
+   "sheet_row": 66,
+   "ref_col": "Start [ref]",
+   "value_cols": [
+    "StartYear1",
+    "StartMonth1"
+   ],
+   "primary_value_col": "StartYear1",
+   "values": {
+    "StartYear1": "2026",
+    "StartMonth1": 10
+   },
+   "primary_value": "2026",
+   "proposed_refs": [
+    "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000035/psx-2026930_ex991.htm"
+   ],
+   "verifications": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000035/psx-2026930_ex991.htm",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Page loads and states the value."
+    }
+   ],
+   "class_out": "REFS_ADDED",
+   "tier": "medium",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "I propose StartYear1 2026 and StartMonth1 10. The sheet says October 2025.\n\nWhere to find it\n- https://www.sec.gov/Archives/edgar/data/1534701/000153470126000035/psx-2026930_ex991.htm , strategic update bullets: \"initial volumes expected in the fourth quarter of 2026 and full ramp-up to 350 MBD in early 2027\".\n\nWhy\n- 10 stands for the start of the fourth quarter. It is an expected date, not a reported start."
+  }
+ ],
+ "status_reviews": [
+  {
+   "segment_name": "Capacity Expansion",
+   "sheet_row": 66,
+   "current_status": "construction",
+   "verdict": "confirm",
+   "proposed_status": "construction",
+   "proposed_changes": {},
+   "evidence_date": "2026-10",
+   "staleness_rule": "",
+   "proposed_refs": [
+    "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000035/psx-2026930_ex991.htm"
+   ],
+   "verifications": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000035/psx-2026930_ex991.htm",
+     "ok": true,
+     "contains_value": true
+    }
+   ],
+   "tier": "high",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "Status construction still holds.\n\nWhere to find it\n- https://www.sec.gov/Archives/edgar/data/1534701/000153470126000035/psx-2026930_ex991.htm (October 28, 2026): \"Progressed the Coastal Bend expansion project, with initial volumes expected in the fourth quarter of 2026\".\n\nWhat I could not find\n- No report as of December 2026 that the added capacity has started."
+  }
+ ],
+ "cross_row_leads": [],
+ "wiki_citations_read": [
+  {
+   "url": "https://epicpipelinelp.com/wp-content/uploads/2018/12/epic-presentation-12-5-18.pdf",
+   "outcome": "dead",
+   "tried": [
+    "url_verifier (requests → scripts/fetch.py ladder: curl → curl_cffi → clearance cookie)",
+    "Wayback CDX index (statuscode:200, newest first)"
+   ],
+   "note": "Does not load (status 404, HTTP 404 [cert chain unverified — retried with TLS verification off; page is live, identity not cryptographically confirmed]); no Wayback capture answering 200."
+  },
+  {
+   "url": "https://www.eia.gov/petroleum/data.php",
+   "outcome": "no_value",
+   "note": "General petroleum data index. No mention of EPIC or this pipeline."
+  },
+  {
+   "url": "https://www.businesswire.com/news/home/20211005006201/en/EPIC-Y-Grade-Announces-Completion-of-NGL-Super-System-Stretching-From-Corpus-Christi-to-Sweeny-Texas-Including-Strategic-Connections-to-Premium-Purity-Markets",
+   "outcome": "used",
+   "read_via": "https://web.archive.org/web/20250723104048/https://www.businesswire.com/news/home/20211005006201/en/EPIC-Y-Grade-Announces-Completion-of-NGL-Super-System-Stretching-From-Corpus-Christi-to-Sweeny-Texas-Including-Strategic-Connections-to-Premium-Purity-Markets",
+   "tried": [
+    "scripts/fetch.py: 403 Access Denied",
+    "wayback CDX: 20250723104048 copy read"
+   ],
+   "note": "Company release on the Sweeny extension."
+  },
+  {
+   "url": "https://www.offshore-technology.com/marketdata/epic-ngl-phase-i-iii-ngl-pipeline-the-us/",
+   "outcome": "no_value",
+   "note": "Gives 24 in and a 2020 start. Nothing on the expansion."
+  },
+  {
+   "url": "https://web.archive.org/web/20220219032100/https://epicmid.com/epic-y-grade-pipeline/",
+   "outcome": "no_value",
+   "note": "700 miles, 24 in, natural gas liquids. Nothing on the expansion."
+  }
+ ],
+ "summary": "\"P6525: EPIC natural gas liquids line, now Phillips 66 Coastal Bend. Owner, capacity and dates updated; see records.\""
+}

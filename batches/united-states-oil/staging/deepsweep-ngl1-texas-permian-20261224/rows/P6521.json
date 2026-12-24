@@ -1,0 +1,112 @@
+{
+ "project_id": "P6521",
+ "pipeline_name": "Bahia Pipeline",
+ "sheet_row": 1070,
+ "wiki": "https://www.gem.wiki/Bahia_Pipeline",
+ "validity": [
+  {
+   "segment_name": "",
+   "verdict": "concern",
+   "concern_type": "spec",
+   "recommendation": "Change the start month from May to December 2025. Decide whether to keep a cost that is calculated rather than reported.",
+   "contested": {
+    "StartMonth1": 12,
+    "Cost": "1625000000"
+   },
+   "researcher_notes": "The line is real and in service. Two details need a look. Its length, sizes and capacity agree with Enterprise's annual report.\n\nStart month\n- Enterprise's 2025 annual report says the line was \"placed into service in December 2025\": https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm . The sheet has month 5.\n\nCost\n- No source states 1,625,000,000 dollars. It equals ExxonMobil's 650 million dollar payment divided by its 40% share: https://www.sec.gov/Archives/edgar/data/1061219/000119312525288857/d13633d8k.htm\n\nAlso checked\n- The annual report gives 550 miles, 24-inch and 30-inch pipe, and 600,000 barrels per day, matching the sheet: https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm",
+   "proposed_refs": [
+    "https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm"
+   ],
+   "tier": "high",
+   "independent": false,
+   "source_language": "en"
+  }
+ ],
+ "fills": [
+  {
+   "segment_name": "",
+   "sheet_row": 1070,
+   "ref_col": "Cost [ref]",
+   "value_cols": [
+    "Cost",
+    "CostUnits"
+   ],
+   "primary_value_col": "Cost",
+   "values": {
+    "Cost": "1625000000",
+    "CostUnits": "USD"
+   },
+   "primary_value": "1625000000",
+   "proposed_refs": [],
+   "verifications": [],
+   "class_out": "UNRESOLVED",
+   "tier": "low",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "Cost stays at 1,625,000,000 dollars, but no source states that number. It looks like a calculation.\n\nWhere the figure seems to come from\n- Enterprise's filing of November 20, 2025: https://www.sec.gov/Archives/edgar/data/1061219/000119312525288857/d13633d8k.htm . It says ExxonMobil pays about 650 million dollars as its share of costs to date, for a 40% interest. 650 million divided by 0.4 is 1,625 million.\n\nWhat I checked\n- The Rigzone article now on the sheet does not state a total cost: https://www.rigzone.com/news/exxonmobil_to_acquire_40_percent_of_bahia_ngl_pipeline-21-nov-2025-182362-article/\n- Enterprise's October 2023 announcement gives no cost for Bahia alone: https://ir.enterpriseproducts.com/node/43336/pdf\n- S&P Global reported 3.1 billion dollars for four projects together, including Bahia.\n- Enterprise's 2025 annual report and a web search."
+  }
+ ],
+ "status_reviews": [
+  {
+   "segment_name": "",
+   "sheet_row": 1070,
+   "current_status": "operating",
+   "verdict": "confirm",
+   "proposed_status": "operating",
+   "proposed_changes": {
+    "StartYear1": 2025,
+    "StartMonth1": 12
+   },
+   "evidence_date": "2026-09",
+   "staleness_rule": "",
+   "proposed_refs": [
+    "https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm",
+    "https://www.sec.gov/Archives/edgar/data/1061219/000106121926000031/epd-20260930.htm"
+   ],
+   "verifications": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Placed into service in December 2025."
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1061219/000106121926000031/epd-20260930.htm",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Third-quarter 2026 report: Bahia placed into service in December 2025 and earning fees."
+    }
+   ],
+   "tier": "high",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "Status stays operating. The start month should be December 2025, not May.\n\nWhere to find it\n- Enterprise's 2025 annual report: https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm . The line \"began commercial operations in December 2025\".\n- Enterprise's third-quarter 2026 report: https://www.sec.gov/Archives/edgar/data/1061219/000106121926000031/epd-20260930.htm . It reports earnings from the line during 2026."
+  }
+ ],
+ "cross_row_leads": [],
+ "wiki_citations_read": [
+  {
+   "url": "https://ir.enterpriseproducts.com/node/43336/pdf",
+   "outcome": "no_value",
+   "read_via": "Wayback copy 20250725002049 read with scripts/fetch.py",
+   "tried": [
+    "scripts/fetch.py on live page: 403",
+    "wayback CDX: captures found, 20250725002049 read"
+   ],
+   "note": "October 2023 announcement: 550 miles, 600,000 barrels per day, 24 and 30 inch. No cost for Bahia alone."
+  },
+  {
+   "url": "https://www.spglobal.com/commodityinsights/en/market-insights/latest-news/natural-gas/103123-pipeline-operator-enterprise-to-invest-31-bil-on-ngls-infrastructure-in-permian-basin",
+   "outcome": "no_value",
+   "read_via": "Wayback copy 20240705161401",
+   "tried": [
+    "scripts/fetch.py on live page: 403",
+    "wayback CDX: captures found, 20240705161401 read"
+   ],
+   "note": "3.1 billion dollars covers four projects; no Bahia cost."
+  }
+ ],
+ "summary": "Operating confirmed; start month should be December 2025; cost 1625000000 is calculated, not stated."
+}

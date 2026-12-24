@@ -53,7 +53,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_shard_coverage import _norm_url, check, check_wiki_reads, load_units  # noqa: E402
+from check_shard_coverage import _norm_url, check, check_wiki_reads, load_scope_sheet, load_units  # noqa: E402
 
 LIST_KEYS = ("validity", "fills", "status_reviews", "cross_row_leads")
 # Not in LIST_KEYS: an old shard without it stays a legacy shard (coverage only warns).
@@ -180,7 +180,7 @@ def upsert(shard: dict, kind: str, records: list[dict]) -> tuple[int, int]:
 
 def progress_line(staging: Path, pid: str, shard: dict) -> str:
     units = load_units(staging).get(pid, [])
-    unreported, silent, malformed = check(units, list(shard.get("fills") or []))
+    unreported, silent, malformed = check(units, list(shard.get("fills") or []), load_scope_sheet(staging), pid)
     done = len(units) - len(unreported)
     extra = []
     if silent:
@@ -218,7 +218,7 @@ def main() -> None:
 
     if a.remaining:
         units = load_units(staging).get(a.pid, [])
-        unreported, silent, malformed = check(units, list(shard.get("fills") or []))
+        unreported, silent, malformed = check(units, list(shard.get("fills") or []), load_scope_sheet(staging), a.pid)
         print(progress_line(staging, a.pid, shard))
         for u in unreported:
             print(f"  OWED  {str(u.get('ref_col') or '(no ref col)'):24s} [{u.get('class')}] "

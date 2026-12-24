@@ -1,0 +1,300 @@
+{
+ "project_id": "P6500",
+ "pipeline_name": "Dow Gulf Coast Pipeline System",
+ "sheet_row": 732,
+ "wiki": "https://www.gem.wiki/Dow_Gulf_Coast_Pipeline_System",
+ "validity": [
+  {
+   "segment_name": "Seadrift Pipeline",
+   "verdict": "confirmed (caveat)",
+   "concern_type": "none",
+   "recommendation": "Keep the row. A person may want to check which lines the mapped route should include.",
+   "contested": {},
+   "researcher_notes": "The pipeline is real and in service. I found no duplicate among the other natural gas liquids rows.\n\nWhat the sources say\n- State pipeline records list operating ethane and propane lines under Seadrift Pipeline, LLC: https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=OPERATOR%3D%27SEADRIFT+PIPELINE%2C+LLC%27+AND+STATUS%3D%27In+Service%27+AND+COMMODITY_DESCRIPTION+LIKE+%27HIGHLY+VOLATILE%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT_MILES,COUNTY_NAME,INTERSTATE,STATUS&returnGeometry=false&f=json\n- A Diamond letter of December 2025 lists the company: https://corporate.dow.com/content/dam/corp/documents/supplier/066-00538-01-1225-supplier-letter-december-2025.pdf\n\nWatch out\n- This row is a network of many Texas lines, not one pipeline.\n- The same company also has ethylene and natural gas lines. This row should cover only the liquids.\n- The mapped route includes a few lines marked out of service and about 13 miles of propylene line.\n- Dow holds 51% and Macquarie 49% of Diamond Infrastructure Solutions, which now holds these companies. The owner company itself is unchanged.",
+   "proposed_refs": [
+    "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=OPERATOR%3D%27SEADRIFT+PIPELINE%2C+LLC%27+AND+STATUS%3D%27In+Service%27+AND+COMMODITY_DESCRIPTION+LIKE+%27HIGHLY+VOLATILE%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT_MILES,COUNTY_NAME,INTERSTATE,STATUS&returnGeometry=false&f=json",
+    "https://corporate.dow.com/content/dam/corp/documents/supplier/066-00538-01-1225-supplier-letter-december-2025.pdf"
+   ],
+   "tier": "high",
+   "independent": true,
+   "source_language": "en"
+  }
+ ],
+ "fills": [
+  {
+   "segment_name": "Seadrift Pipeline",
+   "sheet_row": 732,
+   "ref_col": "Fuel [ref]",
+   "value_cols": [
+    "Fuel"
+   ],
+   "primary_value_col": "Fuel",
+   "values": {
+    "Fuel": "NGL"
+   },
+   "primary_value": "NGL",
+   "proposed_refs": [
+    "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=OPERATOR%3D%27SEADRIFT+PIPELINE%2C+LLC%27+AND+STATUS%3D%27In+Service%27+AND+COMMODITY_DESCRIPTION+LIKE+%27HIGHLY+VOLATILE%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT_MILES,COUNTY_NAME,INTERSTATE,STATUS&returnGeometry=false&f=json",
+    "https://www.diamondinfra.com/en-us/locations/usgc-midstream-assets/gulf-coast-pipeline.html"
+   ],
+   "verifications": [
+    {
+     "url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=OPERATOR%3D%27SEADRIFT+PIPELINE%2C+LLC%27+AND+STATUS%3D%27In+Service%27+AND+COMMODITY_DESCRIPTION+LIKE+%27HIGHLY+VOLATILE%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT_MILES,COUNTY_NAME,INTERSTATE,STATUS&returnGeometry=false&f=json",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Texas Railroad Commission records with operator 'SEADRIFT PIPELINE, LLC', highly volatile liquid, In Service; all in Texas counties, interstate flag 'No'"
+    },
+    {
+     "url": "https://www.diamondinfra.com/en-us/locations/usgc-midstream-assets/gulf-coast-pipeline.html",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Diamond page 'Gulf Coast Pipeline' lists 'Seadrift Pipeline, LLC.' and names ethane propane blends; read with fetch.py (second method); the automatic checker got HTTP 403"
+    }
+   ],
+   "class_out": "REFS_ADDED",
+   "tier": "high",
+   "independent": true,
+   "source_language": "en",
+   "researcher_notes": "The fuel stays NGL (natural gas liquids). Two sources are added.\n\nWhere to find it\n- Texas Railroad Commission public pipeline layer (layer 13), records for operator Seadrift Pipeline, LLC: https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=OPERATOR%3D%27SEADRIFT+PIPELINE%2C+LLC%27+AND+STATUS%3D%27In+Service%27+AND+COMMODITY_DESCRIPTION+LIKE+%27HIGHLY+VOLATILE%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT_MILES,COUNTY_NAME,INTERSTATE,STATUS&returnGeometry=false&f=json\n- The records give the product as 'HIGHLY VOLATILE LIQUID', in systems named Texas Ethane and Texas Propane among others.\n- Diamond Infrastructure Solutions page on the Gulf Coast Pipeline: https://www.diamondinfra.com/en-us/locations/usgc-midstream-assets/gulf-coast-pipeline.html . It names butane, propane and ethane propane blends among the products.\n\nWatch out\n- The Diamond page covers the whole Gulf Coast system, which also carries natural gas, ethylene and propylene.\n- The same company also has ethylene and natural gas lines in the state records.\n\nHow I opened the page: the Diamond page with fetch.py, on its second method."
+  },
+  {
+   "segment_name": "Seadrift Pipeline",
+   "sheet_row": 732,
+   "ref_col": "StartLocation [ref]",
+   "value_cols": [
+    "StartLocation",
+    "StartPrefecture/District",
+    "StartState/Province",
+    "StartCountryOrArea"
+   ],
+   "primary_value_col": "StartLocation",
+   "values": {
+    "StartState/Province": "Texas",
+    "StartCountryOrArea": "United States"
+   },
+   "primary_value": "Texas",
+   "proposed_refs": [
+    "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=OPERATOR%3D%27SEADRIFT+PIPELINE%2C+LLC%27+AND+STATUS%3D%27In+Service%27+AND+COMMODITY_DESCRIPTION+LIKE+%27HIGHLY+VOLATILE%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT_MILES,COUNTY_NAME,INTERSTATE,STATUS&returnGeometry=false&f=json"
+   ],
+   "verifications": [
+    {
+     "url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=OPERATOR%3D%27SEADRIFT+PIPELINE%2C+LLC%27+AND+STATUS%3D%27In+Service%27+AND+COMMODITY_DESCRIPTION+LIKE+%27HIGHLY+VOLATILE%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT_MILES,COUNTY_NAME,INTERSTATE,STATUS&returnGeometry=false&f=json",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Texas Railroad Commission records with operator 'SEADRIFT PIPELINE, LLC', highly volatile liquid, In Service; all in Texas counties, interstate flag 'No'"
+    }
+   ],
+   "class_out": "REFS_ADDED",
+   "tier": "high",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "The start stays Texas, United States. One source is added.\n\nWhere to find it\n- Texas Railroad Commission public pipeline layer (layer 13), records for operator Seadrift Pipeline, LLC: https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=OPERATOR%3D%27SEADRIFT+PIPELINE%2C+LLC%27+AND+STATUS%3D%27In+Service%27+AND+COMMODITY_DESCRIPTION+LIKE+%27HIGHLY+VOLATILE%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT_MILES,COUNTY_NAME,INTERSTATE,STATUS&returnGeometry=false&f=json\n- Every record is in a Texas county and is marked as not interstate.\n\nWatch out\n- This is a network of many lines, so no single start town is named.\n- Dow's wider Gulf Coast system reaches from Kingsville, Texas to New Orleans, Louisiana. The Louisiana part belongs to other companies in the group, such as UCAR Louisiana Pipeline."
+  },
+  {
+   "segment_name": "Seadrift Pipeline",
+   "sheet_row": 732,
+   "ref_col": "EndLocation [ref]",
+   "value_cols": [
+    "EndLocation",
+    "EndPrefecture/District",
+    "EndState/Province",
+    "EndCountryOrArea"
+   ],
+   "primary_value_col": "EndLocation",
+   "values": {
+    "EndState/Province": "Texas",
+    "EndCountryOrArea": "United States"
+   },
+   "primary_value": "Texas",
+   "proposed_refs": [
+    "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=OPERATOR%3D%27SEADRIFT+PIPELINE%2C+LLC%27+AND+STATUS%3D%27In+Service%27+AND+COMMODITY_DESCRIPTION+LIKE+%27HIGHLY+VOLATILE%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT_MILES,COUNTY_NAME,INTERSTATE,STATUS&returnGeometry=false&f=json"
+   ],
+   "verifications": [
+    {
+     "url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=OPERATOR%3D%27SEADRIFT+PIPELINE%2C+LLC%27+AND+STATUS%3D%27In+Service%27+AND+COMMODITY_DESCRIPTION+LIKE+%27HIGHLY+VOLATILE%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT_MILES,COUNTY_NAME,INTERSTATE,STATUS&returnGeometry=false&f=json",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Texas Railroad Commission records with operator 'SEADRIFT PIPELINE, LLC', highly volatile liquid, In Service; all in Texas counties, interstate flag 'No'"
+    }
+   ],
+   "class_out": "REFS_ADDED",
+   "tier": "high",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "The end stays Texas, United States. One source is added.\n\nWhere to find it\n- Texas Railroad Commission public pipeline layer (layer 13), records for operator Seadrift Pipeline, LLC: https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=OPERATOR%3D%27SEADRIFT+PIPELINE%2C+LLC%27+AND+STATUS%3D%27In+Service%27+AND+COMMODITY_DESCRIPTION+LIKE+%27HIGHLY+VOLATILE%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT_MILES,COUNTY_NAME,INTERSTATE,STATUS&returnGeometry=false&f=json\n- Every record is in a Texas county and is marked as not interstate.\n\nWatch out\n- This is a network of many lines, so no single end town is named."
+  },
+  {
+   "segment_name": "Seadrift Pipeline",
+   "sheet_row": 732,
+   "ref_col": "Owner [ref]",
+   "value_cols": [
+    "Owner1",
+    "Owner1%"
+   ],
+   "primary_value_col": "Owner1",
+   "values": {
+    "Owner1": "Seadrift Pipeline LLC",
+    "Owner1%": "100.00%"
+   },
+   "primary_value": "Seadrift Pipeline LLC",
+   "proposed_refs": [
+    "https://corporate.dow.com/content/dam/corp/documents/supplier/066-00538-01-1225-supplier-letter-december-2025.pdf",
+    "https://web.archive.org/web/20241202230533/https://corporate.dow.com/en-us/locations/gulf-coast-pipeline.html"
+   ],
+   "verifications": [
+    {
+     "url": "https://corporate.dow.com/content/dam/corp/documents/supplier/066-00538-01-1225-supplier-letter-december-2025.pdf",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Diamond letter of December 4, 2025, page 1, lists 'SEADRIFT PIPELINE, LLC' among Diamond legal entities"
+    },
+    {
+     "url": "https://web.archive.org/web/20241202230533/https://corporate.dow.com/en-us/locations/gulf-coast-pipeline.html",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Archived Dow page 'Dow's Gulf Coast Pipeline' lists 'Seadrift Pipeline, LLC' among its companies; read with fetch.py"
+    }
+   ],
+   "class_out": "REFS_ADDED",
+   "tier": "medium",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "The owner stays Seadrift Pipeline LLC at 100.00%. Two sources are added.\n\nWhere to find it\n- Diamond Infrastructure Solutions letter of December 4, 2025, page 1: https://corporate.dow.com/content/dam/corp/documents/supplier/066-00538-01-1225-supplier-letter-december-2025.pdf . It lists 'SEADRIFT PIPELINE, LLC' among Diamond's legal entities.\n- Dow page on its Gulf Coast Pipeline, archived December 2, 2024: https://web.archive.org/web/20241202230533/https://corporate.dow.com/en-us/locations/gulf-coast-pipeline.html . It lists 'Seadrift Pipeline, LLC' among the companies of the system.\n\nWatch out\n- Neither page says in one sentence that this company owns these lines. The state pipeline records list it as the operator.\n\nHow I opened the pages: the Dow copy with fetch.py."
+  },
+  {
+   "segment_name": "Seadrift Pipeline",
+   "sheet_row": 732,
+   "ref_col": "Diameter [ref]",
+   "value_cols": [
+    "Diameter",
+    "DiameterUnits"
+   ],
+   "primary_value_col": "Diameter",
+   "values": {
+    "Diameter": "3, 4, 6, 8, 10, 12",
+    "DiameterUnits": "in"
+   },
+   "primary_value": "3, 4, 6, 8, 10, 12",
+   "proposed_refs": [
+    "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=OPERATOR%3D%27SEADRIFT+PIPELINE%2C+LLC%27+AND+STATUS%3D%27In+Service%27+AND+COMMODITY_DESCRIPTION+LIKE+%27HIGHLY+VOLATILE%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT_MILES,COUNTY_NAME,INTERSTATE,STATUS&returnGeometry=false&f=json"
+   ],
+   "verifications": [
+    {
+     "url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=OPERATOR%3D%27SEADRIFT+PIPELINE%2C+LLC%27+AND+STATUS%3D%27In+Service%27+AND+COMMODITY_DESCRIPTION+LIKE+%27HIGHLY+VOLATILE%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT_MILES,COUNTY_NAME,INTERSTATE,STATUS&returnGeometry=false&f=json",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Texas Railroad Commission records with operator 'SEADRIFT PIPELINE, LLC', highly volatile liquid, In Service; all in Texas counties, interstate flag 'No'"
+    }
+   ],
+   "class_out": "REFS_ADDED",
+   "tier": "medium",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "I propose a diameter of 3, 4, 6, 8, 10 and 12 inches. The sheet is blank.\n\nWhere to find it\n- Texas Railroad Commission public pipeline layer (layer 13), records for operator Seadrift Pipeline, LLC: https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=OPERATOR%3D%27SEADRIFT+PIPELINE%2C+LLC%27+AND+STATUS%3D%27In+Service%27+AND+COMMODITY_DESCRIPTION+LIKE+%27HIGHLY+VOLATILE%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT_MILES,COUNTY_NAME,INTERSTATE,STATUS&returnGeometry=false&f=json\n- Column DIAMETER gives outside diameters of 3.5, 4.5, 6.63, 8.63, 10.75 and 12.75 inches. These are the usual 3, 4, 6, 8, 10 and 12 inch pipe sizes.\n\nWatch out\n- These are all the liquid lines in service under this company, including short side lines. The network has no single diameter.\n- Ethylene and natural gas lines of the same company are left out."
+  },
+  {
+   "segment_name": "Seadrift Pipeline",
+   "sheet_row": 732,
+   "ref_col": "Length [ref]",
+   "value_cols": [
+    "LengthKnown",
+    "LengthKnownUnits"
+   ],
+   "primary_value_col": "LengthKnown",
+   "values": {},
+   "primary_value": "",
+   "proposed_refs": [],
+   "verifications": [],
+   "class_out": "UNRESOLVED",
+   "tier": "low",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "No length is proposed. No source states the length of the Seadrift Pipeline liquid lines.\n\nWhere I looked\n- Dow and Diamond pages on the Gulf Coast Pipeline. They give more than 3,000 miles for the whole system, which covers several companies and products.\n- Texas Railroad Commission public pipeline layer: https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=OPERATOR%3D%27SEADRIFT+PIPELINE%2C+LLC%27+AND+STATUS%3D%27In+Service%27+AND+COMMODITY_DESCRIPTION+LIKE+%27HIGHLY+VOLATILE%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT_MILES,COUNTY_NAME,INTERSTATE,STATUS&returnGeometry=false&f=json\n- Web searches.\n\nWhat a person could use\n- Adding up the permit miles of the liquid lines in service under Seadrift Pipeline, LLC gives about 687 miles. That is my own sum, not a stated figure.\n- About 297 more miles are marked abandoned.\n- The sheet's estimate of 1,266.66 km, about 787 miles, comes from the mapped route."
+  },
+  {
+   "segment_name": "Seadrift Pipeline",
+   "sheet_row": 732,
+   "ref_col": "Capacity [ref]",
+   "value_cols": [
+    "Capacity",
+    "CapacityUnits"
+   ],
+   "primary_value_col": "Capacity",
+   "values": {},
+   "primary_value": "",
+   "proposed_refs": [],
+   "verifications": [],
+   "class_out": "UNRESOLVED",
+   "tier": "low",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "No capacity is proposed. I found no capacity figure for these lines.\n\nWhere I looked\n- Dow and Diamond pages on the Gulf Coast Pipeline.\n- The Texas Railroad Commission pipeline layer, which has no capacity column.\n- Web searches for Seadrift pipeline capacity.\n\nWhat I could not find\n- A network of many ethane and propane lines may have no single capacity."
+  }
+ ],
+ "status_reviews": [
+  {
+   "segment_name": "Seadrift Pipeline",
+   "sheet_row": 732,
+   "current_status": "operating",
+   "verdict": "confirm",
+   "proposed_status": "",
+   "proposed_changes": {},
+   "evidence_date": "2025-12",
+   "staleness_rule": "",
+   "proposed_refs": [
+    "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=OPERATOR%3D%27SEADRIFT+PIPELINE%2C+LLC%27+AND+STATUS%3D%27In+Service%27+AND+COMMODITY_DESCRIPTION+LIKE+%27HIGHLY+VOLATILE%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT_MILES,COUNTY_NAME,INTERSTATE,STATUS&returnGeometry=false&f=json",
+    "https://corporate.dow.com/content/dam/corp/documents/supplier/066-00538-01-1225-supplier-letter-december-2025.pdf"
+   ],
+   "verifications": [
+    {
+     "url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=OPERATOR%3D%27SEADRIFT+PIPELINE%2C+LLC%27+AND+STATUS%3D%27In+Service%27+AND+COMMODITY_DESCRIPTION+LIKE+%27HIGHLY+VOLATILE%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT_MILES,COUNTY_NAME,INTERSTATE,STATUS&returnGeometry=false&f=json",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Texas Railroad Commission records with operator 'SEADRIFT PIPELINE, LLC', highly volatile liquid, In Service; all in Texas counties, interstate flag 'No'"
+    },
+    {
+     "url": "https://corporate.dow.com/content/dam/corp/documents/supplier/066-00538-01-1225-supplier-letter-december-2025.pdf",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Diamond letter of December 4, 2025, page 1, lists 'SEADRIFT PIPELINE, LLC' among Diamond legal entities"
+    }
+   ],
+   "tier": "high",
+   "independent": true,
+   "source_language": "en",
+   "researcher_notes": "The status stays operating.\n\nWhat the sources say\n- State pipeline records mark many of the company's ethane and propane lines 'In Service': https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=OPERATOR%3D%27SEADRIFT+PIPELINE%2C+LLC%27+AND+STATUS%3D%27In+Service%27+AND+COMMODITY_DESCRIPTION+LIKE+%27HIGHLY+VOLATILE%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT_MILES,COUNTY_NAME,INTERSTATE,STATUS&returnGeometry=false&f=json\n- A Diamond letter of December 4, 2025 treats Seadrift Pipeline, LLC as an active business: https://corporate.dow.com/content/dam/corp/documents/supplier/066-00538-01-1225-supplier-letter-december-2025.pdf"
+  }
+ ],
+ "cross_row_leads": [],
+ "wiki_citations_read": [
+  {
+   "url": "https://corporate.dow.com/en-us/locations/gulf-coast-pipeline.html",
+   "outcome": "used",
+   "read_via": "https://web.archive.org/web/20241202230533/https://corporate.dow.com/en-us/locations/gulf-coast-pipeline.html",
+   "tried": [
+    "scripts/fetch.py: live page redirects to the Diamond Infrastructure page, read on the second method",
+    "wayback CDX: captures 2024 to 2026"
+   ],
+   "note": "Lists Seadrift Pipeline, LLC among the Gulf Coast Pipeline companies; more than 3,000 miles for the whole system, Kingsville to New Orleans. No capacity, diameter or length for this segment."
+  },
+  {
+   "url": "https://pvnpms.phmsa.dot.gov/PublicViewer/",
+   "outcome": "no_value",
+   "tried": [
+    "scripts/fetch.py: loads, map application shell with no data in the page",
+    "wayback CDX: no useful capture, the data loads in the browser"
+   ],
+   "note": "Interactive federal pipeline map. Nothing about this line can be read from the page. The existing link is kept."
+  }
+ ],
+ "summary": "Real and operating; refs added for fuel, ends, owner; diameter from state records; length and capacity not found."
+}

@@ -1,0 +1,516 @@
+{
+ "project_id": "P3831",
+ "pipeline_name": "Baymark Ethylene Pipeline",
+ "sheet_row": 1089,
+ "wiki": "https://www.gem.wiki/Baymark_Ethylene_Pipeline",
+ "validity": [
+  {
+   "segment_name": "",
+   "verdict": "concern",
+   "concern_type": "classification",
+   "recommendation": "The pipeline exists and is not a duplicate. Decide whether an ethylene line belongs in the oil and NGL (natural gas liquids) tracker.",
+   "contested": {
+    "Fuel": ""
+   },
+   "proposed_refs": [
+    "https://web.archive.org/web/20220702141812/https://www.enterpriseproducts.com/tariff-documents/fab214b8-005b-4aea-a98d-9598744051fa.pdf",
+    "https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm",
+    "https://ukozvhzgrcnkcatjqfoo.supabase.co/storage/v1/object/public/01-01-pipelines/Baymark_Pipeline_T-4_Permit_10069__3700_b7dffb43.pdf"
+   ],
+   "verifications": [
+    {
+     "url": "https://web.archive.org/web/20220702141812/https://www.enterpriseproducts.com/tariff-documents/fab214b8-005b-4aea-a98d-9598744051fa.pdf",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read as the Internet Archive copy; the live address returns 404"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read directly"
+    },
+    {
+     "url": "https://ukozvhzgrcnkcatjqfoo.supabase.co/storage/v1/object/public/01-01-pipelines/Baymark_Pipeline_T-4_Permit_10069__3700_b7dffb43.pdf",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read directly"
+    }
+   ],
+   "tier": "high",
+   "independent": true,
+   "source_language": "en",
+   "researcher_notes": "This raises a scope question, not an error. The line carries ethylene, a petrochemical. No new Fuel value is proposed.\n\nWhere to find it\n- https://web.archive.org/web/20220702141812/https://www.enterpriseproducts.com/tariff-documents/fab214b8-005b-4aea-a98d-9598744051fa.pdf (Baymark pipeline tariff, effective November 2, 2021, archived copy): the tariff is for transportation of ethylene.\n- https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm (Enterprise annual report for 2025, search \"Baymark\"): the report calls it \"the Baymark ethylene pipeline\".\n- https://ukozvhzgrcnkcatjqfoo.supabase.co/storage/v1/object/public/01-01-pipelines/Baymark_Pipeline_T-4_Permit_10069__3700_b7dffb43.pdf (Texas Railroad Commission permit 10069 and filing papers): the filing papers count ethylene among natural gas liquids.\n\nWhy\n- The state filing supports keeping it under NGL. A stricter reading would treat ethylene as outside the tracker."
+  }
+ ],
+ "fills": [
+  {
+   "segment_name": "",
+   "sheet_row": 1089,
+   "ref_col": "Capacity [ref]",
+   "class_in": "MISSING_VALUE",
+   "class_out": "REFS_ADDED",
+   "value_cols": [
+    "Capacity",
+    "CapacityUnits"
+   ],
+   "primary_value_col": "Capacity",
+   "values": {
+    "Capacity": "100000",
+    "CapacityUnits": "bpd"
+   },
+   "primary_value": "100000",
+   "proposed_refs": [
+    "https://oilandgaswatch.org/pipeline/3700"
+   ],
+   "verifications": [
+    {
+     "url": "https://oilandgaswatch.org/pipeline/3700",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read through the site's data service"
+    }
+   ],
+   "tier": "low",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "This proposes Capacity = 100000 and CapacityUnits = bpd (barrels per day). Treat it as weak.\n\nWhere to find it\n- https://oilandgaswatch.org/pipeline/3700 (Oil and Gas Watch database entry for Baymark): the entry gives \"AdditionalCapacity\" 100000 and \"ProductUnits\" bpd for this new pipeline.\n\nWatch out\n- Only this database gives the figure, and it does not say where it came from.\n\nWhat I could not find\n- No capacity in the Enterprise annual reports for 2019 and 2025, the tariff, the company history page, the Railroad Commission permit and map records, Pipeline and Gas Journal, Oil and Gas Journal, the Houston Chronicle or Natural Gas Intelligence.\n- The 2.2 million pounds per hour in Pipeline and Gas Journal is the loading rate of the Morgan's Point export terminal, not of this pipeline."
+  },
+  {
+   "segment_name": "",
+   "sheet_row": 1089,
+   "ref_col": "Diameter [ref]",
+   "class_in": "MISSING_REF",
+   "class_out": "REFS_ADDED",
+   "value_cols": [
+    "Diameter",
+    "DiameterUnits"
+   ],
+   "primary_value_col": "Diameter",
+   "values": {
+    "Diameter": "12.00",
+    "DiameterUnits": "in"
+   },
+   "primary_value": "12.00",
+   "proposed_refs": [
+    "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=T4PERMIT%3D%2710069%27&outFields=*&returnGeometry=false&f=pjson",
+    "https://oilandgaswatch.org/pipeline/3700"
+   ],
+   "verifications": [
+    {
+     "url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=T4PERMIT%3D%2710069%27&outFields=*&returnGeometry=false&f=pjson",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "name confirmed by hand: the records use the name Bayport to Markham under T-4 permit 10069, the permit held for Baymark Pipeline LLC"
+    },
+    {
+     "url": "https://oilandgaswatch.org/pipeline/3700",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read through the site's data service"
+    }
+   ],
+   "tier": "high",
+   "independent": true,
+   "source_language": "en",
+   "researcher_notes": "This adds sources for Diameter = 12 inches.\n\nWhere to find it\n- https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=T4PERMIT%3D%2710069%27&outFields=*&returnGeometry=false&f=pjson (Texas Railroad Commission map records for permit 10069): records named \"BAYPORT TO MARKHAM\" give a diameter of 12.75.\n- https://oilandgaswatch.org/pipeline/3700 (Oil and Gas Watch database entry for Baymark): \"PipelineDiameterinches\" is 12.75.\n\nWhy\n- 12.75 inches is the outside diameter of a pipe sold as 12 inch, so the recorded 12 stays.\n\nWatch out\n- The same records show about 1 mile of 10.75 inch pipe at the Markham interconnect."
+  },
+  {
+   "segment_name": "",
+   "sheet_row": 1089,
+   "ref_col": "EndLocation [ref]",
+   "class_in": "MISSING_REF",
+   "class_out": "REFS_ADDED",
+   "value_cols": [
+    "EndLocation",
+    "EndPrefecture/District",
+    "EndState/Province",
+    "EndCountryOrArea"
+   ],
+   "primary_value_col": "EndLocation",
+   "values": {
+    "EndLocation": "Markham",
+    "EndPrefecture/District": "Matagorda County",
+    "EndState/Province": "Texas",
+    "EndCountryOrArea": "United States"
+   },
+   "primary_value": "Markham",
+   "proposed_refs": [
+    "https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm",
+    "https://www.ogj.com/refining-processing/petrochemicals/article/17279296/epp-lavaca-to-build-baymark-ethylene-pipeline",
+    "https://web.archive.org/web/20220702141812/https://www.enterpriseproducts.com/tariff-documents/fab214b8-005b-4aea-a98d-9598744051fa.pdf"
+   ],
+   "verifications": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read directly"
+    },
+    {
+     "url": "https://www.ogj.com/refining-processing/petrochemicals/article/17279296/epp-lavaca-to-build-baymark-ethylene-pipeline",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read directly"
+    },
+    {
+     "url": "https://web.archive.org/web/20220702141812/https://www.enterpriseproducts.com/tariff-documents/fab214b8-005b-4aea-a98d-9598744051fa.pdf",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read as the Internet Archive copy; the live address returns 404"
+    }
+   ],
+   "tier": "high",
+   "independent": true,
+   "source_language": "en",
+   "researcher_notes": "This adds sources for the end at Markham, Texas, and fills EndPrefecture/District = Matagorda County.\n\nWhere to find it\n- https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm (Enterprise annual report for 2025, search \"Baymark\"): the line \"extends 90 miles to Markham, Texas\".\n- https://www.ogj.com/refining-processing/petrochemicals/article/17279296/epp-lavaca-to-build-baymark-ethylene-pipeline (Oil and Gas Journal, May 30, 2019): the line runs \"to Markham, Tex., in Matagorda County\".\n- https://web.archive.org/web/20220702141812/https://www.enterpriseproducts.com/tariff-documents/fab214b8-005b-4aea-a98d-9598744051fa.pdf (Baymark pipeline tariff, effective November 2, 2021, archived copy): Item 95 lists Markham in Matagorda County as a point on the line.\n\nWatch out\n- The tariff allows shipments in either direction between La Porte and Markham."
+  },
+  {
+   "segment_name": "",
+   "sheet_row": 1089,
+   "ref_col": "Fuel [ref]",
+   "class_in": "MISSING_REF",
+   "class_out": "REFS_ADDED",
+   "value_cols": [
+    "Fuel"
+   ],
+   "primary_value_col": "Fuel",
+   "values": {
+    "Fuel": "NGL"
+   },
+   "primary_value": "NGL",
+   "proposed_refs": [
+    "https://ukozvhzgrcnkcatjqfoo.supabase.co/storage/v1/object/public/01-01-pipelines/Baymark_Pipeline_T-4_Permit_10069__3700_b7dffb43.pdf",
+    "https://web.archive.org/web/20220702141812/https://www.enterpriseproducts.com/tariff-documents/fab214b8-005b-4aea-a98d-9598744051fa.pdf"
+   ],
+   "verifications": [
+    {
+     "url": "https://ukozvhzgrcnkcatjqfoo.supabase.co/storage/v1/object/public/01-01-pipelines/Baymark_Pipeline_T-4_Permit_10069__3700_b7dffb43.pdf",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read directly"
+    },
+    {
+     "url": "https://web.archive.org/web/20220702141812/https://www.enterpriseproducts.com/tariff-documents/fab214b8-005b-4aea-a98d-9598744051fa.pdf",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read as the Internet Archive copy; the live address returns 404"
+    }
+   ],
+   "tier": "low",
+   "independent": true,
+   "source_language": "en",
+   "researcher_notes": "This adds sources for Fuel = NGL (natural gas liquids). The line carries ethylene, so someone should decide whether it belongs in the tracker.\n\nWhere to find it\n- https://ukozvhzgrcnkcatjqfoo.supabase.co/storage/v1/object/public/01-01-pipelines/Baymark_Pipeline_T-4_Permit_10069__3700_b7dffb43.pdf (Texas Railroad Commission permit 10069 and filing papers): the operator's sworn statement lists \"natural gas liquids\" including \"ethane, ethylene, propane, butane\".\n- https://web.archive.org/web/20220702141812/https://www.enterpriseproducts.com/tariff-documents/fab214b8-005b-4aea-a98d-9598744051fa.pdf (Baymark pipeline tariff, effective November 2, 2021, archived copy): the tariff covers transportation of ethylene only.\n\nWatch out\n- Ethylene is a petrochemical made from natural gas liquids. See the separate classification concern."
+  },
+  {
+   "segment_name": "",
+   "sheet_row": 1089,
+   "ref_col": "Length [ref]",
+   "class_in": "MISSING_REF",
+   "class_out": "REFS_ADDED",
+   "value_cols": [
+    "LengthKnown",
+    "LengthKnownUnits"
+   ],
+   "primary_value_col": "LengthKnown",
+   "values": {
+    "LengthKnown": "91.00",
+    "LengthKnownUnits": "mi"
+   },
+   "primary_value": "91.00",
+   "proposed_refs": [
+    "https://ukozvhzgrcnkcatjqfoo.supabase.co/storage/v1/object/public/01-01-pipelines/Baymark_Pipeline_T-4_Permit_10069__3700_b7dffb43.pdf",
+    "https://oilandgaswatch.org/pipeline/3700",
+    "https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm"
+   ],
+   "verifications": [
+    {
+     "url": "https://ukozvhzgrcnkcatjqfoo.supabase.co/storage/v1/object/public/01-01-pipelines/Baymark_Pipeline_T-4_Permit_10069__3700_b7dffb43.pdf",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read directly"
+    },
+    {
+     "url": "https://oilandgaswatch.org/pipeline/3700",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read through the site's data service"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read directly"
+    }
+   ],
+   "tier": "high",
+   "independent": true,
+   "source_language": "en",
+   "researcher_notes": "This adds sources for LengthKnown = 91 miles.\n\nWhere to find it\n- https://ukozvhzgrcnkcatjqfoo.supabase.co/storage/v1/object/public/01-01-pipelines/Baymark_Pipeline_T-4_Permit_10069__3700_b7dffb43.pdf (Texas Railroad Commission permit 10069 and filing papers): \"Total Permitted Miles: 90.99\".\n- https://oilandgaswatch.org/pipeline/3700 (Oil and Gas Watch database entry for Baymark): \"Miles\" is 91.\n- https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm (Enterprise annual report for 2025, search \"Baymark\"): the line \"extends 90 miles to Markham, Texas\".\n\nWhy the sources differ\n- The annual report and 2019 announcements round to 90 miles. The company history page says 92 miles. The state permit figure matches the recorded 91."
+  },
+  {
+   "segment_name": "",
+   "sheet_row": 1089,
+   "ref_col": "Owner [ref]",
+   "class_in": "MISSING_REF",
+   "class_out": "REFS_ADDED",
+   "value_cols": [
+    "Owner1",
+    "Owner1%"
+   ],
+   "primary_value_col": "Owner1",
+   "values": {
+    "Owner1": "Baymark Pipeline LLC",
+    "Owner1%": "100.00%"
+   },
+   "primary_value": "Baymark Pipeline LLC",
+   "proposed_refs": [
+    "https://ukozvhzgrcnkcatjqfoo.supabase.co/storage/v1/object/public/01-01-pipelines/Baymark_Pipeline_T-4_Permit_10069__3700_b7dffb43.pdf",
+    "https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm"
+   ],
+   "verifications": [
+    {
+     "url": "https://ukozvhzgrcnkcatjqfoo.supabase.co/storage/v1/object/public/01-01-pipelines/Baymark_Pipeline_T-4_Permit_10069__3700_b7dffb43.pdf",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read directly"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read directly"
+    }
+   ],
+   "tier": "high",
+   "independent": true,
+   "source_language": "en",
+   "researcher_notes": "This adds sources for Owner1 = Baymark Pipeline LLC with 100.00%.\n\nWhere to find it\n- https://ukozvhzgrcnkcatjqfoo.supabase.co/storage/v1/object/public/01-01-pipelines/Baymark_Pipeline_T-4_Permit_10069__3700_b7dffb43.pdf (Texas Railroad Commission permit 10069 and filing papers): the permit names \"BAYMARK PIPELINE LLC\" as Pipeline Owner.\n- https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm (Enterprise annual report for 2025, search \"Baymark\"): Enterprise holds a 70% interest in the line \"through our majority owned subsidiary, Baymark Pipeline LLC\".\n\nWatch out\n- The 70% is Enterprise's interest in that company. The company itself holds the pipeline."
+  },
+  {
+   "segment_name": "",
+   "sheet_row": 1089,
+   "ref_col": "Start [ref]",
+   "class_in": "MISSING_REF",
+   "class_out": "REFS_ADDED",
+   "value_cols": [
+    "StartYear1",
+    "StartMonth1"
+   ],
+   "primary_value_col": "StartYear1",
+   "values": {
+    "StartYear1": "2021",
+    "StartMonth1": 11
+   },
+   "primary_value": "2021",
+   "proposed_refs": [
+    "https://www.enterpriseproducts.com/about-us/our-history/",
+    "https://web.archive.org/web/20220702141812/https://www.enterpriseproducts.com/tariff-documents/fab214b8-005b-4aea-a98d-9598744051fa.pdf"
+   ],
+   "verifications": [
+    {
+     "url": "https://www.enterpriseproducts.com/about-us/our-history/",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read directly"
+    },
+    {
+     "url": "https://web.archive.org/web/20220702141812/https://www.enterpriseproducts.com/tariff-documents/fab214b8-005b-4aea-a98d-9598744051fa.pdf",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read as the Internet Archive copy; the live address returns 404"
+    }
+   ],
+   "tier": "high",
+   "independent": true,
+   "source_language": "en",
+   "researcher_notes": "This adds sources for StartYear1 = 2021 and fills StartMonth1 = 11.\n\nWhere to find it\n- https://www.enterpriseproducts.com/about-us/our-history/ (Enterprise company history, 2021 section): \"In November 2021, we completed and placed into service the Baymark ethylene pipeline\".\n- https://web.archive.org/web/20220702141812/https://www.enterpriseproducts.com/tariff-documents/fab214b8-005b-4aea-a98d-9598744051fa.pdf (Baymark pipeline tariff, effective November 2, 2021, archived copy): the tariff took effect November 2, 2021.\n\nWhy the sources differ\n- Pipeline and Gas Journal reported on October 18, 2021 that the line was mechanically complete and still being commissioned."
+  },
+  {
+   "segment_name": "",
+   "sheet_row": 1089,
+   "ref_col": "StartLocation [ref]",
+   "class_in": "MISSING_REF",
+   "class_out": "REFS_ADDED",
+   "value_cols": [
+    "StartLocation",
+    "StartPrefecture/District",
+    "StartState/Province",
+    "StartCountryOrArea"
+   ],
+   "primary_value_col": "StartLocation",
+   "values": {
+    "StartLocation": "Harris County",
+    "StartPrefecture/District": "Harris County",
+    "StartState/Province": "Texas",
+    "StartCountryOrArea": "United States"
+   },
+   "primary_value": "Harris County",
+   "proposed_refs": [
+    "https://pgjonline.com/news/2021/october/enterprise-s-baymark-ethylene-pipeline-mechanically-complete-being-commissioned",
+    "https://www.ogj.com/refining-processing/petrochemicals/article/17279296/epp-lavaca-to-build-baymark-ethylene-pipeline",
+    "https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm"
+   ],
+   "verifications": [
+    {
+     "url": "https://pgjonline.com/news/2021/october/enterprise-s-baymark-ethylene-pipeline-mechanically-complete-being-commissioned",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read directly"
+    },
+    {
+     "url": "https://www.ogj.com/refining-processing/petrochemicals/article/17279296/epp-lavaca-to-build-baymark-ethylene-pipeline",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read directly"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read directly"
+    }
+   ],
+   "tier": "high",
+   "independent": true,
+   "source_language": "en",
+   "researcher_notes": "This adds sources for the start in Harris County, Texas, and fills StartPrefecture/District = Harris County.\n\nWhere to find it\n- https://pgjonline.com/news/2021/october/enterprise-s-baymark-ethylene-pipeline-mechanically-complete-being-commissioned (Pipeline and Gas Journal, October 18, 2021): the line \"starts in the Bayport area of southeast Harris County\".\n- https://www.ogj.com/refining-processing/petrochemicals/article/17279296/epp-lavaca-to-build-baymark-ethylene-pipeline (Oil and Gas Journal, May 30, 2019): the line will originate \"in the Bayport area of southeast Harris County\".\n- https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm (Enterprise annual report for 2025, search \"Baymark\"): the line \"originates in Bayport, Texas\".\n\nWatch out\n- The tariff names La Porte, also in Harris County, as the point on the line."
+  },
+  {
+   "segment_name": "",
+   "sheet_row": 1089,
+   "ref_col": "Status [ref]",
+   "class_in": "MISSING_REF",
+   "class_out": "REFS_ADDED",
+   "value_cols": [
+    "Status"
+   ],
+   "primary_value_col": "Status",
+   "values": {
+    "Status": "operating"
+   },
+   "primary_value": "operating",
+   "proposed_refs": [
+    "https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm",
+    "https://www.enterpriseproducts.com/about-us/our-history/",
+    "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=T4PERMIT%3D%2710069%27&outFields=*&returnGeometry=false&f=pjson"
+   ],
+   "verifications": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read directly"
+    },
+    {
+     "url": "https://www.enterpriseproducts.com/about-us/our-history/",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read directly"
+    },
+    {
+     "url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=T4PERMIT%3D%2710069%27&outFields=*&returnGeometry=false&f=pjson",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "name confirmed by hand: the records use the name Bayport to Markham under T-4 permit 10069, the permit held for Baymark Pipeline LLC"
+    }
+   ],
+   "tier": "high",
+   "independent": true,
+   "source_language": "en",
+   "researcher_notes": "This adds sources for Status = operating.\n\nWhere to find it\n- https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm (Enterprise annual report for 2025, search \"Baymark\"): \"We also operate the Baymark ethylene pipeline in South Texas.\"\n- https://www.enterpriseproducts.com/about-us/our-history/ (Enterprise company history, 2021 section): the line was placed into service in November 2021.\n- https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=T4PERMIT%3D%2710069%27&outFields=*&returnGeometry=false&f=pjson (Texas Railroad Commission map records for permit 10069): all records under the permit show \"In Service\"."
+  }
+ ],
+ "status_reviews": [
+  {
+   "segment_name": "",
+   "sheet_row": 1089,
+   "current_status": "operating",
+   "verdict": "confirm",
+   "proposed_status": "operating",
+   "proposed_changes": {},
+   "evidence_date": "2026-02",
+   "staleness_rule": "not applicable, current evidence",
+   "proposed_refs": [
+    "https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm",
+    "https://www.enterpriseproducts.com/about-us/our-history/",
+    "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=T4PERMIT%3D%2710069%27&outFields=*&returnGeometry=false&f=pjson"
+   ],
+   "verifications": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read directly"
+    },
+    {
+     "url": "https://www.enterpriseproducts.com/about-us/our-history/",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "read directly"
+    },
+    {
+     "url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=T4PERMIT%3D%2710069%27&outFields=*&returnGeometry=false&f=pjson",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "name confirmed by hand: the records use the name Bayport to Markham under T-4 permit 10069, the permit held for Baymark Pipeline LLC"
+    }
+   ],
+   "tier": "high",
+   "independent": true,
+   "source_language": "en",
+   "researcher_notes": "The line is operating. No change to Status.\n\nWhere to find it\n- https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm (Enterprise annual report for 2025, search \"Baymark\"): \"We also operate the Baymark ethylene pipeline in South Texas.\"\n- https://www.enterpriseproducts.com/about-us/our-history/ (Enterprise company history, 2021 section): placed into service in November 2021.\n- https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=T4PERMIT%3D%2710069%27&outFields=*&returnGeometry=false&f=pjson (Texas Railroad Commission map records for permit 10069): all records under permit 10069 show \"In Service\"."
+  }
+ ],
+ "cross_row_leads": [],
+ "wiki_citations_read": [
+  {
+   "url": "https://pgjonline.com/news/2021/october/enterprise-s-baymark-ethylene-pipeline-mechanically-complete-being-commissioned",
+   "outcome": "used",
+   "note": "Start location and length; also reports mechanical completion in October 2021."
+  },
+  {
+   "url": "https://www.enterpriseproducts.com/tariff-documents/fab214b8-005b-4aea-a98d-9598744051fa.pdf",
+   "outcome": "used",
+   "read_via": "https://web.archive.org/web/20220702141812/https://www.enterpriseproducts.com/tariff-documents/fab214b8-005b-4aea-a98d-9598744051fa.pdf",
+   "tried": [
+    "scripts/fetch.py: live address returns 404",
+    "wayback availability: snapshot 20220702141812 read"
+   ],
+   "note": "Ethylene tariff, origins and destinations, effective date."
+  },
+  {
+   "url": "https://www.ogj.com/refining-processing/petrochemicals/article/17279296/epp-lavaca-to-build-baymark-ethylene-pipeline",
+   "outcome": "used",
+   "note": "Route ends and counties."
+  }
+ ],
+ "summary": "P3831 Baymark: operating confirmed, 9 units sourced (capacity 100000 bpd low, single database); classification concern, ethylene line in the NGL tracker."
+}

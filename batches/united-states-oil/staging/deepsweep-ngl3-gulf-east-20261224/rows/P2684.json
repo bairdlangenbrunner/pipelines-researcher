@@ -1,0 +1,478 @@
+{
+ "project_id": "P2684",
+ "pipeline_name": "EPIC Purity Pipeline",
+ "sheet_row": 1288,
+ "wiki": "https://www.gem.wiki/EPIC_Purity_Pipeline",
+ "validity": [
+  {
+   "segment_name": "",
+   "verdict": "concern",
+   "concern_type": "spec",
+   "recommendation": "Keep the row as the line from Robstown to Markham and change EndLocation from Taft to Markham.",
+   "contested": {
+    "EndLocation": "Markham",
+    "LengthKnown": "131",
+    "LengthKnownUnits": "mi"
+   },
+   "researcher_notes": "The row mixes two descriptions: the 131 mile length belongs to a line ending at Markham, but EndLocation says Taft. The pipeline itself is real.\n\nWhat the sources say\n- https://web.archive.org/web/20200730214034id_/https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx , row ID 184 EPIC Purity Pipeline: Robstown to Markham, 131 miles, 12 inch, 120000 barrels per day\n- https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx , row ID 247: Corpus Christi and Robstown to Taft, 30 miles, 12 inch, 120000 barrels per day. Row 184 is gone from this copy.\n- https://www.ogj.com/pipelines-transportation/article/14181103/epic-y-grade-puts-110000-b-d-greenfield-fractionator-in-service : the 12 inch ethane pipeline to Markham already existed in August 2020\n- https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=T4PERMIT%3D%2709869%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT,COMMODITY_DESCRIPTION,STATUS&returnGeometry=false&f=json : ethane lines in service from Robstown to Clemville, near Markham, with a junction near Taft\n\nWhy\n- The Taft line looks like the branch or first stretch that serves the Gulf Coast Growth Ventures plant.\n\nWatch out\n- The separate ethylene line from the plant to Markham was sold to Howard Energy Partners in 2025. It is not this row.\n- The company planned in 2020 to extend the Markham line to Sweeny and move it to other natural gas liquids. The state map still lists ethane.",
+   "proposed_refs": [
+    "https://web.archive.org/web/20200730214034id_/https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx",
+    "https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx",
+    "https://www.ogj.com/pipelines-transportation/article/14181103/epic-y-grade-puts-110000-b-d-greenfield-fractionator-in-service",
+    "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=T4PERMIT%3D%2709869%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT,COMMODITY_DESCRIPTION,STATUS&returnGeometry=false&f=json"
+   ],
+   "verifications": [
+    {
+     "url": "https://web.archive.org/web/20200730214034id_/https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Archived July 2020 copy of the EIA workbook, sheet Pipeline_projects, row ID 184 EPIC Purity Pipeline"
+    },
+    {
+     "url": "https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Current EIA workbook, row ID 247, read with fetch.py; the verifier gets HTTP 403"
+    },
+    {
+     "url": "https://www.ogj.com/pipelines-transportation/article/14181103/epic-y-grade-puts-110000-b-d-greenfield-fractionator-in-service",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Oil & Gas Journal, August 2020"
+    },
+    {
+     "url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=T4PERMIT%3D%2709869%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT,COMMODITY_DESCRIPTION,STATUS&returnGeometry=false&f=json",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Texas Railroad Commission map layer, permit 09869"
+    }
+   ],
+   "tier": "medium",
+   "independent": true,
+   "source_language": "en"
+  }
+ ],
+ "fills": [
+  {
+   "segment_name": "",
+   "sheet_row": 1288,
+   "ref_col": "Fuel [ref]",
+   "value_cols": [
+    "Fuel"
+   ],
+   "primary_value_col": "Fuel",
+   "values": {
+    "Fuel": "NGL"
+   },
+   "primary_value": "NGL",
+   "proposed_refs": [
+    "https://web.archive.org/web/20200730214034id_/https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx"
+   ],
+   "verifications": [
+    {
+     "url": "https://web.archive.org/web/20200730214034id_/https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Archived July 2020 copy of the EIA workbook, sheet Pipeline_projects, row ID 184 EPIC Purity Pipeline"
+    }
+   ],
+   "class_out": "REFS_ADDED",
+   "tier": "high",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "Adds a source for Fuel = NGL. The value does not change.\n\nWhere to find it\n- https://web.archive.org/web/20200730214034id_/https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx , sheet Pipeline_projects, row ID 184: product type \"HGL\", meaning hydrocarbon gas liquids, and product detail \"Ethane\"\n\nWatch out\n- Ethane is one of the natural gas liquids."
+  },
+  {
+   "segment_name": "",
+   "sheet_row": 1288,
+   "ref_col": "Status [ref]",
+   "value_cols": [
+    "Status"
+   ],
+   "primary_value_col": "Status",
+   "values": {
+    "Status": "operating"
+   },
+   "primary_value": "operating",
+   "proposed_refs": [
+    "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=T4PERMIT%3D%2709869%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT,COMMODITY_DESCRIPTION,STATUS&returnGeometry=false&f=json",
+    "https://www.ogj.com/pipelines-transportation/article/14181103/epic-y-grade-puts-110000-b-d-greenfield-fractionator-in-service"
+   ],
+   "verifications": [
+    {
+     "url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=T4PERMIT%3D%2709869%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT,COMMODITY_DESCRIPTION,STATUS&returnGeometry=false&f=json",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Texas Railroad Commission map layer, permit 09869"
+    },
+    {
+     "url": "https://www.ogj.com/pipelines-transportation/article/14181103/epic-y-grade-puts-110000-b-d-greenfield-fractionator-in-service",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Oil & Gas Journal, August 2020"
+    }
+   ],
+   "class_out": "REFS_ADDED",
+   "tier": "high",
+   "independent": true,
+   "source_language": "en",
+   "researcher_notes": "Adds sources for Status = operating. The value does not change.\n\nWhere to find it\n- https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=T4PERMIT%3D%2709869%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT,COMMODITY_DESCRIPTION,STATUS&returnGeometry=false&f=json : Texas state pipeline map, subsystems \"320-ETHANE ROBSTOWN TO JUNCTION\" and \"321-ETHANE JUNCTION TO CLEMVILLE\", status \"In Service\", operator Phillips 66 Pipeline LLC\n- https://www.ogj.com/pipelines-transportation/article/14181103/epic-y-grade-puts-110000-b-d-greenfield-fractionator-in-service : calls it the company's \"existing long-haul 12-in. ethane pipeline\" from Markham"
+  },
+  {
+   "segment_name": "",
+   "sheet_row": 1288,
+   "ref_col": "Start [ref]",
+   "value_cols": [
+    "StartYear1"
+   ],
+   "primary_value_col": "StartYear1",
+   "values": {
+    "StartYear1": "2020"
+   },
+   "primary_value": "2020",
+   "proposed_refs": [
+    "https://www.ogj.com/pipelines-transportation/article/14181103/epic-y-grade-puts-110000-b-d-greenfield-fractionator-in-service",
+    "https://web.archive.org/web/20200730214034id_/https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx"
+   ],
+   "verifications": [
+    {
+     "url": "https://www.ogj.com/pipelines-transportation/article/14181103/epic-y-grade-puts-110000-b-d-greenfield-fractionator-in-service",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Oil & Gas Journal, August 2020"
+    },
+    {
+     "url": "https://web.archive.org/web/20200730214034id_/https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Archived July 2020 copy of the EIA workbook, sheet Pipeline_projects, row ID 184 EPIC Purity Pipeline"
+    }
+   ],
+   "class_out": "REFS_ADDED",
+   "tier": "medium",
+   "independent": true,
+   "source_language": "en",
+   "researcher_notes": "Adds sources for StartYear1 = 2020. The value does not change.\n\nWhat the sources say\n- https://web.archive.org/web/20200730214034id_/https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx , row ID 184: start year 2020, third quarter, still under construction when published\n- https://www.ogj.com/pipelines-transportation/article/14181103/epic-y-grade-puts-110000-b-d-greenfield-fractionator-in-service : in August 2020 it was already the \"existing long-haul 12-in. ethane pipeline\"\n\nWatch out\n- The current EIA workbook gives 2021 for a 30 mile ethane line to Taft. That is a different stretch from the 131 mile line.\n\nWhat I could not find\n- A dated start-up notice with a month."
+  },
+  {
+   "segment_name": "",
+   "sheet_row": 1288,
+   "ref_col": "Capacity [ref]",
+   "value_cols": [
+    "Capacity",
+    "CapacityUnits"
+   ],
+   "primary_value_col": "Capacity",
+   "values": {
+    "Capacity": "120000",
+    "CapacityUnits": "bpd"
+   },
+   "primary_value": "120000",
+   "proposed_refs": [
+    "https://web.archive.org/web/20200730214034id_/https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx",
+    "https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx"
+   ],
+   "verifications": [
+    {
+     "url": "https://web.archive.org/web/20200730214034id_/https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Archived July 2020 copy of the EIA workbook, sheet Pipeline_projects, row ID 184 EPIC Purity Pipeline"
+    },
+    {
+     "url": "https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Current EIA workbook, row ID 247, read with fetch.py; the verifier gets HTTP 403"
+    }
+   ],
+   "class_out": "REFS_ADDED",
+   "tier": "high",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "Adds a source for Capacity = 120000 bpd, meaning barrels per day. The value does not change.\n\nWhere to find it\n- https://web.archive.org/web/20200730214034id_/https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx , row ID 184 EPIC Purity Pipeline: added capacity 120000\n- https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx , row ID 247, the ethane line to Taft: added capacity 120000\n\nWatch out\n- Phillips 66 reports 450 thousand barrels per day for all its Coastal Bend pure liquids lines together. That is not used here."
+  },
+  {
+   "segment_name": "",
+   "sheet_row": 1288,
+   "ref_col": "Length [ref]",
+   "value_cols": [
+    "LengthKnown",
+    "LengthKnownUnits"
+   ],
+   "primary_value_col": "LengthKnown",
+   "values": {
+    "LengthKnown": "131",
+    "LengthKnownUnits": "mi"
+   },
+   "primary_value": "131",
+   "proposed_refs": [
+    "https://web.archive.org/web/20200730214034id_/https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx"
+   ],
+   "verifications": [
+    {
+     "url": "https://web.archive.org/web/20200730214034id_/https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Archived July 2020 copy of the EIA workbook, sheet Pipeline_projects, row ID 184 EPIC Purity Pipeline"
+    }
+   ],
+   "class_out": "REFS_ADDED",
+   "tier": "medium",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "Restores LengthKnown to 131 mi. The sheet holds 210.82 km, which is the same figure converted.\n\nWhere to find it\n- https://web.archive.org/web/20200730214034id_/https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx , sheet Pipeline_projects, row ID 184 EPIC Purity Pipeline: miles 131, from Robstown to Markham\n\nWatch out\n- This is the planned length from 2020.\n- The Texas state map draws the two ethane pieces from Robstown to near Markham at about 140 miles, by my own measurement of the map lines.\n- The current EIA workbook no longer has row 184. Its ethane row is a 30 mile line to Taft."
+  },
+  {
+   "segment_name": "",
+   "sheet_row": 1288,
+   "ref_col": "Diameter [ref]",
+   "value_cols": [
+    "Diameter",
+    "DiameterUnits"
+   ],
+   "primary_value_col": "Diameter",
+   "values": {
+    "Diameter": "12",
+    "DiameterUnits": "in"
+   },
+   "primary_value": "12",
+   "proposed_refs": [
+    "https://web.archive.org/web/20200730214034id_/https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx",
+    "https://www.ogj.com/pipelines-transportation/article/14181103/epic-y-grade-puts-110000-b-d-greenfield-fractionator-in-service",
+    "https://www.ogj.com/pipelines-transportation/pipelines/article/14038374/epic-to-build-ethane-ethylene-pipelines-serving-corpus-christi-cracker"
+   ],
+   "verifications": [
+    {
+     "url": "https://web.archive.org/web/20200730214034id_/https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Archived July 2020 copy of the EIA workbook, sheet Pipeline_projects, row ID 184 EPIC Purity Pipeline"
+    },
+    {
+     "url": "https://www.ogj.com/pipelines-transportation/article/14181103/epic-y-grade-puts-110000-b-d-greenfield-fractionator-in-service",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Oil & Gas Journal, August 2020"
+    },
+    {
+     "url": "https://www.ogj.com/pipelines-transportation/pipelines/article/14038374/epic-to-build-ethane-ethylene-pipelines-serving-corpus-christi-cracker",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Oil & Gas Journal, August 15, 2019"
+    }
+   ],
+   "class_out": "REFS_ADDED",
+   "tier": "high",
+   "independent": true,
+   "source_language": "en",
+   "researcher_notes": "Adds sources for Diameter = 12 in. The value does not change.\n\nWhere to find it\n- https://web.archive.org/web/20200730214034id_/https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx , row ID 184: diameter 12\n- https://www.ogj.com/pipelines-transportation/article/14181103/epic-y-grade-puts-110000-b-d-greenfield-fractionator-in-service : \"existing long-haul 12-in. ethane pipeline\"\n- https://www.ogj.com/pipelines-transportation/pipelines/article/14038374/epic-to-build-ethane-ethylene-pipelines-serving-corpus-christi-cracker : more than 130 miles of 12-in. ethane and ethylene pipeline\n\nWatch out\n- The Texas state map shows the first 23 miles or so as 16 inch and the long stretch as 12.75 inch outer diameter."
+  },
+  {
+   "segment_name": "",
+   "sheet_row": 1288,
+   "ref_col": "StartLocation [ref]",
+   "value_cols": [
+    "StartLocation",
+    "StartState/Province",
+    "StartCountryOrArea"
+   ],
+   "primary_value_col": "StartLocation",
+   "values": {
+    "StartLocation": "Corpus Christi",
+    "StartState/Province": "Texas",
+    "StartCountryOrArea": "United States"
+   },
+   "primary_value": "Corpus Christi",
+   "proposed_refs": [
+    "https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx"
+   ],
+   "verifications": [
+    {
+     "url": "https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Current EIA workbook, row ID 247, read with fetch.py; the verifier gets HTTP 403"
+    }
+   ],
+   "class_out": "REFS_ADDED",
+   "tier": "high",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "Adds a source for StartLocation = Corpus Christi, Texas. The value does not change.\n\nWhere to find it\n- https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx , row ID 247: \"Corpus Christi/Robstown, Texas\"\n\nWatch out\n- The exact starting plant is at Robstown, next to Corpus Christi.\n- That row is the Taft line, which starts at the same plant."
+  },
+  {
+   "segment_name": "",
+   "sheet_row": 1288,
+   "ref_col": "EndLocation [ref]",
+   "value_cols": [
+    "EndLocation",
+    "EndState/Province",
+    "EndCountryOrArea"
+   ],
+   "primary_value_col": "EndLocation",
+   "values": {
+    "EndLocation": "Markham",
+    "EndState/Province": "Texas",
+    "EndCountryOrArea": "United States"
+   },
+   "primary_value": "Markham",
+   "proposed_refs": [
+    "https://web.archive.org/web/20200730214034id_/https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx",
+    "https://www.ogj.com/pipelines-transportation/article/14181103/epic-y-grade-puts-110000-b-d-greenfield-fractionator-in-service"
+   ],
+   "verifications": [
+    {
+     "url": "https://web.archive.org/web/20200730214034id_/https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Archived July 2020 copy of the EIA workbook, sheet Pipeline_projects, row ID 184 EPIC Purity Pipeline"
+    },
+    {
+     "url": "https://www.ogj.com/pipelines-transportation/article/14181103/epic-y-grade-puts-110000-b-d-greenfield-fractionator-in-service",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Oil & Gas Journal, August 2020"
+    }
+   ],
+   "class_out": "REFS_ADDED",
+   "tier": "medium",
+   "independent": true,
+   "source_language": "en",
+   "researcher_notes": "Changes EndLocation from Taft to Markham, Texas, so the end matches the 131 mile length.\n\nWhat the sources say\n- https://web.archive.org/web/20200730214034id_/https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx , row ID 184 EPIC Purity Pipeline: ends at the Markham storage hub, 131 miles\n- https://www.ogj.com/pipelines-transportation/article/14181103/epic-y-grade-puts-110000-b-d-greenfield-fractionator-in-service : the existing 12 inch ethane pipeline reaches Markham and was to be extended to Sweeny\n\nWhy\n- Length, capacity, diameter, start year and pipeline name all match the line to Markham.\n- Taft fits only a 30 mile line in the current EIA workbook: https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx , row ID 247.\n\nWatch out\n- If you want this row to be the line to Taft instead, the length would be 30 mi and the start year 2021."
+  },
+  {
+   "segment_name": "",
+   "sheet_row": 1288,
+   "ref_col": "Owner [ref]",
+   "value_cols": [
+    "Owner1",
+    "Owner1%"
+   ],
+   "primary_value_col": "Owner1",
+   "values": {
+    "Owner1": "Coastal Bend Y-Grade Pipeline LP",
+    "Owner1%": "100.00%"
+   },
+   "primary_value": "Coastal Bend Y-Grade Pipeline LP",
+   "proposed_refs": [
+    "https://www.rrc.texas.gov/media/1lsffqaz/3-3.pdf",
+    "https://www.ogj.com/pipelines-transportation/pipelines/article/14038374/epic-to-build-ethane-ethylene-pipelines-serving-corpus-christi-cracker"
+   ],
+   "verifications": [
+    {
+     "url": "https://www.rrc.texas.gov/media/1lsffqaz/3-3.pdf",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Texas tariff No. 3.3, May 2025"
+    },
+    {
+     "url": "https://www.ogj.com/pipelines-transportation/pipelines/article/14038374/epic-to-build-ethane-ethylene-pipelines-serving-corpus-christi-cracker",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Oil & Gas Journal, August 15, 2019"
+    }
+   ],
+   "class_out": "REFS_ADDED",
+   "tier": "medium",
+   "independent": true,
+   "source_language": "en",
+   "researcher_notes": "Changes Owner1 from EPIC Y-Grade LP to Coastal Bend Y-Grade Pipeline LP, 100.00%.\n\nWhat the sources say\n- https://www.ogj.com/pipelines-transportation/pipelines/article/14038374/epic-to-build-ethane-ethylene-pipelines-serving-corpus-christi-cracker : Epic Y-Grade Pipeline LP and Epic Olefins LP would build the ethane and ethylene lines\n- https://www.rrc.texas.gov/media/1lsffqaz/3-3.pdf , first page: \"COASTAL BEND Y-GRADE PIPELINE, LP\" replaces the name EPIC Y-GRADE PIPELINE, LP, operated by Phillips 66 Pipeline LLC\n\nWhy\n- The company that holds the line was renamed after Phillips 66 bought the business in April 2025.\n\nWhat I could not find\n- A document naming the owner of this ethane line by itself. The tariff is for propane on the same company's system."
+  }
+ ],
+ "status_reviews": [
+  {
+   "segment_name": "",
+   "sheet_row": 1288,
+   "current_status": "operating",
+   "verdict": "confirm",
+   "proposed_status": "",
+   "proposed_changes": {},
+   "evidence_date": "2026-12",
+   "staleness_rule": "",
+   "proposed_refs": [
+    "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=T4PERMIT%3D%2709869%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT,COMMODITY_DESCRIPTION,STATUS&returnGeometry=false&f=json",
+    "https://www.ogj.com/pipelines-transportation/article/14181103/epic-y-grade-puts-110000-b-d-greenfield-fractionator-in-service",
+    "https://pgjonline.com/news/2021/october/epic-y-grade-completes-ngl-ethane-pipeline-system-from-corpus-christi-to-sweeny-texas"
+   ],
+   "verifications": [
+    {
+     "url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=T4PERMIT%3D%2709869%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT,COMMODITY_DESCRIPTION,STATUS&returnGeometry=false&f=json",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Texas Railroad Commission map layer, permit 09869"
+    },
+    {
+     "url": "https://www.ogj.com/pipelines-transportation/article/14181103/epic-y-grade-puts-110000-b-d-greenfield-fractionator-in-service",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Oil & Gas Journal, August 2020"
+    },
+    {
+     "url": "https://pgjonline.com/news/2021/october/epic-y-grade-completes-ngl-ethane-pipeline-system-from-corpus-christi-to-sweeny-texas",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Pipeline & Gas Journal, October 11, 2021; says EPIC and ethane pipeline, not the words Purity Pipeline"
+    }
+   ],
+   "tier": "high",
+   "independent": true,
+   "source_language": "en",
+   "researcher_notes": "Status stays operating.\n\nWhat the sources say\n- https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=T4PERMIT%3D%2709869%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT,COMMODITY_DESCRIPTION,STATUS&returnGeometry=false&f=json : ethane lines from Robstown show \"In Service\" when checked in December 2026\n- https://www.ogj.com/pipelines-transportation/article/14181103/epic-y-grade-puts-110000-b-d-greenfield-fractionator-in-service : the ethane pipeline was already in place in August 2020\n- https://pgjonline.com/news/2021/october/epic-y-grade-completes-ngl-ethane-pipeline-system-from-corpus-christi-to-sweeny-texas : in October 2021 the company said its ethane pipeline to the Gulf Coast Growth Ventures plant was recently completed"
+  }
+ ],
+ "cross_row_leads": [],
+ "wiki_citations_read": [
+  {
+   "url": "https://www.eia.gov/petroleum/data.php",
+   "outcome": "no_value",
+   "read_via": "fetch.py",
+   "tried": [
+    "fetch.py"
+   ],
+   "note": "Landing page only. It links to the EIA liquids pipeline projects workbook, which was read and cited directly."
+  },
+  {
+   "url": "https://www.fractracker.org/2020/02/national-energy-petrochemical-map/",
+   "outcome": "no_value",
+   "read_via": "fetch.py",
+   "tried": [
+    "fetch.py"
+   ],
+   "note": "Map article. The words EPIC, purity, Robstown and Markham do not appear."
+  },
+  {
+   "url": "https://pgjonline.com/news/2021/october/epic-y-grade-completes-ngl-ethane-pipeline-system-from-corpus-christi-to-sweeny-texas",
+   "outcome": "used",
+   "read_via": "fetch.py",
+   "tried": [
+    "fetch.py"
+   ],
+   "note": "Says an ethane pipeline to the Gulf Coast Growth Ventures plant was recently completed."
+  }
+ ],
+ "summary": "Operating confirmed. EndLocation Taft should be Markham (131 mi purity line); length restored to miles; owner renamed Coastal Bend Y-Grade Pipeline LP."
+}
