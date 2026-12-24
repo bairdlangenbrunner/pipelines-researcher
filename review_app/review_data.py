@@ -1014,9 +1014,21 @@ def _line(e, snap, own, stats, root=None):
     return base
 
 
+_DISPLAY_TOLERANCE = 0.00002   # degrees, about 2 m
+
+
+def _thin(line):
+    """One line for the page's map: points within about 2 m of the drawn line are left out, so a page of
+    detailed state-map routes stays under the 3 MB geometry limit. Display only, the geojson file is untouched."""
+    if len(line) < 3:
+        return line
+    from shapely.geometry import LineString
+    return [list(c) for c in LineString(line).simplify(_DISPLAY_TOLERANCE).coords]
+
+
 def _geo_lines(path):
-    """(features, points) of the line geometry in a geojson file: lines only, 6-decimal x/y, no z, no
-    properties; never simplified. ([], []) when the file is missing, unreadable or holds no line."""
+    """(features, points) of the line geometry in a geojson file: lines only, 5-decimal x/y (about 1 m), no z,
+    no properties, thinned by _thin. ([], []) when the file is missing, unreadable or holds no line."""
     try:
         gj = json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -1030,7 +1042,7 @@ def _geo_lines(path):
             continue
         try:
             lines = [g["coordinates"]] if g["type"] == "LineString" else g["coordinates"]
-            lines = [[[round(c[0], 6), round(c[1], 6)] for c in ln] for ln in lines]
+            lines = [[[round(c[0], 5), round(c[1], 5)] for c in _thin([c[:2] for c in ln])] for ln in lines]
         except (KeyError, TypeError, IndexError):
             continue
         lines = [ln for ln in lines if ln]

@@ -572,8 +572,8 @@ def test_route_line_carries_geo(tmp_path):
     fc = geo["candidate"]
     assert fc["type"] == "FeatureCollection" and len(fc["features"]) == 1      # Point and Polygon dropped
     f = fc["features"][0]
-    assert f["properties"] == {} and f["geometry"]["coordinates"] == [[30.123457, 50.1], [31.5, 51.765432]]
-    assert geo["bbox"] == [30.123457, 50.1, 31.5, 51.765432]
+    assert f["properties"] == {} and f["geometry"]["coordinates"] == [[30.12346, 50.1], [31.5, 51.76543]]
+    assert geo["bbox"] == [30.12346, 50.1, 31.5, 51.76543]
     assert geo["file"] == "candidate_routes/P9004.geojson" and geo["length_km"] == 54.1
     assert geo["current"] is None and geo["current_length_km"] is None
     assert stats["geo_missing"] == 0

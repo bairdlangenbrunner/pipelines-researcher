@@ -45,6 +45,7 @@ boem_pipelines:
     BOEM offshore pipeline geometry. Offshore lines: expect the landfall/endpoint
     checks in validate_route_candidate.py to run in offshore-lenient mode.
     The url is the 2024 fourth quarter copy (verified 2026-12-23). Select by segment number.
+    The agency's newest file is https://www.data.boem.gov/Mapping/Files/Pipelines.gdb.zip (1 December 2026, NAD27 coordinates).
 
 wyoming_pipelines:
   kind: arcgis
@@ -134,3 +135,63 @@ ferc_elibrary:
     Route figures are usually in Resource Report 1 or the environmental assessment; render pages with pdftoppm.
     Resource Report figures are often GeoPDFs: a page whose object has /VP with a /Measure dictionary (GPTS corner lat/lon, LPTS, a WKT projection) carries the drawn route as a real vector path, so read it with PyMuPDF get_drawings() and the page's own georeferencing instead of tracing (worked example, P8327 2026-10-20: batches/united-states-gas/staging/route-creation-p8327-20261020/traces/extract_geopdf.py). Cut such a page out with doc.select([n]), which keeps /VP; insert_pdf drops it.
     The citable form is https://elibrary.ferc.gov/eLibrary/filedownload?fileid=<fileId>. That page is a JavaScript shell, but url_verifier.py (since 2026-10-20) reads the file itself through the download API above, so these links verify like any PDF. Name the accession number in notes too.
+
+rrc_products:
+  kind: arcgis
+  url: "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13"
+  portal: "https://www.rrc.texas.gov/resource-center/research/gis-viewer/"
+  coverage: "Texas, USA: crude and refined products lines"
+  commodities: [oil]
+  license: "US public record (Texas RRC)"
+  notes: >
+    Layer 13 holds the liquids lines (layer 14 is natural gas). Refined products: COMMODITY LIKE 'REFINED%'. Ask for f=json or f=geojson; f=html returns 403. STATUS marks idle and abandoned pieces. Always check it first for any Texas line.
+
+eia_products:
+  kind: arcgis
+  url: "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/Petroleum_Products_Pipelines_1/FeatureServer/0"
+  portal: "https://atlas.eia.gov/"
+  coverage: "USA: refined products trunk lines"
+  commodities: [oil]
+  license: "US federal public data"
+  notes: >
+    Very few points per line, so a route from it is low accuracy. Last resort after state maps, company maps and OpenStreetMap.
+
+phillips66_public:
+  kind: arcgis
+  url: "https://services.arcgis.com/BJSFD9jkIf27Xnpf/arcgis/rest/services/publicpipeupdate/FeatureServer/0"
+  portal: "https://www.phillips66pipeline.com/"
+  coverage: "USA: Phillips 66 crude, products and NGL lines"
+  commodities: [oil]
+  license: "company public map; checked 2026-12-23"
+  notes: >
+    Detailed lines named by route and size. The sister layer Philips_66_Midstream_Map/FeatureServer/1 shows lines of other companies.
+
+michigan_products:
+  kind: arcgis
+  url: "https://services3.arcgis.com/943LBv9FP414WfDO/arcgis/rest/services/MI_PETROLEUM_PRODUCTS_PIPELINES_SIMPLE/FeatureServer/5"
+  portal: ""
+  coverage: "Michigan, USA: refined products lines"
+  commodities: [oil]
+  license: "state public layer"
+  notes: >
+    Simplified lines, so medium accuracy.
+
+indiana_oil_gas:
+  kind: arcgis
+  url: "https://portal.igs.indiana.edu/arcgis/rest/services/Energy_Pipelines_Oil_Gas/MapServer/0"
+  portal: "https://igws.indiana.edu/"
+  coverage: "Indiana, USA: oil, products and gas pipelines"
+  commodities: [oil]
+  license: "state survey public layer"
+  notes: >
+    Has operator and pipe size. Lines stop at the state border.
+
+sunoco_kml:
+  kind: download
+  url: "https://www.sunocolp.com/js/kml/"
+  portal: "https://www.sunocolp.com/"
+  coverage: "USA: Sunoco (former NuStar) crude and products lines, one KML file per line, for example mckee-colorado-springs-product-pipelines.kml"
+  commodities: [oil]
+  license: "company public map; checked 2026-12-23"
+  notes: >
+    A 40,094-byte answer is the site's not-found page, not a map file. Few points per line, so low to medium accuracy.

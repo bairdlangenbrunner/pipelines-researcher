@@ -631,7 +631,7 @@ auto-applied.
 **A reference route is presumptively real pipe** — every unmatched reference record
 carries a `Disposition` (`ROUTE_FOR_EXISTING` / `FRAGMENT_OF_EXISTING` / `NEAR_MISS` /
 `DISCOVERY_CANDIDATE`) and is worked by it, never dismissed wholesale; the table, the
-`partial` Coverage guard and the License (ODbL) guard live in the Reconciliation SOP §4.
+`partial` Coverage guard and the License (ODbL) credit note live in the Reconciliation SOP §4.
 
 **Check the run's health before believing a thin result.** `reconcile.py` emits
 `MATCH_QUALITY` when the name and geometry axes are both mostly dead — unnamed reference

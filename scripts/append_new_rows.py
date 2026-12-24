@@ -18,7 +18,8 @@ What a plan does
     Removed tabs, the Copy tab) and the plan aborts on any hit
   * the Oil/NGL tab has no buffer rows: it ends in pre-made rows holding only formulas (and an unticked
     Disrupted checkbox), with no ProjectID. The plan fills the first of those in place with the next free
-    ProjectIDs and inserts nothing (2026-12-19, P8382-P8393)
+    ProjectIDs (2026-12-19, P8382-P8393); when there are more candidates than such rows, the rest are
+    inserted after the grid's last row with the formulas copied down, as on the gas tab (2026-12-23)
   * the tab's FORMULA columns are copied down from the last buffer row, re-rowed (A4354 -> A4400; an
     absolute $4354 is left alone), after a self-test that re-rowing the second-to-last buffer row
     reproduces the last one exactly
@@ -390,9 +391,7 @@ def build_plan(dirs, commodity):
             slots = formula_slots(title, hdr_row, t_props, header)
             if not slots:
                 sys.exit(f"ABORT {title}: no buffer rows and the last grid row {last} is not a real row")
-            if len(slots) < len(cands):
-                sys.exit(f"ABORT {title}: {len(cands)} candidates but only {len(slots)} formula-only rows at the tail")
-            slots = slots[:len(cands)]
+            slots = slots[:len(cands)]     # more candidates than slots: the rest are inserted after the last grid row
             header, tail = tail_state(title, hdr_row, t_props, first=slots[0])
             if len(slots) >= 2:
                 selftest_rerow(header, tail, slots[:2])
@@ -430,7 +429,7 @@ def build_plan(dirs, commodity):
     unmapped = Counter()
     rows = []
     writes = []           # {tab, cell, row, column, value, kind, pid}
-    structural = [{"tab": title, "sheetId": sheet_id, "insert_at": t_props["rowCount"], "count": 0 if slots else n_new},
+    structural = [{"tab": title, "sheetId": sheet_id, "insert_at": t_props["rowCount"], "count": n_new - len(slots)},
                   {"tab": OO_TITLE, "sheetId": OO_SHEET_ID, "insert_at": oo_last, "count": 0}]
     oo_next = oo_last
     bad_style = []
@@ -438,10 +437,10 @@ def build_plan(dirs, commodity):
     for k, (src, idx, c) in enumerate(cands):
         if k < len(buf):
             row, pid, is_new = buf[k], buf_pids[k], False
-        elif slots:
+        elif k < len(slots):               # buf and slots are never both non-empty
             row, pid, is_new = slots[k], new_pids[k], True
         else:
-            row, pid, is_new = t_props["rowCount"] + 1 + (k - len(buf)), new_pids[k - len(buf)], True
+            row, pid, is_new = t_props["rowCount"] + 1 + (k - len(buf) - len(slots)), new_pids[k - len(buf)], True
         cells, oo_refs = tracker_cells(c, header, unmapped)
         ocells = oo_cells(c, oo_refs, oo_header)
         bad_style += [(pid, *x) for x in unstyled(ocells)]
@@ -453,7 +452,7 @@ def build_plan(dirs, commodity):
         if is_new:
             writes.append({"tab": title, "row": row, "column": "ProjectID", "cell": f"{col_letter_of(header, 'ProjectID')}{row}",
                            "value": pid, "kind": "pid", "pid": pid})
-            for col, f in ({} if slots else tmpl).items():     # a formula-only slot row already has its formulas
+            for col, f in ({} if k < len(slots) else tmpl).items():     # a formula-only slot row already has its formulas
                 writes.append({"tab": title, "row": row, "column": col, "cell": f"{col_letter_of(header, col)}{row}",
                                "value": rerow(f, tmpl_row, row), "kind": "formula", "pid": pid})
         for col, v in stamps.items():

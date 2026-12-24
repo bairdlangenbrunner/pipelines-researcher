@@ -51,3 +51,9 @@ The starting assignment for 2 to 5 is `batches/united-states-oil/crude_slices_20
 - 2026-12-23: c3 vetted, 34 of 34: 32 new rows, 2 held (Belle Fourche to Guernsey has no sourced length; CountryMark Johnsonville to Enfield may be gathering). 192 searches. Not yet merged; the refs have not been re-opened by script. c4, the last chunk, dispatched as workflow run `wf_3a81458c-9da`.
 - 2026-12-23: c4 vetted, 23 of 23: 19 new rows, 4 held (Bonito on a status question; Melvin to Tuscaloosa, Yellow Creek and Raceland to Anchorage have no sourced length). 124 searches. All 117 candidates are now vetted: 104 new rows, 4 matched, 9 held. Next: merge, link and duplicate checks, workbook.
 - 2026-12-23: crude discovery delivered, staged not applied: 106 new rows, 13 on the monitor list, 4 other-name fills on existing rows (P0097, P7368, P2656, P6501); 0 dead links; workbook `batches/united-states-oil/deliverables/pipelines_batch_20261223_1258_ET_united-states-oil-crude_discovery.xlsx`. Status questions for Baird: Four Corners East, Four Corners West, Bonito. **Next: a follow-up crude search of the six operators' tables not yet read, then refined products.**
+
+- 2026-12-23: Baird accepted all 109 new crude rows and 95 routes. Rows appended as P8394 to P8502, routes merged (`7a03e801`), sheet route columns written, sync audit clean, review page updated. Refined products started.
+
+- 2026-12-23: refined products deep sweep and discovery delivered, staged not applied: 121 new rows, 13 on the monitor list, 119 route candidates (58 high, 7 medium, 41 low, 13 straight sketches). NGL is next.
+
+- 2026-12-24: two more crude routes, P8463 and P8493, applied to the routes repository and the sheet from Sunoco's map files; sync audit clean. Baird approved the start of NGL: deep sweep of the existing rows, then discovery, then routes.

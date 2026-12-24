@@ -347,6 +347,8 @@ python scripts/append_new_rows.py --commodity gas --staging $STG1 --staging $STG
 #   219 rows: the tab's blank-name BUFFER rows first (their P-IDs kept), then rows inserted after the grid
 #   with the next free P-IDs (checked against every tab with a ProjectID column); the 19 tracker + 13
 #   operators/owners FORMULA columns are copied down from the last buffer row (re-rowed, self-tested);
+#   When the grid runs out of blank rows it fills rows that hold only formulas first, then inserts new rows after
+#   the grid end (first used 2026-12-23, US crude: 21 inserted on Oil/NGL, 109 on operators/owners);
 #   refs consolidate onto the real [ref] columns (REF_ALIAS); the owner (+ a bracketed stake) goes to the
 #   operators/owners tab as Owner<N>/Owner<N>%, Parent into ResearcherNotes; Researcher=CB, LastUpdated=today
 python scripts/append_new_rows.py --apply $STG/../append-new-rows-<date>/plan.json          # ASK BAIRD; gws-gem-write
