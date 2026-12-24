@@ -542,11 +542,13 @@ applied). See docs/workflows.md "Batch artifacts".
 - `staging/route-creation-buckeye-20261219` [route-creation] — rows=8 fills=0 updates=0 status-pending=0 refs(none) routes=8 new(none) decided 0a/0h/0r/0s of 8
 - `staging/route-creation-crude-20261223` [route-creation] — rows=95 fills=0 updates=0 status-pending=0 refs(none) routes=95 new(none) decided 0a/0h/0r/0s of 95
 - `staging/route-creation-crude-sunoco-20261224` [route-creation] — rows=2 fills=0 updates=0 status-pending=0 refs(none) routes=2 new(none) decided 0a/0h/0r/0s of 2
+- `staging/route-creation-ngl-20261224` [route-creation] — rows=58 fills=0 updates=0 status-pending=0 refs(none) routes=58 new(none) decided —
 - `staging/route-creation-products-20261223` [route-creation] — rows=119 fills=0 updates=0 status-pending=0 refs(none) routes=119 new(none) decided 0a/0h/0r/0s of 119
-- `staging/route-creation-taproot-20261221` [route-creation] — rows=1 fills=0 updates=0 status-pending=0 refs(none) routes=1 new(none) decided —
+- `staging/route-creation-taproot-20261221` [route-creation] — rows=1 fills=0 updates=0 status-pending=0 refs(none) routes=1 new(none) decided 0a/0h/0r/0s of 1
 - `staging/update-delaware-express` [update] — rows=2 fills=0 updates=33 status-pending=0 refs(none) routes=0 new(none) decided —
 - `staging/update-expansion-zero-length-20261220` [update] — rows=13 fills=11 updates=0 status-pending=0 refs(REFS_ADDED=9) routes=0 new(none) decided 0a/0h/0r/0s of 20
 - `staging/update-liquids-pilot-20261211` [update] — rows=2 fills=1 updates=0 status-pending=0 refs(REFS_ADDED=2, REF_UNSUPPORTED=2) routes=0 new(none) decided 0a/0h/0r/0s of 3
+- `staging/update-oil-followups-20261224` [update] — rows=4 fills=5 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 5
 - `staging/update-p0140-wood-river-20261223` [update] — rows=1 fills=9 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 9
 - `staging/update-permian-express` [update] — rows=4 fills=0 updates=20 status-pending=0 refs(none) routes=0 new(none) decided —
 - `deliverables/pipelines_batch_20261218_1245_ET_united-states-oil-gc1_deepsweep.xlsx`
@@ -563,8 +565,8 @@ applied). See docs/workflows.md "Batch artifacts".
 - `deliverables/pipelines_batch_20261224_1035_ET_united-states-oil-ngl2_deepsweep.xlsx`
 - `deliverables/pipelines_batch_20261224_1059_ET_united-states-oil-ngl1_deepsweep.xlsx`
 - `deliverables/pipelines_batch_20261224_1102_ET_united-states-oil-ngl3_deepsweep.xlsx`
-- `deliverables/pipelines_batch_20261224_1128_ET_united-states-oil-ngl_discovery.xlsx`
-- `archive/` — 4 superseded/applied file(s)
+- `deliverables/pipelines_batch_20261224_1147_ET_united-states-oil-ngl_discovery.xlsx`
+- `archive/` — 5 superseded/applied file(s)
 
 ## uzbekistan-gas
 
