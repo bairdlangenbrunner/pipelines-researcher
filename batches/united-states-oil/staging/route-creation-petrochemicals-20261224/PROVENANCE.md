@@ -1,6 +1,6 @@
 # Routes for the new US petrochemical lines, 2026-12-24
 
-Route candidates for all 17 new rows staged in `../discovery-petrochemicals-20261224/`: 10 rated high, 3 medium, 1 low and 3 very low (straight sketches). Nothing here has been written to the sheet or the routes repository.
+Route candidates for all 61 new rows staged in `../discovery-petrochemicals-20261224/`: 54 rated high, 3 medium, 1 low and 3 very low (straight sketches). Nothing here has been written to the sheet or the routes repository.
 
 ## How it was built
 
@@ -10,9 +10,13 @@ Route candidates for all 17 new rows staged in `../discovery-petrochemicals-2026
 
 ## Sources
 
-- **Texas Railroad Commission pipeline map**. The operator's own filings, drawn in detail. It does not name the product, so each line was matched by operator, name, permit and end points. https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13
+- **Texas Railroad Commission pipeline map**. The operator's own filings, drawn in detail. Its product field is general, so each line was matched by operator, piece name, permit and end points. https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13
 - **OpenStreetMap**, mainly for Louisiana. Way numbers are in each note. Open Database License, credit OpenStreetMap contributors.
 - **Census Bureau 2024 place gazetteer**, for the ends of the three sketches (Choctaw, Lake Charles PGP and Magnolia). https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip
+
+## Lines added on 2026-12-25
+
+44 rows take their length, diameter and status from the state map itself, after it was accepted as a source. `selection_scripts/map_routes.py` draws each one from exactly the pieces its length is cited from (the `map_where` line in the row's file under `../discovery-petrochemicals-20261224/discovery/vetted/`). So the route and the length always agree for these rows, and the match is not a separate check of the length. Lines that lie on top of each other are different products or owners in one corridor. No two of these rows use the same map piece.
 
 ## Length checks that did not pass
 

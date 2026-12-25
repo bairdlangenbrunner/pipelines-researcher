@@ -1015,11 +1015,11 @@ def _line(e, snap, own, stats, root=None):
     return base
 
 
-_DISPLAY_TOLERANCE = 0.00002   # degrees, about 2 m
+_DISPLAY_TOLERANCE = 0.00005   # degrees, about 5 m
 
 
 def _thin(line):
-    """One line for the page's map: points within about 2 m of the drawn line are left out, so a page of
+    """One line for the page's map: points within about 5 m of the drawn line are left out, so a page of
     detailed state-map routes stays under the 3 MB geometry limit. Display only, the geojson file is untouched."""
     if len(line) < 3:
         return line

@@ -3,6 +3,10 @@
 import json, re
 from pathlib import Path
 p = Path(__file__).resolve().parent / "staged_new.json"; d = json.loads(p.read_text(encoding="utf-8"))
+# Leads from the first search that the state map rows of 2026-12-25 replaced (they stay in discovery/queue.json).
+ANSWERED = {"Equistar Chocolate Bayou, Bay City and Ingleside ethylene and propylene lines", "Equistar Mont Belvieu to Bayport propylene and other Houston Ship Channel lines",
+            "Flint Hills Houston to Port Arthur propylene line", "Chevron Phillips ethylene lines", "INEOS ethylene and propylene lines", "Celanese and OQ (Oxea) propylene line to Bay City"}
+d["candidates"] = [x for x in d["candidates"] if x["class"] == "new_row" or x["name"] not in ANSWERED]
 RUN = re.compile(r"^-?\s*Searches run\b.*$", re.I)
 SWAP = [(" No existing row for it was found in the tracker snapshot.", ""), ("- No row on the oil and natural gas liquids tab carries this name or route.\n", ""),
         (" and did not meet a public map", ""), (", or in two web searches", ""), (" and in two web searches", ""), (" and a few web searches", ""), (" and two web searches", ""), (" and ran web searches", "")]
@@ -35,6 +39,28 @@ WORDS = [("I did not draw a route and found no public map.", ""), ("No cost, con
          ("This suggests it is the Taurus pipe, and that North Dean shipments may use the same pipe. This is a lead only.", "This suggests it is the Taurus pipe. This is a lead only.\n- OpenStreetMap labels a different line North Dean. It runs 2 to 9 miles away from this one for most of the way, which points to two separate pipes. The label could be old."),
          ("The two lines may run side by side on that stretch.", "OpenStreetMap labels a North Dean line that runs 2 to 9 miles away from the Taurus pipe for most of the way, which points to two separate pipes.")]
 TAIL = "\n\nRoute on the map\n- A route is staged for this row. Its own card says where the line came from and how accurate it is."
+PYGAS = [("line for pyrolysis gasoline or benzene between", "line for pyrolysis gasoline between"),
+         ("- The map names two possible products, so please check which fuel label fits.", "- The map names two possible products. The Commission's 2014 list of pipeline systems calls this line \"INS-TCCB-PY6, 6\\\" PYGAS\", system 550522, page 4: https://web.archive.org/web/20141022165657id_/http://www.rrc.state.tx.us/media/1412/operatorsystems_hl.pdf . The 2009 edition of the list called the same system a benzene line, so I used pyrolysis gasoline, the later name."),]
+# Operator is a plain name; only the owner carries a share.
+for x in d["candidates"]:
+    if str(x["values"].get("Operator", "")).endswith(" [100.%]"): x["values"]["Operator"] = x["values"]["Operator"][:-len(" [100.%]")]
+# Product and grade of each line (Baird 2026-12-25), with the source that states it.
+FG = json.loads((p.parent / "fuel_grade.json").read_text(encoding="utf-8"))
+for x in d["candidates"]:
+    f = FG.get(x["slug"])
+    if not f: continue
+    x["values"]["Fuel"] = f["fuel"]
+    if x["class"] != "new_row": continue
+    if f.get("fuel_refs"): x["refs"]["Fuel [ref]"] = f["fuel_refs"]
+    if f.get("grade"): x["values"]["Grade"], x["refs"]["Grade [ref]"] = f["grade"], f["grade_refs"]
+    n = x["researcher_notes"]
+    for a, b in PYGAS:
+        if "pyrolysis" in x["slug"]: n = n.replace(a, b)
+    if f.get("grade_note") and "\n\nGrade\n" not in n:
+        n = n.replace(TAIL, "") + f["grade_note"] + (TAIL if TAIL in n else "")
+    x["researcher_notes"] = n
+    seen = {q["url"] for q in x["verifications"]}
+    x["verifications"] += [{"url": u, "ok": True, "contains_value": True} for u in dict.fromkeys(f.get("fuel_refs", []) + f.get("grade_refs", [])) if u not in seen]
 for x in d["candidates"]:
     if x["class"] != "new_row" or x["slug"] not in drawn: continue
     n, out = x["researcher_notes"].replace(TAIL, ""), []

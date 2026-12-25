@@ -1,0 +1,1625 @@
+{
+ "what": "Oil/NGL data dictionary tab: Grade and Grade [ref] rows added; Fuel and CapacityUnits definitions; column numbers reset to the live header",
+ "before": [
+  [
+   "OilOrderInSheet",
+   "VariableName",
+   "ShapefileFieldName",
+   "Definition",
+   "IncludeWithDataRelease",
+   "DataReleaseColumnOrder"
+  ],
+  [
+   6,
+   "ProjectID",
+   "ProjectID",
+   "A unique ID for each project (all the phases, segments, expansions, etc. belonging to the same overall pipeline do not necessarily share a ProjectID, but they should share the same PipelineName)",
+   "Yes",
+   1
+  ],
+  [
+   13,
+   "Fuel",
+   "Fuel",
+   "Dropdown: Oil; NGL; NGL, oil products; LPG; Oil, NGL; Oil, NGL, naphtha; Naphtha (only); Oil products (only); CO2; Naphtha, oil products; Condensate; Oil, oil products; Condensate/NGL; Oil, condensate",
+   "Yes",
+   2
+  ],
+  [
+   72,
+   "StartState/Province",
+   "StartState",
+   "State or province pipeline starts in",
+   "Yes",
+   3
+  ],
+  [
+   71,
+   "StartPrefecture/District",
+   "StartDist",
+   "Prefecture or district the pipeline starts in",
+   "Yes",
+   4
+  ],
+  [
+   79,
+   "EndState/Province",
+   "EndState",
+   "State or province the pipeline ends in",
+   "Yes",
+   5
+  ],
+  [
+   17,
+   "CountriesOrAreas",
+   "Countries",
+   "Countries that the pipeline passes through, in order from beginning to end (where possible); note Hong Kong and Macao are recognized as sovereign states here",
+   "Yes",
+   6
+  ],
+  [
+   5,
+   "Wiki",
+   "Wiki",
+   "Link to project's GEM.wiki page",
+   "Yes",
+   7
+  ],
+  [
+   3,
+   "PipelineName",
+   "PipeName",
+   "Name of the pipeline (or pipeline system, when it has multiple pieces, phases, segments, or expansions)",
+   "Yes",
+   8
+  ],
+  [
+   4,
+   "SegmentName",
+   "SegName",
+   "Name of the pipeline segment (which can be a segment of a bigger pipeline system/network, or an expansion project)",
+   "Yes",
+   9
+  ],
+  [
+   18,
+   "Status",
+   "Status",
+   "Dropdown: proposed; construction; operating; shelved; cancelled; idle; mothballed; retired; N/A; mixed status\n\nIf there have been no development updates in the two years following the project's proposal, then the status is assumed to be \"Shelved\". If there have been no development updates in the 4 years following the project's proposal or longer, the status is assumed to be \"Cancelled\". If Shelved, Cancelled, or Retired, these are associated with ShelvedYear, CancelledYear, and StopYear",
+   "Yes",
+   10
+  ],
+  [
+   25,
+   "Owner",
+   "Owner",
+   "Auto-filled: direct owner name(s), percent ownership if available; here \"owner\" means lowest level of ownership that we're able to find in our research.",
+   "Yes",
+   11
+  ],
+  [
+   26,
+   "Parent",
+   "Parent",
+   "Parent company name(s) and percent ownership where available, based on owner list. Data from the GEM Ownership Tracker.",
+   "Yes",
+   12
+  ],
+  [
+   27,
+   "OwnerEntityIDs",
+   "OwnerIDs",
+   "Specific owner entity ID from the GEM Ownership Tracker.",
+   "Yes",
+   13
+  ],
+  [
+   28,
+   "ProposalYear",
+   "PropYear",
+   "Year the project was first proposed",
+   "Yes",
+   14
+  ],
+  [
+   31,
+   "ConstructionYear",
+   "ConstYear",
+   "Year construction began, or (if Status=\"Proposed\") expected to begin",
+   "Yes",
+   15
+  ],
+  [
+   64,
+   "Diameter",
+   "Diameter",
+   "Pipeline's diameter (without units); when multiple values are reported, they are separated by a comma",
+   "Yes",
+   16
+  ],
+  [
+   65,
+   "DiameterUnits",
+   "DiamUnits",
+   "Pipeline's diameter units. Dropdown: in; mm",
+   "Yes",
+   17
+  ],
+  [
+   34,
+   "StartYear1",
+   "StartYear1",
+   "First year operations initiated, or expected to initiate",
+   "Yes",
+   18
+  ],
+  [
+   36,
+   "StartYear2",
+   "StartYear2",
+   "Year operations re-initiated, or are expected to re-initiate",
+   "Yes",
+   19
+  ],
+  [
+   38,
+   "StartYear3",
+   "StartYear3",
+   "Year operations re-initiated a second time, or are expected to re-initiate",
+   "Yes",
+   20
+  ],
+  [
+   47,
+   "CancelledYear",
+   "CancelYear",
+   "If Status=Cancelled, the year this became true",
+   "Yes",
+   21
+  ],
+  [
+   42,
+   "DelayType",
+   "DelayType",
+   "Either inferred or confirmed. inferred is when there's no concrete evidence or announcement of the delay; confirmed is when there has been reporting or a statement by the pipeline owners.\nDropdown: inferred; confirmed",
+   "Yes",
+   22
+  ],
+  [
+   50,
+   "StopYear",
+   "StopYear",
+   "Year operations ended (if Status=\"Mothballed\", Status=\"Idle\", or Status=\"Retired\") or the year the project was cancelled (if Status=\"Cancelled\").",
+   "Yes",
+   23
+  ],
+  [
+   45,
+   "ShelvedYear",
+   "ShelvedYr",
+   "If Status=Shelved, the year this became true",
+   "Yes",
+   24
+  ],
+  [
+   54,
+   "Capacity",
+   "Capacity",
+   "Maximum potential capacity",
+   "Yes",
+   25
+  ],
+  [
+   55,
+   "CapacityUnits",
+   "CapUnits",
+   "Units that \"Capacity\" is reported in. Dropdown: bpd; mtpa; lpy; Mb/d; bph; thousand m3/year; m3/day; m3/month; m3/year; Tn/d; tn/y",
+   "Yes",
+   26
+  ],
+  [
+   57,
+   "CapacityBOEd",
+   "CapBOEd",
+   "Capacity converted to barrels of oil equivalent (BOE) per day",
+   "Yes",
+   27
+  ],
+  [
+   58,
+   "LengthKnown",
+   "LenKnown",
+   "Publicly available length (without units)",
+   "Yes",
+   28
+  ],
+  [
+   59,
+   "LengthKnownUnits",
+   "LenKnownUn",
+   "Publicly available length units (mi or km)",
+   "Yes",
+   29
+  ],
+  [
+   61,
+   "LengthKnownKm",
+   "LenKnownKm",
+   "Publicly available length, converted to km",
+   "Yes",
+   30
+  ],
+  [
+   62,
+   "LengthEstimateKm",
+   "LenEstKm",
+   "Estimated length in km, calculated from route coordinates",
+   "Yes",
+   31
+  ],
+  [
+   63,
+   "LengthMergedKm",
+   "LenMergKm",
+   "Merge between LengthKnownKm and LengthEstimateKm (LengthKnownKm is prioritized when available; otherwise LengthEstimateKm is used)",
+   "Yes",
+   32
+  ],
+  [
+   68,
+   "FuelSource",
+   "FuelSource",
+   "Name of oil or gas field, or pipeline, the fuel is sourced from",
+   "Yes",
+   33
+  ],
+  [
+   70,
+   "StartLocation",
+   "StartLoc",
+   "Town, city, or village the pipeline starts in",
+   "Yes",
+   34
+  ],
+  [
+   73,
+   "StartCountryOrArea",
+   "StartCntry",
+   "Country the pipeline starts in",
+   "Yes",
+   35
+  ],
+  [
+   76,
+   "StartSubRegion",
+   "StartSubRg",
+   "Pipeline's start subregion. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+   "Yes",
+   36
+  ],
+  [
+   75,
+   "StartRegion",
+   "StartReg",
+   "Pipeline's start region. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+   "Yes",
+   37
+  ],
+  [
+   77,
+   "EndLocation",
+   "EndLoc",
+   "Town, city, or village the pipeline ends in",
+   "Yes",
+   38
+  ],
+  [
+   78,
+   "EndPrefecture/District",
+   "EndDist",
+   "Prefecture or district the pipeline ends in",
+   "Yes",
+   39
+  ],
+  [
+   80,
+   "EndCountryOrArea",
+   "EndCntry",
+   "Country the pipeline ends in",
+   "Yes",
+   40
+  ],
+  [
+   88,
+   "CostUSD",
+   "CostUSD",
+   "Cost of construction converted to USD",
+   "Yes",
+   41
+  ],
+  [
+   82,
+   "EndRegion",
+   "EndRegion",
+   "Pipeline's end region. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+   "Yes",
+   42
+  ],
+  [
+   89,
+   "CostEuro",
+   "CostEuro",
+   "Cost of construction converted to Euro",
+   "Yes",
+   43
+  ],
+  [
+   10,
+   "OtherLanguagePrimaryPipelineName",
+   "OtherName",
+   "Primary name in other relevant search language.",
+   "Yes",
+   44
+  ],
+  [
+   83,
+   "EndSubRegion",
+   "EndSubRg",
+   "Pipeline's end subregion. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+   "Yes",
+   45
+  ],
+  [
+   100,
+   "RouteType",
+   "RouteType",
+   "Identifies the type of route; choose from: Mapped route (at any accuracy); Not mapped (but could be — route or endpoints are known); Capacity expansion only; Bidirectionality upgrade only; Unavailable (cannot find route); N/A; NETWORK ROUTE.",
+   "Yes",
+   46
+  ],
+  [
+   101,
+   "RouteAccuracy",
+   "RouteAcc",
+   "very low (straight line/schematic): route is a straight line or schematic — a basic point A to point B connection, not an actual alignment\nlow: route follows the general path of the actual alignment, but is only coarsely or partially traced\nmedium: route is not a straight line, but hasn't been traced\nhigh: route has been digitally traced in GIS software or the shapefile has been obtained from a reliable source\nvery high (within meters): route has been traced to within meters of the actual alignment\nno route: we don't have a route for it, either because it's unavailable/unknown or is a capacity/directionality expansion\nUnbuilt pipelines cap at medium: if a project’s status is proposed, shelved, cancelled, or under construction but not yet complete, high and very high do not apply — those grades are reserved for pipe that is built, or whose construction can be traced from satellite imagery.",
+   "Yes",
+   47
+  ],
+  [
+   85,
+   "Cost",
+   "Cost",
+   "Cost of the project (either estimated or actual)",
+   "Yes",
+   48
+  ],
+  [
+   86,
+   "CostUnits",
+   "CostUnits",
+   "Cost units/currency 3-letter code name (USD, EUR, etc.)",
+   "Yes",
+   49
+  ],
+  [
+   8,
+   "LastUpdated",
+   "LastUpdate",
+   "Date this was last checked/updated (filled in by Researcher)",
+   "Yes",
+   50
+  ],
+  [
+   1,
+   "PipelineNetworkGrouping",
+   "",
+   "Experimental column: A high-level container for a larger pipeline network or system that reports costs or lengths that cannot be easily itemized via individual pipelines or rows; should ideally have the same name as its corresponding PipelineName, but not required. This is also a way to \"group\" pipelines on different wiki pages that you have found are part of a larger network, but we don't have that organized in such a way on the sheet."
+  ],
+  [
+   2,
+   "AltPipelineNetworkGrouping"
+  ],
+  [
+   7,
+   "Researcher",
+   "",
+   "Initials for the researcher who last updated a pipeline"
+  ],
+  [
+   9,
+   "OtherEnglishNames",
+   "",
+   "Alternate pipeline names in English, if applicable; if there are multiple, separate by a semicolon (;)"
+  ],
+  [
+   11,
+   "OtherLanguageAlternativePipelineNames",
+   "",
+   "Additional, alternative pipeline names in a different language (multiple separated by semicolons [;])."
+  ],
+  [
+   12,
+   "OtherLanguageSegmentName",
+   "",
+   "Pipeline segment/expansion name in other relevant search languages."
+  ],
+  [
+   14,
+   "Fuel [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here."
+  ],
+  [
+   15,
+   "PipelineType",
+   "",
+   "Dropdown: transmission, gathering, or distribution; for INTERNAL GEM USE ONLY right now"
+  ],
+  [
+   16,
+   "PipelineType [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here."
+  ],
+  [
+   19,
+   "Disrupted",
+   "",
+   "Check the box if the project has been disrupted by conflict or sanctions, or related forces"
+  ],
+  [
+   20,
+   "Status [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here."
+  ],
+  [
+   21,
+   "AssociatedEthyleneCrackerRMI",
+   "",
+   "For RMI/ClimateTRACE deliverable: is the pipeline associated with an ethane/ethylene cracker plant?"
+  ],
+  [
+   22,
+   "ResearcherNotes",
+   "",
+   "Notes from researchers"
+  ],
+  [
+   23,
+   "Background",
+   "",
+   "FOR 2024 UPDATE: IF YOU ARE NOT CREATING A WIKI PAGE, WRITE THE BACKGROUND SECTION HERE. INCLUDE THE RELEVANT REFERENCES, SEPARATED BY COMMAS, IN THE REFERENCES COLUMN TO THE RIGHT."
+  ],
+  [
+   24,
+   "Background [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here."
+  ],
+  [
+   29,
+   "ProposalMonth",
+   "",
+   "Month the project was first proposed"
+  ],
+  [
+   30,
+   "Proposal [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here."
+  ],
+  [
+   32,
+   "ConstructionMonth",
+   "",
+   "Month construction began"
+  ],
+  [
+   33,
+   "Construction [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here."
+  ],
+  [
+   35,
+   "StartMonth1",
+   "",
+   "Month the project started, associated with StartYear1"
+  ],
+  [
+   37,
+   "StartYear2Month",
+   "",
+   "Month the project restarted, associated with StartYear2"
+  ],
+  [
+   39,
+   "StartYear3Month",
+   "",
+   "Month the project restarted, associated with StartYear3"
+  ],
+  [
+   40,
+   "Start [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here."
+  ],
+  [
+   41,
+   "Delayed",
+   "",
+   "yes, if the project has been delayed (i.e., the original StartYear1, 2, or 3 was increased)"
+  ],
+  [
+   43,
+   "Delay [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here."
+  ],
+  [
+   44,
+   "StartYearEarliest",
+   "",
+   "Takes the earliest estart year among StartYear1, StartYear2, and StartYear3"
+  ],
+  [
+   46,
+   "Shelved [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here."
+  ],
+  [
+   48,
+   "CancelledMonth"
+  ],
+  [
+   49,
+   "Cancelled [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here."
+  ],
+  [
+   51,
+   "StopMonth"
+  ],
+  [
+   52,
+   "Stop [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here."
+  ],
+  [
+   53,
+   "ShelvedCancelledType",
+   "",
+   "If Status=shelved or Status=cancelled, how was this determined? If it's based on GEM's 2- or 4-year rule, then ShelvedCancelledType=inferred; if it was officially reported in the news or in an owner press release, then ShelvedCancelledType=confirmed.\nDropdown: inferred; confirmed"
+  ],
+  [
+   56,
+   "Capacity [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here."
+  ],
+  [
+   60,
+   "Length [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here."
+  ],
+  [
+   66,
+   "Diameter [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here."
+  ],
+  [
+   67,
+   "DiameterInMm",
+   "",
+   "Pipeline's diameter converted to mm"
+  ],
+  [
+   69,
+   "FuelSource [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here."
+  ],
+  [
+   74,
+   "StartLocation [ref]"
+  ],
+  [
+   81,
+   "EndLocation [ref]"
+  ],
+  [
+   84,
+   "NumberOfCountries",
+   "",
+   "The number of countries a pipeline passes through (counts the number of entries in the Countries column)"
+  ],
+  [
+   87,
+   "Cost [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here."
+  ],
+  [
+   90,
+   "FIDStatus",
+   "",
+   "Has the project received its Final Investment Decision (FID) yet? (if Status=\"Proposed\" then option: \"Pre-FID\"/\"FID\", if Status is anything other than \"Proposed\", then leave blank)"
+  ],
+  [
+   91,
+   "FIDYear",
+   "",
+   "If Pre-FID status, then enter the year FID is expected; if FID already made, then enter year of decision."
+  ],
+  [
+   92,
+   "FID [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here."
+  ],
+  [
+   93,
+   "Opposition",
+   "",
+   "Any evidence of opposition (such as lawsuits, protests, regulatory challenges) to this specific project? (Yes/No)"
+  ],
+  [
+   94,
+   "Opposition [ref]"
+  ],
+  [
+   95,
+   "ESJNotes",
+   "",
+   "Experimental column: notes or URLs for any environmental or social justice reporting on the impacts of this infrastructure"
+  ],
+  [
+   96,
+   "EuropeTracker",
+   "",
+   "Is the project included in the Europe Gas Tracker? If so, Yes, otherwise leave blank (filled in by Baird or Greig)"
+  ],
+  [
+   97,
+   "PCI3",
+   "",
+   "Is the pipeline in the EU's Projects of Common Interest (PCI3)?"
+  ],
+  [
+   98,
+   "PCI4",
+   "",
+   "Is the pipeline in the EU's Projects of Common Interest (PCI4)?"
+  ],
+  [
+   99,
+   "PCI5",
+   "",
+   "Is the pipeline in the EU's Projects of Common Interest (PCI5)?"
+  ],
+  [
+   102,
+   "RouteNotes",
+   "",
+   "Link to image of project's route (if accuracy=low/medium); OR notes on a route (e.g., if the endpoints are accurate but the rest of the route isn't, say so here)"
+  ],
+  [
+   103,
+   "Route [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here."
+  ],
+  [
+   104,
+   "AlternateRouteProjectIDs",
+   "",
+   "If you encounter a pipeline project with mutliple alternate routes, list the other ProjectIDs here, separated by semicolons. Examples of this include Routes 5a, 5b, and 5c off the coast of Brazil."
+  ],
+  [
+   105,
+   "CostUSDPerKm",
+   "",
+   "Pipeline construction cost in USD per kilometer (where both values are available)"
+  ],
+  [
+   106,
+   "CostEuroPerKm",
+   "",
+   "Pipeline construction cost in Euro per kilometer (where both values are available)"
+  ],
+  [
+   107,
+   "OPEC/problems (for AL+NE)",
+   "",
+   "Internal QC notes on source-quality problems for this row — e.g., that OPEC was the only source available, that the only source found was unreliable, or that the pipeline may duplicate another ProjectID. Free text; used on a small number of rows."
+  ]
+ ],
+ "after": [
+  [
+   "OilOrderInSheet",
+   "VariableName",
+   "ShapefileFieldName",
+   "Definition",
+   "IncludeWithDataRelease",
+   "DataReleaseColumnOrder"
+  ],
+  [
+   6,
+   "ProjectID",
+   "ProjectID",
+   "A unique ID for each project (all the phases, segments, expansions, etc. belonging to the same overall pipeline do not necessarily share a ProjectID, but they should share the same PipelineName)",
+   "Yes",
+   1
+  ],
+  [
+   13,
+   "Fuel",
+   "Fuel",
+   "Dropdown: oil; NGL; NGL, oil products; LPG; oil, NGL; oil, NGL, naphtha; naphtha (only); oil products (only); CO2; naphtha, oil products; condensate; oil, oil products; condensate/NGL; oil, condensate; petrochemicals - ethylene; petrochemicals - propylene; petrochemicals - butadiene; petrochemicals - butylenes; petrochemicals - pyrolysis gasoline. \"oil\" is crude oil. \"oil products\" are refined products such as gasoline, diesel, and jet fuel. A petrochemical pipeline always names its product; ordinary ethane, propane, and butane pipelines stay NGL or LPG.",
+   "Yes",
+   2
+  ],
+  [
+   77,
+   "StartState/Province",
+   "StartState",
+   "State or province pipeline starts in",
+   "Yes",
+   3
+  ],
+  [
+   76,
+   "StartPrefecture/District",
+   "StartDist",
+   "Prefecture or district the pipeline starts in",
+   "Yes",
+   4
+  ],
+  [
+   84,
+   "EndState/Province",
+   "EndState",
+   "State or province the pipeline ends in",
+   "Yes",
+   5
+  ],
+  [
+   19,
+   "CountriesOrAreas",
+   "Countries",
+   "Countries that the pipeline passes through, in order from beginning to end (where possible); note Hong Kong and Macao are recognized as sovereign states here",
+   "Yes",
+   6
+  ],
+  [
+   5,
+   "Wiki",
+   "Wiki",
+   "Link to project's GEM.wiki page",
+   "Yes",
+   7
+  ],
+  [
+   3,
+   "PipelineName",
+   "PipeName",
+   "Name of the pipeline (or pipeline system, when it has multiple pieces, phases, segments, or expansions)",
+   "Yes",
+   8
+  ],
+  [
+   4,
+   "SegmentName",
+   "SegName",
+   "Name of the pipeline segment (which can be a segment of a bigger pipeline system/network, or an expansion project)",
+   "Yes",
+   9
+  ],
+  [
+   20,
+   "Status",
+   "Status",
+   "Dropdown: proposed; construction; operating; shelved; cancelled; idle; mothballed; retired; N/A; mixed status\n\nIf there have been no development updates in the two years following the project's proposal, then the status is assumed to be \"Shelved\". If there have been no development updates in the 4 years following the project's proposal or longer, the status is assumed to be \"Cancelled\". If Shelved, Cancelled, or Retired, these are associated with ShelvedYear, CancelledYear, and StopYear",
+   "Yes",
+   10
+  ],
+  [
+   27,
+   "Owner",
+   "Owner",
+   "Auto-filled: direct owner name(s), percent ownership if available; here \"owner\" means lowest level of ownership that we're able to find in our research.",
+   "Yes",
+   11
+  ],
+  [
+   28,
+   "Parent",
+   "Parent",
+   "Parent company name(s) and percent ownership where available, based on owner list. Data from the GEM Ownership Tracker.",
+   "Yes",
+   12
+  ],
+  [
+   29,
+   "OwnerEntityIDs",
+   "OwnerIDs",
+   "Specific owner entity ID from the GEM Ownership Tracker.",
+   "Yes",
+   13
+  ],
+  [
+   30,
+   "ProposalYear",
+   "PropYear",
+   "Year the project was first proposed",
+   "Yes",
+   14
+  ],
+  [
+   33,
+   "ConstructionYear",
+   "ConstYear",
+   "Year construction began, or (if Status=\"Proposed\") expected to begin",
+   "Yes",
+   15
+  ],
+  [
+   69,
+   "Diameter",
+   "Diameter",
+   "Pipeline's diameter (without units); when multiple values are reported, they are separated by a comma",
+   "Yes",
+   16
+  ],
+  [
+   70,
+   "DiameterUnits",
+   "DiamUnits",
+   "Pipeline's diameter units. Dropdown: in; mm",
+   "Yes",
+   17
+  ],
+  [
+   36,
+   "StartYear1",
+   "StartYear1",
+   "First year operations initiated, or expected to initiate",
+   "Yes",
+   18
+  ],
+  [
+   38,
+   "StartYear2",
+   "StartYear2",
+   "Year operations re-initiated, or are expected to re-initiate",
+   "Yes",
+   19
+  ],
+  [
+   40,
+   "StartYear3",
+   "StartYear3",
+   "Year operations re-initiated a second time, or are expected to re-initiate",
+   "Yes",
+   20
+  ],
+  [
+   49,
+   "CancelledYear",
+   "CancelYear",
+   "If Status=Cancelled, the year this became true",
+   "Yes",
+   21
+  ],
+  [
+   44,
+   "DelayType",
+   "DelayType",
+   "Either inferred or confirmed. inferred is when there's no concrete evidence or announcement of the delay; confirmed is when there has been reporting or a statement by the pipeline owners.\nDropdown: inferred; confirmed",
+   "Yes",
+   22
+  ],
+  [
+   52,
+   "StopYear",
+   "StopYear",
+   "Year operations ended (if Status=\"Mothballed\", Status=\"Idle\", or Status=\"Retired\") or the year the project was cancelled (if Status=\"Cancelled\").",
+   "Yes",
+   23
+  ],
+  [
+   47,
+   "ShelvedYear",
+   "ShelvedYr",
+   "If Status=Shelved, the year this became true",
+   "Yes",
+   24
+  ],
+  [
+   56,
+   "Capacity",
+   "Capacity",
+   "Maximum potential capacity",
+   "Yes",
+   25
+  ],
+  [
+   57,
+   "CapacityUnits",
+   "CapUnits",
+   "Units that \"Capacity\" is reported in. Dropdown: bpd; mtpa; lpy; Mb/d; bph; thousand m3/year; m3/day; m3/month; m3/year; Tn/d; tn/y; lb/day; lb/y (the two pound units are used for petrochemical pipelines)",
+   "Yes",
+   26
+  ],
+  [
+   62,
+   "CapacityBOEd",
+   "CapBOEd",
+   "Capacity converted to barrels of oil equivalent (BOE) per day",
+   "Yes",
+   27
+  ],
+  [
+   63,
+   "LengthKnown",
+   "LenKnown",
+   "Publicly available length (without units)",
+   "Yes",
+   28
+  ],
+  [
+   64,
+   "LengthKnownUnits",
+   "LenKnownUn",
+   "Publicly available length units (mi or km)",
+   "Yes",
+   29
+  ],
+  [
+   66,
+   "LengthKnownKm",
+   "LenKnownKm",
+   "Publicly available length, converted to km",
+   "Yes",
+   30
+  ],
+  [
+   67,
+   "LengthEstimateKm",
+   "LenEstKm",
+   "Estimated length in km, calculated from route coordinates",
+   "Yes",
+   31
+  ],
+  [
+   68,
+   "LengthMergedKm",
+   "LenMergKm",
+   "Merge between LengthKnownKm and LengthEstimateKm (LengthKnownKm is prioritized when available; otherwise LengthEstimateKm is used)",
+   "Yes",
+   32
+  ],
+  [
+   73,
+   "FuelSource",
+   "FuelSource",
+   "Name of oil or gas field, or pipeline, the fuel is sourced from",
+   "Yes",
+   33
+  ],
+  [
+   75,
+   "StartLocation",
+   "StartLoc",
+   "Town, city, or village the pipeline starts in",
+   "Yes",
+   34
+  ],
+  [
+   78,
+   "StartCountryOrArea",
+   "StartCntry",
+   "Country the pipeline starts in",
+   "Yes",
+   35
+  ],
+  [
+   81,
+   "StartSubRegion",
+   "StartSubRg",
+   "Pipeline's start subregion. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+   "Yes",
+   36
+  ],
+  [
+   80,
+   "StartRegion",
+   "StartReg",
+   "Pipeline's start region. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+   "Yes",
+   37
+  ],
+  [
+   82,
+   "EndLocation",
+   "EndLoc",
+   "Town, city, or village the pipeline ends in",
+   "Yes",
+   38
+  ],
+  [
+   83,
+   "EndPrefecture/District",
+   "EndDist",
+   "Prefecture or district the pipeline ends in",
+   "Yes",
+   39
+  ],
+  [
+   85,
+   "EndCountryOrArea",
+   "EndCntry",
+   "Country the pipeline ends in",
+   "Yes",
+   40
+  ],
+  [
+   93,
+   "CostUSD",
+   "CostUSD",
+   "Cost of construction converted to USD",
+   "Yes",
+   41
+  ],
+  [
+   87,
+   "EndRegion",
+   "EndRegion",
+   "Pipeline's end region. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+   "Yes",
+   42
+  ],
+  [
+   94,
+   "CostEuro",
+   "CostEuro",
+   "Cost of construction converted to Euro",
+   "Yes",
+   43
+  ],
+  [
+   10,
+   "OtherLanguagePrimaryPipelineName",
+   "OtherName",
+   "Primary name in other relevant search language.",
+   "Yes",
+   44
+  ],
+  [
+   88,
+   "EndSubRegion",
+   "EndSubRg",
+   "Pipeline's end subregion. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+   "Yes",
+   45
+  ],
+  [
+   105,
+   "RouteType",
+   "RouteType",
+   "Identifies the type of route; choose from: Mapped route (at any accuracy); Not mapped (but could be — route or endpoints are known); Capacity expansion only; Bidirectionality upgrade only; Unavailable (cannot find route); N/A; NETWORK ROUTE.",
+   "Yes",
+   46
+  ],
+  [
+   106,
+   "RouteAccuracy",
+   "RouteAcc",
+   "very low (straight line/schematic): route is a straight line or schematic — a basic point A to point B connection, not an actual alignment\nlow: route follows the general path of the actual alignment, but is only coarsely or partially traced\nmedium: route is not a straight line, but hasn't been traced\nhigh: route has been digitally traced in GIS software or the shapefile has been obtained from a reliable source\nvery high (within meters): route has been traced to within meters of the actual alignment\nno route: we don't have a route for it, either because it's unavailable/unknown or is a capacity/directionality expansion\nUnbuilt pipelines cap at medium: if a project’s status is proposed, shelved, cancelled, or under construction but not yet complete, high and very high do not apply — those grades are reserved for pipe that is built, or whose construction can be traced from satellite imagery.",
+   "Yes",
+   47
+  ],
+  [
+   90,
+   "Cost",
+   "Cost",
+   "Cost of the project (either estimated or actual)",
+   "Yes",
+   48
+  ],
+  [
+   91,
+   "CostUnits",
+   "CostUnits",
+   "Cost units/currency 3-letter code name (USD, EUR, etc.)",
+   "Yes",
+   49
+  ],
+  [
+   8,
+   "LastUpdated",
+   "LastUpdate",
+   "Date this was last checked/updated (filled in by Researcher)",
+   "Yes",
+   50
+  ],
+  [
+   1,
+   "PipelineNetworkGrouping",
+   "",
+   "Experimental column: A high-level container for a larger pipeline network or system that reports costs or lengths that cannot be easily itemized via individual pipelines or rows; should ideally have the same name as its corresponding PipelineName, but not required. This is also a way to \"group\" pipelines on different wiki pages that you have found are part of a larger network, but we don't have that organized in such a way on the sheet.",
+   "",
+   ""
+  ],
+  [
+   2,
+   "AltPipelineNetworkGrouping",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   7,
+   "Researcher",
+   "",
+   "Initials for the researcher who last updated a pipeline",
+   "",
+   ""
+  ],
+  [
+   9,
+   "OtherEnglishNames",
+   "",
+   "Alternate pipeline names in English, if applicable; if there are multiple, separate by a semicolon (;)",
+   "",
+   ""
+  ],
+  [
+   11,
+   "OtherLanguageAlternativePipelineNames",
+   "",
+   "Additional, alternative pipeline names in a different language (multiple separated by semicolons [;]).",
+   "",
+   ""
+  ],
+  [
+   12,
+   "OtherLanguageSegmentName",
+   "",
+   "Pipeline segment/expansion name in other relevant search languages.",
+   "",
+   ""
+  ],
+  [
+   14,
+   "Fuel [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+   "",
+   ""
+  ],
+  [
+   15,
+   "Grade",
+   "",
+   "For petrochemical pipelines only: the purity grade of the product. Values: polymer grade (propylene, at least 99.5% pure); chemical grade (propylene, about 92-96% pure); refinery grade (propylene, about 70% pure); crude (crude butadiene, meaning a mixed C4 stream that has not been purified). Leave blank when no source states the grade, and for every other fuel.",
+   "",
+   ""
+  ],
+  [
+   16,
+   "Grade [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+   "",
+   ""
+  ],
+  [
+   17,
+   "PipelineType",
+   "",
+   "Dropdown: transmission, gathering, or distribution; for INTERNAL GEM USE ONLY right now",
+   "",
+   ""
+  ],
+  [
+   18,
+   "PipelineType [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+   "",
+   ""
+  ],
+  [
+   21,
+   "Disrupted",
+   "",
+   "Check the box if the project has been disrupted by conflict or sanctions, or related forces",
+   "",
+   ""
+  ],
+  [
+   22,
+   "Status [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+   "",
+   ""
+  ],
+  [
+   23,
+   "AssociatedEthyleneCrackerRMI",
+   "",
+   "For RMI/ClimateTRACE deliverable: is the pipeline associated with an ethane/ethylene cracker plant?",
+   "",
+   ""
+  ],
+  [
+   24,
+   "ResearcherNotes",
+   "",
+   "Notes from researchers",
+   "",
+   ""
+  ],
+  [
+   25,
+   "Background",
+   "",
+   "FOR 2024 UPDATE: IF YOU ARE NOT CREATING A WIKI PAGE, WRITE THE BACKGROUND SECTION HERE. INCLUDE THE RELEVANT REFERENCES, SEPARATED BY COMMAS, IN THE REFERENCES COLUMN TO THE RIGHT.",
+   "",
+   ""
+  ],
+  [
+   26,
+   "Background [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+   "",
+   ""
+  ],
+  [
+   31,
+   "ProposalMonth",
+   "",
+   "Month the project was first proposed",
+   "",
+   ""
+  ],
+  [
+   32,
+   "Proposal [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+   "",
+   ""
+  ],
+  [
+   34,
+   "ConstructionMonth",
+   "",
+   "Month construction began",
+   "",
+   ""
+  ],
+  [
+   35,
+   "Construction [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+   "",
+   ""
+  ],
+  [
+   37,
+   "StartMonth1",
+   "",
+   "Month the project started, associated with StartYear1",
+   "",
+   ""
+  ],
+  [
+   39,
+   "StartYear2Month",
+   "",
+   "Month the project restarted, associated with StartYear2",
+   "",
+   ""
+  ],
+  [
+   41,
+   "StartYear3Month",
+   "",
+   "Month the project restarted, associated with StartYear3",
+   "",
+   ""
+  ],
+  [
+   42,
+   "Start [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+   "",
+   ""
+  ],
+  [
+   43,
+   "Delayed",
+   "",
+   "yes, if the project has been delayed (i.e., the original StartYear1, 2, or 3 was increased)",
+   "",
+   ""
+  ],
+  [
+   45,
+   "Delay [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+   "",
+   ""
+  ],
+  [
+   46,
+   "StartYearEarliest",
+   "",
+   "Takes the earliest estart year among StartYear1, StartYear2, and StartYear3",
+   "",
+   ""
+  ],
+  [
+   48,
+   "Shelved [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+   "",
+   ""
+  ],
+  [
+   50,
+   "CancelledMonth",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   51,
+   "Cancelled [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+   "",
+   ""
+  ],
+  [
+   53,
+   "StopMonth",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   54,
+   "Stop [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+   "",
+   ""
+  ],
+  [
+   55,
+   "ShelvedCancelledType",
+   "",
+   "If Status=shelved or Status=cancelled, how was this determined? If it's based on GEM's 2- or 4-year rule, then ShelvedCancelledType=inferred; if it was officially reported in the news or in an owner press release, then ShelvedCancelledType=confirmed.\nDropdown: inferred; confirmed",
+   "",
+   ""
+  ],
+  [
+   58,
+   "Capacity [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+   "",
+   ""
+  ],
+  [
+   65,
+   "Length [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+   "",
+   ""
+  ],
+  [
+   71,
+   "Diameter [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+   "",
+   ""
+  ],
+  [
+   72,
+   "DiameterInMm",
+   "",
+   "Pipeline's diameter converted to mm",
+   "",
+   ""
+  ],
+  [
+   74,
+   "FuelSource [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+   "",
+   ""
+  ],
+  [
+   79,
+   "StartLocation [ref]",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   86,
+   "EndLocation [ref]",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   89,
+   "NumberOfCountries",
+   "",
+   "The number of countries a pipeline passes through (counts the number of entries in the Countries column)",
+   "",
+   ""
+  ],
+  [
+   92,
+   "Cost [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+   "",
+   ""
+  ],
+  [
+   95,
+   "FIDStatus",
+   "",
+   "Has the project received its Final Investment Decision (FID) yet? (if Status=\"Proposed\" then option: \"Pre-FID\"/\"FID\", if Status is anything other than \"Proposed\", then leave blank)",
+   "",
+   ""
+  ],
+  [
+   96,
+   "FIDYear",
+   "",
+   "If Pre-FID status, then enter the year FID is expected; if FID already made, then enter year of decision.",
+   "",
+   ""
+  ],
+  [
+   97,
+   "FID [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+   "",
+   ""
+  ],
+  [
+   98,
+   "Opposition",
+   "",
+   "Any evidence of opposition (such as lawsuits, protests, regulatory challenges) to this specific project? (Yes/No)",
+   "",
+   ""
+  ],
+  [
+   99,
+   "Opposition [ref]",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   100,
+   "ESJNotes",
+   "",
+   "Experimental column: notes or URLs for any environmental or social justice reporting on the impacts of this infrastructure",
+   "",
+   ""
+  ],
+  [
+   101,
+   "EuropeTracker",
+   "",
+   "Is the project included in the Europe Gas Tracker? If so, Yes, otherwise leave blank (filled in by Baird or Greig)",
+   "",
+   ""
+  ],
+  [
+   102,
+   "PCI3",
+   "",
+   "Is the pipeline in the EU's Projects of Common Interest (PCI3)?",
+   "",
+   ""
+  ],
+  [
+   103,
+   "PCI4",
+   "",
+   "Is the pipeline in the EU's Projects of Common Interest (PCI4)?",
+   "",
+   ""
+  ],
+  [
+   104,
+   "PCI5",
+   "",
+   "Is the pipeline in the EU's Projects of Common Interest (PCI5)?",
+   "",
+   ""
+  ],
+  [
+   107,
+   "RouteNotes",
+   "",
+   "Link to image of project's route (if accuracy=low/medium); OR notes on a route (e.g., if the endpoints are accurate but the rest of the route isn't, say so here)",
+   "",
+   ""
+  ],
+  [
+   108,
+   "Route [ref]",
+   "",
+   "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+   "",
+   ""
+  ],
+  [
+   109,
+   "AlternateRouteProjectIDs",
+   "",
+   "If you encounter a pipeline project with mutliple alternate routes, list the other ProjectIDs here, separated by semicolons. Examples of this include Routes 5a, 5b, and 5c off the coast of Brazil.",
+   "",
+   ""
+  ],
+  [
+   110,
+   "CostUSDPerKm",
+   "",
+   "Pipeline construction cost in USD per kilometer (where both values are available)",
+   "",
+   ""
+  ],
+  [
+   111,
+   "CostEuroPerKm",
+   "",
+   "Pipeline construction cost in Euro per kilometer (where both values are available)",
+   "",
+   ""
+  ],
+  [
+   112,
+   "OPEC/problems (for AL+NE)",
+   "",
+   "Internal QC notes on source-quality problems for this row — e.g., that OPEC was the only source available, that the only source found was unreliable, or that the pipeline may duplicate another ProjectID. Free text; used on a small number of rows.",
+   "",
+   ""
+  ]
+ ]
+}
