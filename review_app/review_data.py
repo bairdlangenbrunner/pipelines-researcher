@@ -749,6 +749,7 @@ def build(dirs, country, commodity, snapshot=None, owners=None, data_dir=None,
             "pid": pid, "name": name, "segments": segs,
             "country": "" if name_card else (first.get("CountriesOrAreas", "") or rec0.get("countries", "")),
             "status": "" if name_card else first.get("Status", ""),
+            "fuel": "" if name_card else _card_fuel(rows, card["entries"]),
             "wiki": "" if name_card else (first.get("Wiki", "") or rec0.get("wiki", "")),
             "scope_countries": sorted({e.country for e in card["entries"]}
                                       | {label_country.get(d, "") for e in card["entries"] for d in e.also_in}
@@ -1303,6 +1304,16 @@ def _item(e):
 
 
 _CONCERN_BODY = ("recommendation", "action", "detail", "summary", "researcher_notes", "staged_note")
+
+
+def _card_fuel(rows, entries):
+    """The Fuel values a card's sheet rows carry, or a new row's proposed one: the page's fuel filter sorts liquids by it
+    (trackers/pipelines/web/ext.js liquidGroups). "" when nothing states a fuel."""
+    vals = [r.get("Fuel") for _, r in rows]
+    if not any(vals):
+        vals = [(e.rec.get("values") or {}).get("Fuel") or e.rec.get("fuel") for e in entries
+                if isinstance(e.rec.get("values") or {}, dict)]
+    return ", ".join(dict.fromkeys(str(v).strip() for v in vals if v and str(v).strip()))
 
 
 def _concern_text(it):

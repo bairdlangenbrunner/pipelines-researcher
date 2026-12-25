@@ -181,7 +181,7 @@ GAS_FUEL_VALUES = {"gas", "hydrogen", "gas and hydrogen", "coke oven gas"}  # lo
 # never the gas list: the gas check rejected P3825 Laurel's 'oil products (only)' on 2026-12-22.
 OIL_FUEL_VALUES = {"oil", "NGL", "oil products (only)", "LPG", "oil, NGL", "NGL, oil products", "CO2",
                    "oil, oil products", "condensate", "naphtha (only)", "oil, condensate",
-                   "naphtha, oil products", "condensate/NGL"}
+                   "naphtha, oil products", "condensate/NGL", "oil, NGL, naphtha", "petrochemicals"}
 
 
 def _fuel_values(sheet) -> tuple[set, str]:
