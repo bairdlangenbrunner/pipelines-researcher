@@ -535,14 +535,17 @@ applied). See docs/workflows.md "Batch artifacts".
 - `staging/discovery-buckeye-20261218` — rows=0 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(none) decided 0a/0h/0r/0s of 12
 - `staging/discovery-crude-20261222` [update] — rows=4 fills=4 updates=0 status-pending=0 refs(none) routes=0 new(matched_existing=18, monitor=13) decided 0a/0h/0r/0s of 131
 - `staging/discovery-ngl-20261224` [update] — rows=1 fills=1 updates=0 status-pending=0 refs(none) routes=0 new(matched_existing=17, monitor=31, new_row=58) decided —
+- `staging/discovery-petrochemicals-20261224` — rows=0 fills=0 updates=0 status-pending=0 refs(none) routes=0 new(matched_existing=2, monitor=22, new_row=17) decided —
 - `staging/discovery-products-20261223` [update] — rows=1 fills=1 updates=0 status-pending=0 refs(none) routes=0 new(matched_existing=7, monitor=13) decided 0a/0h/0r/0s of 129
 - `staging/discovery-seeds-crude-20261222` — no store — invisible to discovery
 - `staging/discovery-seeds-ngl-20261224` — no store — invisible to discovery
+- `staging/discovery-seeds-petrochemicals-20261224` — no store — invisible to discovery
 - `staging/discovery-seeds-products-20261223` — no store — invisible to discovery
 - `staging/route-creation-buckeye-20261219` [route-creation] — rows=8 fills=0 updates=0 status-pending=0 refs(none) routes=8 new(none) decided 0a/0h/0r/0s of 8
 - `staging/route-creation-crude-20261223` [route-creation] — rows=95 fills=0 updates=0 status-pending=0 refs(none) routes=95 new(none) decided 0a/0h/0r/0s of 95
 - `staging/route-creation-crude-sunoco-20261224` [route-creation] — rows=2 fills=0 updates=0 status-pending=0 refs(none) routes=2 new(none) decided 0a/0h/0r/0s of 2
 - `staging/route-creation-ngl-20261224` [route-creation] — rows=58 fills=0 updates=0 status-pending=0 refs(none) routes=58 new(none) decided —
+- `staging/route-creation-petrochemicals-20261224` [route-creation] — rows=17 fills=0 updates=0 status-pending=0 refs(none) routes=17 new(none) decided —
 - `staging/route-creation-products-20261223` [route-creation] — rows=119 fills=0 updates=0 status-pending=0 refs(none) routes=119 new(none) decided 0a/0h/0r/0s of 119
 - `staging/route-creation-taproot-20261221` [route-creation] — rows=1 fills=0 updates=0 status-pending=0 refs(none) routes=1 new(none) decided 0a/0h/0r/0s of 1
 - `staging/update-delaware-express` [update] — rows=2 fills=0 updates=33 status-pending=0 refs(none) routes=0 new(none) decided —
@@ -566,6 +569,7 @@ applied). See docs/workflows.md "Batch artifacts".
 - `deliverables/pipelines_batch_20261224_1059_ET_united-states-oil-ngl1_deepsweep.xlsx`
 - `deliverables/pipelines_batch_20261224_1102_ET_united-states-oil-ngl3_deepsweep.xlsx`
 - `deliverables/pipelines_batch_20261224_1147_ET_united-states-oil-ngl_discovery.xlsx`
+- `deliverables/pipelines_batch_20261225_0252_ET_united-states-oil-petrochemicals_discovery.xlsx`
 - `archive/` — 5 superseded/applied file(s)
 
 ## uzbekistan-gas

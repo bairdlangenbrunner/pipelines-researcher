@@ -37,6 +37,7 @@ The EIA gas pipeline projects workbook rule in `CLAUDE.md` is gas-only. Do not a
 - PHMSA hazardous-liquid annual data (local zip in `working_files/phmsa/`) is operator-level: miles by commodity, state, diameter and install decade. No pipeline names, so it cannot ref one pipeline's capacity, diameter or pressure. Use it to sanity-check state and operator totals.
 - Oil and Gas Watch pages read through `url_verifier` (200 on a real ref).
 - Texas RRC: layer 14 is gas only. Crude, NGL ("Highly Volatile Liquid"), refined products and CO2 are on layer 13 ("Pipelines"), service path `rrc_public/RRC_Public_Viewer_Srvs`. Query `where=SUBSYSTEM_NAME='<name>'` with `f=geojson&outSR=4326`, no auth, 1000 records per call. It gives operator, commodity, system and subsystem, diameter, T-4 permit, permit miles, interstate flag, status and county. It has no pressure or capacity (pilot 2026-12-11).
+- **The Texas RRC map counts as a source for length and status (Baird 2026-12-25)** where the record itself makes the product clear, by its operator, system or subsystem name. The layer has no ethylene, propylene or butadiene value, so a line whose names do not say the product stays a lead. Cite the query URL for that permit or subsystem. The length is the Texas part only.
 - FERC oil pages: the guessed URLs 404. Find the Form 6 and tariff pages through FERC eLibrary or a search before citing; page 700 reports barrels and barrel-miles, an indirect throughput check and never a capacity.
 
 ## Pilot results (2026-12-11, Permian Express and Delaware Express)
