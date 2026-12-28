@@ -88,9 +88,7 @@ For every new pipeline, a dedicated route search, in this order:
    Offshore Magazine's annual Gulf of Mexico map, the Enbridge interactive map
    (`enbridge.com/map`) for GoM assets; known platform/block coordinates (e.g. Green Canyon
    19 ≈ 27.88°N, 89.17°W) give low-accuracy endpoints.
-4. **Conversions of existing pipelines** (e.g. Double H → Hiland Express) — the existing
-   route is already in PHMSA / company databases and GEM may already hold the geometry; say
-   "conversion" in `RouteNotes`.
+4. **Conversions of existing pipelines** (e.g. Double H → Hiland Express): the existing route is already in PHMSA or company databases and GEM may already hold the geometry; say "conversion" in `RouteNotes`. Whether the conversion gets its own row, and how `PreviousFuel`, `ConversionYear`, and `Conversion [ref]` are filled, is in `docs/liquids/README.md` → "Converted pipelines" (applies to gas rows too).
 5. **Assign `RouteAccuracy`** on the ladder in `docs/reference/route_conventions.md`
    (`high` traced/shapefile, `medium` digitized from a map, `low` A-to-B endpoints,
    `no route`; `high`/`very high` only for built pipe) and fill `RouteType`, `RouteNotes`

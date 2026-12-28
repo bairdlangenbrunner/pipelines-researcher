@@ -108,7 +108,7 @@ from months import MONTHS, month_number  # noqa: E402,F401  (scripts import mont
 NAME_COL = re.compile(r"Owner\d+|Operator")
 
 ET = ZoneInfo("America/New_York")
-TABS = {("tracker", "gas"): ("Gas pipelines", 2), ("tracker", "oil"): ("Oil/NGL pipelines", 2)}
+TABS = {("tracker", "gas"): ("Gas pipelines", 2), ("tracker", "oil"): ("Liquid pipelines", 2)}
 OO_TITLE, OO_HEADER = "Pipeline operators/owners", 1
 PUSH_KINDS = {"ref", "fill", "status", "oo"}
 NUM = re.compile(r"^-?\d+(\.\d+)?$")

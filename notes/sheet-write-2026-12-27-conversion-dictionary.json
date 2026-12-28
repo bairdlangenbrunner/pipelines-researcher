@@ -1,0 +1,4656 @@
+{
+ "liquid": {
+  "before": [
+   [
+    "OilOrderInSheet",
+    "VariableName",
+    "ShapefileFieldName",
+    "Definition",
+    "IncludeWithDataRelease",
+    "DataReleaseColumnOrder"
+   ],
+   [
+    6,
+    "ProjectID",
+    "ProjectID",
+    "A unique ID for each project (all the phases, segments, expansions, etc. belonging to the same overall pipeline do not necessarily share a ProjectID, but they should share the same PipelineName)",
+    "Yes",
+    1
+   ],
+   [
+    13,
+    "Fuel",
+    "Fuel",
+    "Dropdown: oil; NGL; NGL, oil products; LPG; oil, NGL; oil, NGL, naphtha; naphtha (only); oil products (only); CO2; naphtha, oil products; condensate; oil, oil products; condensate/NGL; oil, condensate; petrochemicals - ethylene; petrochemicals - propylene; petrochemicals - butadiene; petrochemicals - butylenes; petrochemicals - pyrolysis gasoline. \"oil\" is crude oil. \"oil products\" are refined products such as gasoline, diesel, and jet fuel. A petrochemical pipeline always names its product; ordinary ethane, propane, and butane pipelines stay NGL or LPG.",
+    "Yes",
+    2
+   ],
+   [
+    77,
+    "StartState/Province",
+    "StartState",
+    "State or province pipeline starts in",
+    "Yes",
+    3
+   ],
+   [
+    76,
+    "StartPrefecture/District",
+    "StartDist",
+    "Prefecture or district the pipeline starts in",
+    "Yes",
+    4
+   ],
+   [
+    84,
+    "EndState/Province",
+    "EndState",
+    "State or province the pipeline ends in",
+    "Yes",
+    5
+   ],
+   [
+    19,
+    "CountriesOrAreas",
+    "Countries",
+    "Countries that the pipeline passes through, in order from beginning to end (where possible); note Hong Kong and Macao are recognized as sovereign states here",
+    "Yes",
+    6
+   ],
+   [
+    5,
+    "Wiki",
+    "Wiki",
+    "Link to project's GEM.wiki page",
+    "Yes",
+    7
+   ],
+   [
+    3,
+    "PipelineName",
+    "PipeName",
+    "Name of the pipeline (or pipeline system, when it has multiple pieces, phases, segments, or expansions)",
+    "Yes",
+    8
+   ],
+   [
+    4,
+    "SegmentName",
+    "SegName",
+    "Name of the pipeline segment (which can be a segment of a bigger pipeline system/network, or an expansion project)",
+    "Yes",
+    9
+   ],
+   [
+    20,
+    "Status",
+    "Status",
+    "Dropdown: proposed; construction; operating; shelved; cancelled; idle; mothballed; retired; N/A; mixed status\n\nIf there have been no development updates in the two years following the project's proposal, then the status is assumed to be \"Shelved\". If there have been no development updates in the 4 years following the project's proposal or longer, the status is assumed to be \"Cancelled\". If Shelved, Cancelled, or Retired, these are associated with ShelvedYear, CancelledYear, and StopYear",
+    "Yes",
+    10
+   ],
+   [
+    27,
+    "Owner",
+    "Owner",
+    "Auto-filled: direct owner name(s), percent ownership if available; here \"owner\" means lowest level of ownership that we're able to find in our research.",
+    "Yes",
+    11
+   ],
+   [
+    28,
+    "Parent",
+    "Parent",
+    "Parent company name(s) and percent ownership where available, based on owner list. Data from the GEM Ownership Tracker.",
+    "Yes",
+    12
+   ],
+   [
+    29,
+    "OwnerEntityIDs",
+    "OwnerIDs",
+    "Specific owner entity ID from the GEM Ownership Tracker.",
+    "Yes",
+    13
+   ],
+   [
+    30,
+    "ProposalYear",
+    "PropYear",
+    "Year the project was first proposed",
+    "Yes",
+    14
+   ],
+   [
+    33,
+    "ConstructionYear",
+    "ConstYear",
+    "Year construction began, or (if Status=\"Proposed\") expected to begin",
+    "Yes",
+    15
+   ],
+   [
+    69,
+    "Diameter",
+    "Diameter",
+    "Pipeline's diameter (without units); when multiple values are reported, they are separated by a comma",
+    "Yes",
+    16
+   ],
+   [
+    70,
+    "DiameterUnits",
+    "DiamUnits",
+    "Pipeline's diameter units. Dropdown: in; mm",
+    "Yes",
+    17
+   ],
+   [
+    36,
+    "StartYear1",
+    "StartYear1",
+    "First year operations initiated, or expected to initiate",
+    "Yes",
+    18
+   ],
+   [
+    38,
+    "StartYear2",
+    "StartYear2",
+    "Year operations re-initiated, or are expected to re-initiate",
+    "Yes",
+    19
+   ],
+   [
+    40,
+    "StartYear3",
+    "StartYear3",
+    "Year operations re-initiated a second time, or are expected to re-initiate",
+    "Yes",
+    20
+   ],
+   [
+    49,
+    "CancelledYear",
+    "CancelYear",
+    "If Status=Cancelled, the year this became true",
+    "Yes",
+    21
+   ],
+   [
+    44,
+    "DelayType",
+    "DelayType",
+    "Either inferred or confirmed. inferred is when there's no concrete evidence or announcement of the delay; confirmed is when there has been reporting or a statement by the pipeline owners.\nDropdown: inferred; confirmed",
+    "Yes",
+    22
+   ],
+   [
+    52,
+    "StopYear",
+    "StopYear",
+    "Year operations ended (if Status=\"Mothballed\", Status=\"Idle\", or Status=\"Retired\") or the year the project was cancelled (if Status=\"Cancelled\").",
+    "Yes",
+    23
+   ],
+   [
+    47,
+    "ShelvedYear",
+    "ShelvedYr",
+    "If Status=Shelved, the year this became true",
+    "Yes",
+    24
+   ],
+   [
+    56,
+    "Capacity",
+    "Capacity",
+    "Maximum potential capacity",
+    "Yes",
+    25
+   ],
+   [
+    57,
+    "CapacityUnits",
+    "CapUnits",
+    "Units that \"Capacity\" is reported in. Dropdown: bpd; mtpa; lpy; Mb/d; bph; thousand m3/year; m3/day; m3/month; m3/year; Tn/d; tn/y; lb/day; lb/y (the two pound units are used for petrochemical pipelines)",
+    "Yes",
+    26
+   ],
+   [
+    62,
+    "CapacityBOEd",
+    "CapBOEd",
+    "Capacity converted to barrels of oil equivalent (BOE) per day",
+    "Yes",
+    27
+   ],
+   [
+    63,
+    "LengthKnown",
+    "LenKnown",
+    "Publicly available length (without units)",
+    "Yes",
+    28
+   ],
+   [
+    64,
+    "LengthKnownUnits",
+    "LenKnownUn",
+    "Publicly available length units (mi or km)",
+    "Yes",
+    29
+   ],
+   [
+    66,
+    "LengthKnownKm",
+    "LenKnownKm",
+    "Publicly available length, converted to km",
+    "Yes",
+    30
+   ],
+   [
+    67,
+    "LengthEstimateKm",
+    "LenEstKm",
+    "Estimated length in km, calculated from route coordinates",
+    "Yes",
+    31
+   ],
+   [
+    68,
+    "LengthMergedKm",
+    "LenMergKm",
+    "Merge between LengthKnownKm and LengthEstimateKm (LengthKnownKm is prioritized when available; otherwise LengthEstimateKm is used)",
+    "Yes",
+    32
+   ],
+   [
+    73,
+    "FuelSource",
+    "FuelSource",
+    "Name of oil or gas field, or pipeline, the fuel is sourced from",
+    "Yes",
+    33
+   ],
+   [
+    75,
+    "StartLocation",
+    "StartLoc",
+    "Town, city, or village the pipeline starts in",
+    "Yes",
+    34
+   ],
+   [
+    78,
+    "StartCountryOrArea",
+    "StartCntry",
+    "Country the pipeline starts in",
+    "Yes",
+    35
+   ],
+   [
+    81,
+    "StartSubRegion",
+    "StartSubRg",
+    "Pipeline's start subregion. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+    "Yes",
+    36
+   ],
+   [
+    80,
+    "StartRegion",
+    "StartReg",
+    "Pipeline's start region. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+    "Yes",
+    37
+   ],
+   [
+    82,
+    "EndLocation",
+    "EndLoc",
+    "Town, city, or village the pipeline ends in",
+    "Yes",
+    38
+   ],
+   [
+    83,
+    "EndPrefecture/District",
+    "EndDist",
+    "Prefecture or district the pipeline ends in",
+    "Yes",
+    39
+   ],
+   [
+    85,
+    "EndCountryOrArea",
+    "EndCntry",
+    "Country the pipeline ends in",
+    "Yes",
+    40
+   ],
+   [
+    93,
+    "CostUSD",
+    "CostUSD",
+    "Cost of construction converted to USD",
+    "Yes",
+    41
+   ],
+   [
+    87,
+    "EndRegion",
+    "EndRegion",
+    "Pipeline's end region. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+    "Yes",
+    42
+   ],
+   [
+    94,
+    "CostEuro",
+    "CostEuro",
+    "Cost of construction converted to Euro",
+    "Yes",
+    43
+   ],
+   [
+    10,
+    "OtherLanguagePrimaryPipelineName",
+    "OtherName",
+    "Primary name in other relevant search language.",
+    "Yes",
+    44
+   ],
+   [
+    88,
+    "EndSubRegion",
+    "EndSubRg",
+    "Pipeline's end subregion. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+    "Yes",
+    45
+   ],
+   [
+    105,
+    "RouteType",
+    "RouteType",
+    "Identifies the type of route; choose from: Mapped route (at any accuracy); Not mapped (but could be — route or endpoints are known); Capacity expansion only; Bidirectionality upgrade only; Unavailable (cannot find route); N/A; NETWORK ROUTE.",
+    "Yes",
+    46
+   ],
+   [
+    106,
+    "RouteAccuracy",
+    "RouteAcc",
+    "very low (straight line/schematic): route is a straight line or schematic — a basic point A to point B connection, not an actual alignment\nlow: route follows the general path of the actual alignment, but is only coarsely or partially traced\nmedium: route is not a straight line, but hasn't been traced\nhigh: route has been digitally traced in GIS software or the shapefile has been obtained from a reliable source\nvery high (within meters): route has been traced to within meters of the actual alignment\nno route: we don't have a route for it, either because it's unavailable/unknown or is a capacity/directionality expansion\nUnbuilt pipelines cap at medium: if a project’s status is proposed, shelved, cancelled, or under construction but not yet complete, high and very high do not apply — those grades are reserved for pipe that is built, or whose construction can be traced from satellite imagery.",
+    "Yes",
+    47
+   ],
+   [
+    90,
+    "Cost",
+    "Cost",
+    "Cost of the project (either estimated or actual)",
+    "Yes",
+    48
+   ],
+   [
+    91,
+    "CostUnits",
+    "CostUnits",
+    "Cost units/currency 3-letter code name (USD, EUR, etc.)",
+    "Yes",
+    49
+   ],
+   [
+    8,
+    "LastUpdated",
+    "LastUpdate",
+    "Date this was last checked/updated (filled in by Researcher)",
+    "Yes",
+    50
+   ],
+   [
+    1,
+    "PipelineNetworkGrouping",
+    "",
+    "Experimental column: A high-level container for a larger pipeline network or system that reports costs or lengths that cannot be easily itemized via individual pipelines or rows; should ideally have the same name as its corresponding PipelineName, but not required. This is also a way to \"group\" pipelines on different wiki pages that you have found are part of a larger network, but we don't have that organized in such a way on the sheet.",
+    "",
+    ""
+   ],
+   [
+    2,
+    "AltPipelineNetworkGrouping",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    7,
+    "Researcher",
+    "",
+    "Initials for the researcher who last updated a pipeline",
+    "",
+    ""
+   ],
+   [
+    9,
+    "OtherEnglishNames",
+    "",
+    "Alternate pipeline names in English, if applicable; if there are multiple, separate by a semicolon (;)",
+    "",
+    ""
+   ],
+   [
+    11,
+    "OtherLanguageAlternativePipelineNames",
+    "",
+    "Additional, alternative pipeline names in a different language (multiple separated by semicolons [;]).",
+    "",
+    ""
+   ],
+   [
+    12,
+    "OtherLanguageSegmentName",
+    "",
+    "Pipeline segment/expansion name in other relevant search languages.",
+    "",
+    ""
+   ],
+   [
+    14,
+    "Fuel [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    15,
+    "Grade",
+    "",
+    "For petrochemical pipelines only: the purity grade of the product. Values: polymer grade (propylene, at least 99.5% pure); chemical grade (propylene, about 92-96% pure); refinery grade (propylene, about 70% pure); crude (crude butadiene, meaning a mixed C4 stream that has not been purified). Leave blank when no source states the grade, and for every other fuel.",
+    "",
+    ""
+   ],
+   [
+    16,
+    "Grade [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    17,
+    "PipelineType",
+    "",
+    "Dropdown: transmission, gathering, or distribution; for INTERNAL GEM USE ONLY right now",
+    "",
+    ""
+   ],
+   [
+    18,
+    "PipelineType [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    21,
+    "Disrupted",
+    "",
+    "Check the box if the project has been disrupted by conflict or sanctions, or related forces",
+    "",
+    ""
+   ],
+   [
+    22,
+    "Status [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    23,
+    "AssociatedEthyleneCrackerRMI",
+    "",
+    "For RMI/ClimateTRACE deliverable: is the pipeline associated with an ethane/ethylene cracker plant?",
+    "",
+    ""
+   ],
+   [
+    24,
+    "ResearcherNotes",
+    "",
+    "Notes from researchers",
+    "",
+    ""
+   ],
+   [
+    25,
+    "Background",
+    "",
+    "FOR 2024 UPDATE: IF YOU ARE NOT CREATING A WIKI PAGE, WRITE THE BACKGROUND SECTION HERE. INCLUDE THE RELEVANT REFERENCES, SEPARATED BY COMMAS, IN THE REFERENCES COLUMN TO THE RIGHT.",
+    "",
+    ""
+   ],
+   [
+    26,
+    "Background [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    31,
+    "ProposalMonth",
+    "",
+    "Month the project was first proposed",
+    "",
+    ""
+   ],
+   [
+    32,
+    "Proposal [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    34,
+    "ConstructionMonth",
+    "",
+    "Month construction began",
+    "",
+    ""
+   ],
+   [
+    35,
+    "Construction [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    37,
+    "StartMonth1",
+    "",
+    "Month the project started, associated with StartYear1",
+    "",
+    ""
+   ],
+   [
+    39,
+    "StartYear2Month",
+    "",
+    "Month the project restarted, associated with StartYear2",
+    "",
+    ""
+   ],
+   [
+    41,
+    "StartYear3Month",
+    "",
+    "Month the project restarted, associated with StartYear3",
+    "",
+    ""
+   ],
+   [
+    42,
+    "Start [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    43,
+    "Delayed",
+    "",
+    "yes, if the project has been delayed (i.e., the original StartYear1, 2, or 3 was increased)",
+    "",
+    ""
+   ],
+   [
+    45,
+    "Delay [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    46,
+    "StartYearEarliest",
+    "",
+    "Takes the earliest estart year among StartYear1, StartYear2, and StartYear3",
+    "",
+    ""
+   ],
+   [
+    48,
+    "Shelved [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    50,
+    "CancelledMonth",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    51,
+    "Cancelled [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    53,
+    "StopMonth",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    54,
+    "Stop [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    55,
+    "ShelvedCancelledType",
+    "",
+    "If Status=shelved or Status=cancelled, how was this determined? If it's based on GEM's 2- or 4-year rule, then ShelvedCancelledType=inferred; if it was officially reported in the news or in an owner press release, then ShelvedCancelledType=confirmed.\nDropdown: inferred; confirmed",
+    "",
+    ""
+   ],
+   [
+    58,
+    "Capacity [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    59,
+    "Pressure",
+    "",
+    "Maximum pressure the pipeline is allowed to operate at, reported in the units given in \"PressureUnits\"",
+    "",
+    ""
+   ],
+   [
+    60,
+    "PressureUnits",
+    "",
+    "Units that \"Pressure\" is reported in, as the source states them (psig, psi, MPa, bar, kgf/cm², etc.)",
+    "",
+    ""
+   ],
+   [
+    61,
+    "Pressure [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    65,
+    "Length [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    71,
+    "Diameter [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    72,
+    "DiameterInMm",
+    "",
+    "Pipeline's diameter converted to mm",
+    "",
+    ""
+   ],
+   [
+    74,
+    "FuelSource [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    79,
+    "StartLocation [ref]",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    86,
+    "EndLocation [ref]",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    89,
+    "NumberOfCountries",
+    "",
+    "The number of countries a pipeline passes through (counts the number of entries in the Countries column)",
+    "",
+    ""
+   ],
+   [
+    92,
+    "Cost [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    95,
+    "FIDStatus",
+    "",
+    "Has the project received its Final Investment Decision (FID) yet? (if Status=\"Proposed\" then option: \"Pre-FID\"/\"FID\", if Status is anything other than \"Proposed\", then leave blank)",
+    "",
+    ""
+   ],
+   [
+    96,
+    "FIDYear",
+    "",
+    "If Pre-FID status, then enter the year FID is expected; if FID already made, then enter year of decision.",
+    "",
+    ""
+   ],
+   [
+    97,
+    "FID [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    98,
+    "Opposition",
+    "",
+    "Any evidence of opposition (such as lawsuits, protests, regulatory challenges) to this specific project? (Yes/No)",
+    "",
+    ""
+   ],
+   [
+    99,
+    "Opposition [ref]",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    100,
+    "ESJNotes",
+    "",
+    "Experimental column: notes or URLs for any environmental or social justice reporting on the impacts of this infrastructure",
+    "",
+    ""
+   ],
+   [
+    101,
+    "EuropeTracker",
+    "",
+    "Is the project included in the Europe Gas Tracker? If so, Yes, otherwise leave blank (filled in by Baird or Greig)",
+    "",
+    ""
+   ],
+   [
+    102,
+    "PCI3",
+    "",
+    "Is the pipeline in the EU's Projects of Common Interest (PCI3)?",
+    "",
+    ""
+   ],
+   [
+    103,
+    "PCI4",
+    "",
+    "Is the pipeline in the EU's Projects of Common Interest (PCI4)?",
+    "",
+    ""
+   ],
+   [
+    104,
+    "PCI5",
+    "",
+    "Is the pipeline in the EU's Projects of Common Interest (PCI5)?",
+    "",
+    ""
+   ],
+   [
+    107,
+    "RouteNotes",
+    "",
+    "Link to image of project's route (if accuracy=low/medium); OR notes on a route (e.g., if the endpoints are accurate but the rest of the route isn't, say so here)",
+    "",
+    ""
+   ],
+   [
+    108,
+    "Route [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    109,
+    "AlternateRouteProjectIDs",
+    "",
+    "If you encounter a pipeline project with mutliple alternate routes, list the other ProjectIDs here, separated by semicolons. Examples of this include Routes 5a, 5b, and 5c off the coast of Brazil.",
+    "",
+    ""
+   ],
+   [
+    110,
+    "CostUSDPerKm",
+    "",
+    "Pipeline construction cost in USD per kilometer (where both values are available)",
+    "",
+    ""
+   ],
+   [
+    111,
+    "CostEuroPerKm",
+    "",
+    "Pipeline construction cost in Euro per kilometer (where both values are available)",
+    "",
+    ""
+   ],
+   [
+    112,
+    "OPEC/problems (for AL+NE)",
+    "",
+    "Internal QC notes on source-quality problems for this row — e.g., that OPEC was the only source available, that the only source found was unreliable, or that the pipeline may duplicate another ProjectID. Free text; used on a small number of rows.",
+    "",
+    ""
+   ]
+  ],
+  "after": [
+   [
+    "OilOrderInSheet",
+    "VariableName",
+    "ShapefileFieldName",
+    "Definition",
+    "IncludeWithDataRelease",
+    "DataReleaseColumnOrder"
+   ],
+   [
+    6,
+    "ProjectID",
+    "ProjectID",
+    "A unique ID for each project (all the phases, segments, expansions, etc. belonging to the same overall pipeline do not necessarily share a ProjectID, but they should share the same PipelineName)",
+    "Yes",
+    1
+   ],
+   [
+    13,
+    "Fuel",
+    "Fuel",
+    "Dropdown: oil; NGL; NGL, oil products; LPG; oil, NGL; oil, NGL, naphtha; naphtha (only); oil products (only); CO2; naphtha, oil products; condensate; oil, oil products; condensate/NGL; oil, condensate; petrochemicals - ethylene; petrochemicals - propylene; petrochemicals - butadiene; petrochemicals - butylenes; petrochemicals - pyrolysis gasoline. \"oil\" is crude oil. \"oil products\" are refined products such as gasoline, diesel, and jet fuel. A petrochemical pipeline always names its product; ordinary ethane, propane, and butane pipelines stay NGL or LPG.",
+    "Yes",
+    2
+   ],
+   [
+    80,
+    "StartState/Province",
+    "StartState",
+    "State or province pipeline starts in",
+    "Yes",
+    3
+   ],
+   [
+    79,
+    "StartPrefecture/District",
+    "StartDist",
+    "Prefecture or district the pipeline starts in",
+    "Yes",
+    4
+   ],
+   [
+    87,
+    "EndState/Province",
+    "EndState",
+    "State or province the pipeline ends in",
+    "Yes",
+    5
+   ],
+   [
+    22,
+    "CountriesOrAreas",
+    "Countries",
+    "Countries that the pipeline passes through, in order from beginning to end (where possible); note Hong Kong and Macao are recognized as sovereign states here",
+    "Yes",
+    6
+   ],
+   [
+    5,
+    "Wiki",
+    "Wiki",
+    "Link to project's GEM.wiki page",
+    "Yes",
+    7
+   ],
+   [
+    3,
+    "PipelineName",
+    "PipeName",
+    "Name of the pipeline (or pipeline system, when it has multiple pieces, phases, segments, or expansions)",
+    "Yes",
+    8
+   ],
+   [
+    4,
+    "SegmentName",
+    "SegName",
+    "Name of the pipeline segment (which can be a segment of a bigger pipeline system/network, or an expansion project)",
+    "Yes",
+    9
+   ],
+   [
+    23,
+    "Status",
+    "Status",
+    "Dropdown: proposed; construction; operating; shelved; cancelled; idle; mothballed; retired; N/A; mixed status\n\nIf there have been no development updates in the two years following the project's proposal, then the status is assumed to be \"Shelved\". If there have been no development updates in the 4 years following the project's proposal or longer, the status is assumed to be \"Cancelled\". If Shelved, Cancelled, or Retired, these are associated with ShelvedYear, CancelledYear, and StopYear",
+    "Yes",
+    10
+   ],
+   [
+    30,
+    "Owner",
+    "Owner",
+    "Auto-filled: direct owner name(s), percent ownership if available; here \"owner\" means lowest level of ownership that we're able to find in our research.",
+    "Yes",
+    11
+   ],
+   [
+    31,
+    "Parent",
+    "Parent",
+    "Parent company name(s) and percent ownership where available, based on owner list. Data from the GEM Ownership Tracker.",
+    "Yes",
+    12
+   ],
+   [
+    32,
+    "OwnerEntityIDs",
+    "OwnerIDs",
+    "Specific owner entity ID from the GEM Ownership Tracker.",
+    "Yes",
+    13
+   ],
+   [
+    33,
+    "ProposalYear",
+    "PropYear",
+    "Year the project was first proposed",
+    "Yes",
+    14
+   ],
+   [
+    36,
+    "ConstructionYear",
+    "ConstYear",
+    "Year construction began, or (if Status=\"Proposed\") expected to begin",
+    "Yes",
+    15
+   ],
+   [
+    72,
+    "Diameter",
+    "Diameter",
+    "Pipeline's diameter (without units); when multiple values are reported, they are separated by a comma",
+    "Yes",
+    16
+   ],
+   [
+    73,
+    "DiameterUnits",
+    "DiamUnits",
+    "Pipeline's diameter units. Dropdown: in; mm",
+    "Yes",
+    17
+   ],
+   [
+    39,
+    "StartYear1",
+    "StartYear1",
+    "First year operations initiated, or expected to initiate",
+    "Yes",
+    18
+   ],
+   [
+    41,
+    "StartYear2",
+    "StartYear2",
+    "Year operations re-initiated, or are expected to re-initiate",
+    "Yes",
+    19
+   ],
+   [
+    43,
+    "StartYear3",
+    "StartYear3",
+    "Year operations re-initiated a second time, or are expected to re-initiate",
+    "Yes",
+    20
+   ],
+   [
+    52,
+    "CancelledYear",
+    "CancelYear",
+    "If Status=Cancelled, the year this became true",
+    "Yes",
+    21
+   ],
+   [
+    47,
+    "DelayType",
+    "DelayType",
+    "Either inferred or confirmed. inferred is when there's no concrete evidence or announcement of the delay; confirmed is when there has been reporting or a statement by the pipeline owners.\nDropdown: inferred; confirmed",
+    "Yes",
+    22
+   ],
+   [
+    55,
+    "StopYear",
+    "StopYear",
+    "Year operations ended (if Status=\"Mothballed\", Status=\"Idle\", or Status=\"Retired\") or the year the project was cancelled (if Status=\"Cancelled\").",
+    "Yes",
+    23
+   ],
+   [
+    50,
+    "ShelvedYear",
+    "ShelvedYr",
+    "If Status=Shelved, the year this became true",
+    "Yes",
+    24
+   ],
+   [
+    59,
+    "Capacity",
+    "Capacity",
+    "Maximum potential capacity",
+    "Yes",
+    25
+   ],
+   [
+    60,
+    "CapacityUnits",
+    "CapUnits",
+    "Units that \"Capacity\" is reported in. Dropdown: bpd; mtpa; lpy; Mb/d; bph; thousand m3/year; m3/day; m3/month; m3/year; Tn/d; tn/y; lb/day; lb/y (the two pound units are used for petrochemical pipelines)",
+    "Yes",
+    26
+   ],
+   [
+    65,
+    "CapacityBOEd",
+    "CapBOEd",
+    "Capacity converted to barrels of oil equivalent (BOE) per day",
+    "Yes",
+    27
+   ],
+   [
+    66,
+    "LengthKnown",
+    "LenKnown",
+    "Publicly available length (without units)",
+    "Yes",
+    28
+   ],
+   [
+    67,
+    "LengthKnownUnits",
+    "LenKnownUn",
+    "Publicly available length units (mi or km)",
+    "Yes",
+    29
+   ],
+   [
+    69,
+    "LengthKnownKm",
+    "LenKnownKm",
+    "Publicly available length, converted to km",
+    "Yes",
+    30
+   ],
+   [
+    70,
+    "LengthEstimateKm",
+    "LenEstKm",
+    "Estimated length in km, calculated from route coordinates",
+    "Yes",
+    31
+   ],
+   [
+    71,
+    "LengthMergedKm",
+    "LenMergKm",
+    "Merge between LengthKnownKm and LengthEstimateKm (LengthKnownKm is prioritized when available; otherwise LengthEstimateKm is used)",
+    "Yes",
+    32
+   ],
+   [
+    76,
+    "FuelSource",
+    "FuelSource",
+    "Name of oil or gas field, or pipeline, the fuel is sourced from",
+    "Yes",
+    33
+   ],
+   [
+    78,
+    "StartLocation",
+    "StartLoc",
+    "Town, city, or village the pipeline starts in",
+    "Yes",
+    34
+   ],
+   [
+    81,
+    "StartCountryOrArea",
+    "StartCntry",
+    "Country the pipeline starts in",
+    "Yes",
+    35
+   ],
+   [
+    84,
+    "StartSubRegion",
+    "StartSubRg",
+    "Pipeline's start subregion. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+    "Yes",
+    36
+   ],
+   [
+    83,
+    "StartRegion",
+    "StartReg",
+    "Pipeline's start region. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+    "Yes",
+    37
+   ],
+   [
+    85,
+    "EndLocation",
+    "EndLoc",
+    "Town, city, or village the pipeline ends in",
+    "Yes",
+    38
+   ],
+   [
+    86,
+    "EndPrefecture/District",
+    "EndDist",
+    "Prefecture or district the pipeline ends in",
+    "Yes",
+    39
+   ],
+   [
+    88,
+    "EndCountryOrArea",
+    "EndCntry",
+    "Country the pipeline ends in",
+    "Yes",
+    40
+   ],
+   [
+    96,
+    "CostUSD",
+    "CostUSD",
+    "Cost of construction converted to USD",
+    "Yes",
+    41
+   ],
+   [
+    90,
+    "EndRegion",
+    "EndRegion",
+    "Pipeline's end region. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+    "Yes",
+    42
+   ],
+   [
+    97,
+    "CostEuro",
+    "CostEuro",
+    "Cost of construction converted to Euro",
+    "Yes",
+    43
+   ],
+   [
+    10,
+    "OtherLanguagePrimaryPipelineName",
+    "OtherName",
+    "Primary name in other relevant search language.",
+    "Yes",
+    44
+   ],
+   [
+    91,
+    "EndSubRegion",
+    "EndSubRg",
+    "Pipeline's end subregion. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+    "Yes",
+    45
+   ],
+   [
+    108,
+    "RouteType",
+    "RouteType",
+    "Identifies the type of route; choose from: Mapped route (at any accuracy); Not mapped (but could be — route or endpoints are known); Capacity expansion only; Bidirectionality upgrade only; Unavailable (cannot find route); N/A; NETWORK ROUTE.",
+    "Yes",
+    46
+   ],
+   [
+    109,
+    "RouteAccuracy",
+    "RouteAcc",
+    "very low (straight line/schematic): route is a straight line or schematic — a basic point A to point B connection, not an actual alignment\nlow: route follows the general path of the actual alignment, but is only coarsely or partially traced\nmedium: route is not a straight line, but hasn't been traced\nhigh: route has been digitally traced in GIS software or the shapefile has been obtained from a reliable source\nvery high (within meters): route has been traced to within meters of the actual alignment\nno route: we don't have a route for it, either because it's unavailable/unknown or is a capacity/directionality expansion\nUnbuilt pipelines cap at medium: if a project’s status is proposed, shelved, cancelled, or under construction but not yet complete, high and very high do not apply — those grades are reserved for pipe that is built, or whose construction can be traced from satellite imagery.",
+    "Yes",
+    47
+   ],
+   [
+    93,
+    "Cost",
+    "Cost",
+    "Cost of the project (either estimated or actual)",
+    "Yes",
+    48
+   ],
+   [
+    94,
+    "CostUnits",
+    "CostUnits",
+    "Cost units/currency 3-letter code name (USD, EUR, etc.)",
+    "Yes",
+    49
+   ],
+   [
+    8,
+    "LastUpdated",
+    "LastUpdate",
+    "Date this was last checked/updated (filled in by Researcher)",
+    "Yes",
+    50
+   ],
+   [
+    1,
+    "PipelineNetworkGrouping",
+    "",
+    "Experimental column: A high-level container for a larger pipeline network or system that reports costs or lengths that cannot be easily itemized via individual pipelines or rows; should ideally have the same name as its corresponding PipelineName, but not required. This is also a way to \"group\" pipelines on different wiki pages that you have found are part of a larger network, but we don't have that organized in such a way on the sheet.",
+    "",
+    ""
+   ],
+   [
+    2,
+    "AltPipelineNetworkGrouping",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    7,
+    "Researcher",
+    "",
+    "Initials for the researcher who last updated a pipeline",
+    "",
+    ""
+   ],
+   [
+    9,
+    "OtherEnglishNames",
+    "",
+    "Alternate pipeline names in English, if applicable; if there are multiple, separate by a semicolon (;)",
+    "",
+    ""
+   ],
+   [
+    11,
+    "OtherLanguageAlternativePipelineNames",
+    "",
+    "Additional, alternative pipeline names in a different language (multiple separated by semicolons [;]).",
+    "",
+    ""
+   ],
+   [
+    12,
+    "OtherLanguageSegmentName",
+    "",
+    "Pipeline segment/expansion name in other relevant search languages.",
+    "",
+    ""
+   ],
+   [
+    14,
+    "Fuel [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    15,
+    "Grade",
+    "",
+    "For petrochemical pipelines only: the purity grade of the product. Values: polymer grade (propylene, at least 99.5% pure); chemical grade (propylene, about 92-96% pure); refinery grade (propylene, about 70% pure); crude (crude butadiene, meaning a mixed C4 stream that has not been purified). Leave blank when no source states the grade, and for every other fuel.",
+    "",
+    ""
+   ],
+   [
+    16,
+    "Grade [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    17,
+    "PreviousFuel",
+    "",
+    "What the pipeline carried before it was converted to its current fuel. Uses the same values as Fuel (including gas, for a gas pipeline converted to liquids). Fill it in only when the line itself has already been converted, not for a planned conversion. If the pipeline was converted more than once, list every earlier fuel, oldest first, separated by a semicolon, e.g., \"oil; NGL\".",
+    "",
+    ""
+   ],
+   [
+    18,
+    "ConversionYear",
+    "",
+    "Year the pipeline started carrying its new fuel. Leave blank if no source gives the year. If the pipeline was converted more than once, list one year for each entry in PreviousFuel, in the same order, separated by a semicolon, e.g., \"2013; 2018\" means the first change was in 2013 and the second in 2018. Write \"unknown\" in the place of any year in a list that is not known.",
+    "",
+    ""
+   ],
+   [
+    19,
+    "Conversion [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    20,
+    "PipelineType",
+    "",
+    "Dropdown: transmission, gathering, or distribution; for INTERNAL GEM USE ONLY right now",
+    "",
+    ""
+   ],
+   [
+    21,
+    "PipelineType [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    24,
+    "Disrupted",
+    "",
+    "Check the box if the project has been disrupted by conflict or sanctions, or related forces",
+    "",
+    ""
+   ],
+   [
+    25,
+    "Status [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    26,
+    "AssociatedEthyleneCrackerRMI",
+    "",
+    "For RMI/ClimateTRACE deliverable: is the pipeline associated with an ethane/ethylene cracker plant?",
+    "",
+    ""
+   ],
+   [
+    27,
+    "ResearcherNotes",
+    "",
+    "Notes from researchers",
+    "",
+    ""
+   ],
+   [
+    28,
+    "Background",
+    "",
+    "FOR 2024 UPDATE: IF YOU ARE NOT CREATING A WIKI PAGE, WRITE THE BACKGROUND SECTION HERE. INCLUDE THE RELEVANT REFERENCES, SEPARATED BY COMMAS, IN THE REFERENCES COLUMN TO THE RIGHT.",
+    "",
+    ""
+   ],
+   [
+    29,
+    "Background [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    34,
+    "ProposalMonth",
+    "",
+    "Month the project was first proposed",
+    "",
+    ""
+   ],
+   [
+    35,
+    "Proposal [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    37,
+    "ConstructionMonth",
+    "",
+    "Month construction began",
+    "",
+    ""
+   ],
+   [
+    38,
+    "Construction [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    40,
+    "StartMonth1",
+    "",
+    "Month the project started, associated with StartYear1",
+    "",
+    ""
+   ],
+   [
+    42,
+    "StartYear2Month",
+    "",
+    "Month the project restarted, associated with StartYear2",
+    "",
+    ""
+   ],
+   [
+    44,
+    "StartYear3Month",
+    "",
+    "Month the project restarted, associated with StartYear3",
+    "",
+    ""
+   ],
+   [
+    45,
+    "Start [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    46,
+    "Delayed",
+    "",
+    "yes, if the project has been delayed (i.e., the original StartYear1, 2, or 3 was increased)",
+    "",
+    ""
+   ],
+   [
+    48,
+    "Delay [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    49,
+    "StartYearEarliest",
+    "",
+    "Takes the earliest estart year among StartYear1, StartYear2, and StartYear3",
+    "",
+    ""
+   ],
+   [
+    51,
+    "Shelved [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    53,
+    "CancelledMonth",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    54,
+    "Cancelled [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    56,
+    "StopMonth",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    57,
+    "Stop [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    58,
+    "ShelvedCancelledType",
+    "",
+    "If Status=shelved or Status=cancelled, how was this determined? If it's based on GEM's 2- or 4-year rule, then ShelvedCancelledType=inferred; if it was officially reported in the news or in an owner press release, then ShelvedCancelledType=confirmed.\nDropdown: inferred; confirmed",
+    "",
+    ""
+   ],
+   [
+    61,
+    "Capacity [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    62,
+    "Pressure",
+    "",
+    "Maximum pressure the pipeline is allowed to operate at, reported in the units given in \"PressureUnits\"",
+    "",
+    ""
+   ],
+   [
+    63,
+    "PressureUnits",
+    "",
+    "Units that \"Pressure\" is reported in, as the source states them (psig, psi, MPa, bar, kgf/cm², etc.)",
+    "",
+    ""
+   ],
+   [
+    64,
+    "Pressure [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    68,
+    "Length [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    74,
+    "Diameter [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    75,
+    "DiameterInMm",
+    "",
+    "Pipeline's diameter converted to mm",
+    "",
+    ""
+   ],
+   [
+    77,
+    "FuelSource [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    82,
+    "StartLocation [ref]",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    89,
+    "EndLocation [ref]",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    92,
+    "NumberOfCountries",
+    "",
+    "The number of countries a pipeline passes through (counts the number of entries in the Countries column)",
+    "",
+    ""
+   ],
+   [
+    95,
+    "Cost [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    98,
+    "FIDStatus",
+    "",
+    "Has the project received its Final Investment Decision (FID) yet? (if Status=\"Proposed\" then option: \"Pre-FID\"/\"FID\", if Status is anything other than \"Proposed\", then leave blank)",
+    "",
+    ""
+   ],
+   [
+    99,
+    "FIDYear",
+    "",
+    "If Pre-FID status, then enter the year FID is expected; if FID already made, then enter year of decision.",
+    "",
+    ""
+   ],
+   [
+    100,
+    "FID [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    101,
+    "Opposition",
+    "",
+    "Any evidence of opposition (such as lawsuits, protests, regulatory challenges) to this specific project? (Yes/No)",
+    "",
+    ""
+   ],
+   [
+    102,
+    "Opposition [ref]",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    103,
+    "ESJNotes",
+    "",
+    "Experimental column: notes or URLs for any environmental or social justice reporting on the impacts of this infrastructure",
+    "",
+    ""
+   ],
+   [
+    104,
+    "EuropeTracker",
+    "",
+    "Is the project included in the Europe Gas Tracker? If so, Yes, otherwise leave blank (filled in by Baird or Greig)",
+    "",
+    ""
+   ],
+   [
+    105,
+    "PCI3",
+    "",
+    "Is the pipeline in the EU's Projects of Common Interest (PCI3)?",
+    "",
+    ""
+   ],
+   [
+    106,
+    "PCI4",
+    "",
+    "Is the pipeline in the EU's Projects of Common Interest (PCI4)?",
+    "",
+    ""
+   ],
+   [
+    107,
+    "PCI5",
+    "",
+    "Is the pipeline in the EU's Projects of Common Interest (PCI5)?",
+    "",
+    ""
+   ],
+   [
+    110,
+    "RouteNotes",
+    "",
+    "Link to image of project's route (if accuracy=low/medium); OR notes on a route (e.g., if the endpoints are accurate but the rest of the route isn't, say so here)",
+    "",
+    ""
+   ],
+   [
+    111,
+    "Route [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    ""
+   ],
+   [
+    112,
+    "AlternateRouteProjectIDs",
+    "",
+    "If you encounter a pipeline project with mutliple alternate routes, list the other ProjectIDs here, separated by semicolons. Examples of this include Routes 5a, 5b, and 5c off the coast of Brazil.",
+    "",
+    ""
+   ],
+   [
+    113,
+    "CostUSDPerKm",
+    "",
+    "Pipeline construction cost in USD per kilometer (where both values are available)",
+    "",
+    ""
+   ],
+   [
+    114,
+    "CostEuroPerKm",
+    "",
+    "Pipeline construction cost in Euro per kilometer (where both values are available)",
+    "",
+    ""
+   ],
+   [
+    115,
+    "OPEC/problems (for AL+NE)",
+    "",
+    "Internal QC notes on source-quality problems for this row — e.g., that OPEC was the only source available, that the only source found was unreliable, or that the pipeline may duplicate another ProjectID. Free text; used on a small number of rows.",
+    "",
+    ""
+   ]
+  ]
+ },
+ "gas": {
+  "before": [
+   [
+    "GasOrderInSheet",
+    "VariableName",
+    "ShapefileFieldName",
+    "Definition",
+    "IncludeWithDataRelease",
+    "DataReleaseColumnOrder",
+    "IncludeWithEGTDataRelease",
+    "EGTDataReleaseColumnOrder"
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B2,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PrimaryNetwork",
+    "",
+    "The main pipeline network or system this pipeline belongs to (OPTIONAL). Use it for a larger network that reports costs or lengths that cannot be itemized by individual pipeline. Ideally matches the network's PipelineName, but not required. It is also a way to group pipelines on different wiki pages that are part of one network. This is used in Chinese networks in particular, given their complexity, but researchers can fill it out in other places, too.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B3,'Gas pipelines'!$A$3:$DT$3,0))",
+    "SecondaryNetworks",
+    "",
+    "Other networks this pipeline also belongs to, e.g., a pipeline that is part of both the Russian and Chinese networks. Fill in PrimaryNetwork first. Separate multiple networks with a comma and a space.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B4,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PipelineName",
+    "PipeName",
+    "Name of the pipeline (or pipeline system, when it has multiple pieces, phases, segments, or expansions)",
+    "Yes",
+    1,
+    "Yes",
+    1
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B5,'Gas pipelines'!$A$3:$DT$3,0))",
+    "SegmentName",
+    "SegName",
+    "Name of the pipeline segment (which can be a segment of a bigger pipeline system/network, or an expansion project)",
+    "Yes",
+    2,
+    "Yes",
+    2
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B6,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Wiki",
+    "Wiki",
+    "Link to project's GEM.wiki page",
+    "Yes",
+    3,
+    "Yes",
+    3
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B7,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ProjectID",
+    "ProjectID",
+    "A unique ID for each project (all the phases, segments, expansions, etc. belonging to the same overall pipeline do not necessarily share a ProjectID, but they should share the same PipelineName)",
+    "Yes",
+    4,
+    "Yes",
+    4
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B8,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Status",
+    "Status",
+    "Dropdown: proposed; construction; operating; shelved; cancelled; idle; mothballed; retired; N/A; mixed status\n\nIf there have been no development updates in the two years following the project's proposal, then the status is assumed to be \"Shelved\". If there have been no development updates in the 4 years following the project's proposal or longer, the status is assumed to be \"Cancelled\". If Shelved, Cancelled, or Retired, these are associated with ShelvedYear, CancelledYear, and StopYear",
+    "Yes",
+    5,
+    "Yes",
+    5
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B9,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Status [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B10,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Researcher",
+    "",
+    "Initials for the researcher who last updated a pipeline",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B11,'Gas pipelines'!$A$3:$DT$3,0))",
+    "LastUpdated",
+    "LastUpdate",
+    "Date this was last checked/updated (filled in by Researcher)",
+    "Yes",
+    6,
+    "Yes",
+    6
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B12,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Fuel",
+    "Fuel",
+    "Gas, Hydrogen, or Gas and Hydrogen (for projects that are billed as H2 pipelines but will first transport gas...)",
+    "Yes",
+    7,
+    "Yes",
+    7
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B13,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Fuel [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B14,'Gas pipelines'!$A$3:$DT$3,0))",
+    "OtherEnglishNames",
+    "OtherEngNm",
+    "Alternate pipeline names in English, if applicable; if there are multiple, separate by a semicolon (;)",
+    "Yes",
+    8,
+    "Yes",
+    8
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B15,'Gas pipelines'!$A$3:$DT$3,0))",
+    "OtherLanguagePrimaryPipelineName",
+    "OtherName",
+    "Primary name in other relevant search language.",
+    "Yes",
+    9,
+    "Yes",
+    9
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B16,'Gas pipelines'!$A$3:$DT$3,0))",
+    "OtherLanguageSegmentName",
+    "OtherSegNm",
+    "Pipeline segment/expansion name in other relevant search languages.",
+    "Yes",
+    10,
+    "Yes",
+    10
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B17,'Gas pipelines'!$A$3:$DT$3,0))",
+    "OtherLanguageAlternativePipelineNames",
+    "",
+    "Additional, alternative pipeline names in a different language (multiple separated by semicolons [;]).",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B18,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PipelineType",
+    "",
+    "Dropdown: transmission; gathering; both transmission and gathering; distribution; both transmission and distribution. For INTERNAL GEM use right now.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B19,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PipelineType [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B20,'Gas pipelines'!$A$3:$DT$3,0))",
+    "CountriesOrAreas",
+    "Countries",
+    "Countries that the pipeline passes through, in order from beginning to end (where possible); note Hong Kong and Macao are recognized as sovereign states here",
+    "Yes",
+    11,
+    "Yes",
+    11
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B21,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ResearcherNotes",
+    "",
+    "Notes from researchers",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B22,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Background",
+    "",
+    "FOR 2024 UPDATE: IF YOU ARE NOT CREATING A WIKI PAGE, WRITE THE BACKGROUND SECTION HERE. INCLUDE THE RELEVANT REFERENCES, SEPARATED BY COMMAS, IN THE REFERENCES COLUMN TO THE RIGHT.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B23,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Background [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B24,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Owner",
+    "Owner",
+    "Auto-filled: immediate owner name(s), percent ownership if available; here \"owner\" means lowest level of ownership that we're able to find in our research.",
+    "Yes",
+    12,
+    "Yes",
+    12
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B25,'Gas pipelines'!$A$3:$DT$3,0))",
+    "OwnerEntityIDs",
+    "OwnerIDs",
+    "Owner company ID(s) within GEM's Global Energy Ownership Tracker, in the same order as the companies in Owner",
+    "Yes",
+    13,
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B26,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Parent",
+    "Parent",
+    "Parent company name(s), percent ownership if available; here \"parent\" means highest level of ownership that we're able to trace (e.g., parent companies or ultimate shareholders).",
+    "Yes",
+    14,
+    "Yes",
+    13
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B27,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ParentEntityIDs",
+    "ParentIDs",
+    "Parent company ID(s) within GEM's Global Energy Ownership Tracker, in the same order as the companies in Parent",
+    "Yes",
+    15,
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B28,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ProposalYear",
+    "PropYear",
+    "Year the project was first proposed",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B29,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ProposalMonth",
+    "",
+    "Month the project was first proposed",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B30,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Proposal [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B31,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ConstructionYear",
+    "ConstYear",
+    "Year construction began, or (if Status=\"Proposed\") expected to begin",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B32,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ConstructionMonth",
+    "",
+    "Month construction began",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B33,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Construction [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B34,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartYear1",
+    "StartYear1",
+    "First year operations initiated, or expected to initiate",
+    "Yes",
+    16,
+    "Yes",
+    14
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B35,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartMonth1",
+    "",
+    "Month the project started, associated with StartYear1",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B36,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartYear2",
+    "StartYear2",
+    "Year operations re-initiated, or are expected to re-initiate",
+    "Yes",
+    17,
+    "Yes",
+    15
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B37,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartYear2Month",
+    "",
+    "Month the project restarted, associated with StartYear2",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B38,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartYear3",
+    "StartYear3",
+    "Year operations re-initiated a second time, or are expected to re-initiate",
+    "Yes",
+    18,
+    "Yes",
+    16
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B39,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartYear3Month",
+    "",
+    "Month the project restarted, associated with StartYear3",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B40,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Start [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B41,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Delayed",
+    "",
+    "Yes, if the project has been delayed (i.e., the original StartYear1, 2, or 3 was increased)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B42,'Gas pipelines'!$A$3:$DT$3,0))",
+    "DelayType",
+    "DelayType",
+    "If Delayed=yes, DelayType is either inferred or confirmed. inferred is when there's no concrete evidence or announcement of the delay; confirmed is when there has been reporting or a statement by the pipeline owners.\nDropdown: inferred; confirmed",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B43,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Delay [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B44,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartYearEarliest",
+    "",
+    "Takes the earliest estart year among StartYear1, StartYear2, and StartYear3",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B45,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ShelvedYear",
+    "ShelvedYr",
+    "If Status=Shelved, the year this became true",
+    "Yes",
+    19,
+    "Yes",
+    17
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B46,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Shelved [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B47,'Gas pipelines'!$A$3:$DT$3,0))",
+    "CancelledYear",
+    "CancelYear",
+    "If Status=Cancelled, the year this became true",
+    "Yes",
+    20,
+    "Yes",
+    18
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B48,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Cancelled [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B49,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StopYear",
+    "StopYear",
+    "Year operations ended (if Status=\"Mothballed\", Status=\"Idle\", or Status=\"Retired\") or the year the project was cancelled (if Status=\"Cancelled\").",
+    "Yes",
+    21,
+    "Yes",
+    19
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B50,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Stop [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B51,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ShelvedCancelledType",
+    "",
+    "If Status=shelved or Status=cancelled, how was this determined? If it's based on GEM's 2- or 4-year rule, then ShelvedCancelledType=inferred; if it was officially reported in the news or in an owner press release, then ShelvedCancelledType=confirmed.\nDropdown: inferred; confirmed",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B52,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Capacity",
+    "Capacity",
+    "Maximum potential capacity",
+    "Yes",
+    22,
+    "Yes",
+    20
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B53,'Gas pipelines'!$A$3:$DT$3,0))",
+    "CapacityUnits",
+    "CapUnits",
+    "Units that \"Capacity\" is reported in (bpd, bcm/year, mtpa, MMcf/d, or TJ/d)",
+    "Yes",
+    23,
+    "Yes",
+    21
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B54,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Capacity [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B55,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Pressure",
+    "",
+    "Pressure the pipeline operates at, reported in the units given in \"PressureUnits\"",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B56,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PressureUnits",
+    "",
+    "Units that \"Pressure\" is reported in (MPa, bar, kgf/cm², psig, etc.)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B57,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Pressure [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B58,'Gas pipelines'!$A$3:$DT$3,0))",
+    "CapacityBcm/y",
+    "CapBcmY",
+    "Capacity converted to billion cubic meters (bcm) per year",
+    "Yes",
+    24,
+    "Yes",
+    22
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B59,'Gas pipelines'!$A$3:$DT$3,0))",
+    "CapacityBOEd",
+    "CapBOEd",
+    "Capacity converted to barrels of oil equivalent (BOE) per day",
+    "Yes",
+    25,
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B60,'Gas pipelines'!$A$3:$DT$3,0))",
+    "LengthKnown",
+    "LenKnown",
+    "Publicly available length (without units)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B61,'Gas pipelines'!$A$3:$DT$3,0))",
+    "LengthKnownUnits",
+    "LenKnownUn",
+    "Publicly available length units (mi or km)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B62,'Gas pipelines'!$A$3:$DT$3,0))",
+    "LengthDoubleCounting",
+    "",
+    "Experimental column",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B63,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Length [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B64,'Gas pipelines'!$A$3:$DT$3,0))",
+    "LengthKnownKm",
+    "LenKnownKm",
+    "Publicly available length, converted to km",
+    "Yes",
+    26,
+    "Yes",
+    23
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B65,'Gas pipelines'!$A$3:$DT$3,0))",
+    "LengthEstimateKm",
+    "LenEstKm",
+    "Estimated length in km, calculated using route coordinates with Geopandas Python package and taken from \"Length Estimates by Pipeline\" tab)",
+    "Yes",
+    27,
+    "Yes",
+    24
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B66,'Gas pipelines'!$A$3:$DT$3,0))",
+    "LengthMergedKm",
+    "LenMergKm",
+    "Merge between LengthKnownKm and LengthEstimateKm (LengthKnownKm is prioritized when available; otherwise LengthEstimateKm is used).",
+    "Yes",
+    28,
+    "Yes",
+    25
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B67,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Diameter",
+    "Diameter",
+    "Pipeline's diameter (without units); when multiple values are reported, they are separated by a comma",
+    "Yes",
+    29,
+    "Yes",
+    26
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B68,'Gas pipelines'!$A$3:$DT$3,0))",
+    "DiameterUnits",
+    "DiamUnits",
+    "Pipeline's diameter units. Dropdown: in; mm",
+    "Yes",
+    30,
+    "Yes",
+    27
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B69,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Diameter [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B70,'Gas pipelines'!$A$3:$DT$3,0))",
+    "DiameterInMm",
+    "",
+    "Pipeline's diameter converted to mm",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B71,'Gas pipelines'!$A$3:$DT$3,0))",
+    "FuelSource",
+    "FuelSource",
+    "Name of oil or gas field, or pipeline, the fuel is sourced from",
+    "Yes",
+    31,
+    "Yes",
+    28
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B72,'Gas pipelines'!$A$3:$DT$3,0))",
+    "FuelSource [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B73,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartLocation",
+    "StartLoc",
+    "Town, city, or village the pipeline starts in",
+    "Yes",
+    32,
+    "Yes",
+    29
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B74,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartPrefecture/District",
+    "StartDist",
+    "Prefecture or district the pipeline starts in",
+    "Yes",
+    33,
+    "Yes",
+    30
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B75,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartState/Province",
+    "StartState",
+    "State or province pipeline starts in",
+    "Yes",
+    34,
+    "Yes",
+    31
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B76,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartCountryOrArea",
+    "StartCntry",
+    "Country the pipeline starts in",
+    "Yes",
+    35,
+    "Yes",
+    32
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B77,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartRegion",
+    "StartReg",
+    "Pipeline's start region. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+    "Yes",
+    36,
+    "Yes",
+    33
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B78,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartSubRegion",
+    "StartSubRg",
+    "Pipeline's start subregion. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+    "Yes",
+    37,
+    "Yes",
+    34
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B79,'Gas pipelines'!$A$3:$DT$3,0))",
+    "EndLocation",
+    "EndLoc",
+    "Town, city, or village the pipeline ends in",
+    "Yes",
+    38,
+    "Yes",
+    35
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B80,'Gas pipelines'!$A$3:$DT$3,0))",
+    "EndPrefecture/District",
+    "EndDist",
+    "Prefecture or district the pipeline ends in",
+    "Yes",
+    39,
+    "Yes",
+    36
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B81,'Gas pipelines'!$A$3:$DT$3,0))",
+    "EndState/Province",
+    "EndState",
+    "State or province the pipeline ends in",
+    "Yes",
+    40,
+    "Yes",
+    37
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B82,'Gas pipelines'!$A$3:$DT$3,0))",
+    "EndCountryOrArea",
+    "EndCntry",
+    "Country the pipeline ends in",
+    "Yes",
+    41,
+    "Yes",
+    38
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B83,'Gas pipelines'!$A$3:$DT$3,0))",
+    "EndRegion",
+    "EndRegion",
+    "Pipeline's end region. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+    "Yes",
+    42,
+    "Yes",
+    39
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B84,'Gas pipelines'!$A$3:$DT$3,0))",
+    "EndSubRegion",
+    "EndSubRg",
+    "Pipeline's end subregion. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+    "Yes",
+    43,
+    "Yes",
+    40
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B85,'Gas pipelines'!$A$3:$DT$3,0))",
+    "NumberOfCountries",
+    "",
+    "The number of countries a pipeline passes through (counts the number of entries in the Countries column)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B86,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Location [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B87,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ProjectLevelCost",
+    "ProjCost",
+    "Cost of the project (either estimated or actual)",
+    "Yes",
+    44,
+    "Yes",
+    41
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B88,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ProjectLevelCostUnits",
+    "ProjCostUn",
+    "Cost units/currency 3-letter code name (USD, EUR, etc.)",
+    "Yes",
+    45,
+    "Yes",
+    42
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B89,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ProjectLevelCost [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B90,'Gas pipelines'!$A$3:$DT$3,0))",
+    "SegmentCost",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B91,'Gas pipelines'!$A$3:$DT$3,0))",
+    "SegmentCostUnits",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B92,'Gas pipelines'!$A$3:$DT$3,0))",
+    "SegmentCostYear",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B93,'Gas pipelines'!$A$3:$DT$3,0))",
+    "SegmentCost [ref]",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B94,'Gas pipelines'!$A$3:$DT$3,0))",
+    "CostUSD",
+    "CostUSD",
+    "Cost of construction converted to USD",
+    "Yes",
+    46,
+    "Yes",
+    43
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B95,'Gas pipelines'!$A$3:$DT$3,0))",
+    "CostEuro",
+    "CostEuro",
+    "Cost of construction converted to Euro",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B96,'Gas pipelines'!$A$3:$DT$3,0))",
+    "FIDStatus",
+    "FIDStatus",
+    "Has the project received its Final Investment Decision (FID) yet? (if Status=\"Proposed\" then option: \"Pre-FID\"/\"FID\", if Status is anything other than \"Proposed\", then leave blank)",
+    "Yes",
+    47,
+    "Yes",
+    44
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B97,'Gas pipelines'!$A$3:$DT$3,0))",
+    "FIDYear",
+    "FIDYear",
+    "If Pre-FID status, then enter the year FID is expected; if FID already made, then enter year of decision.",
+    "Yes",
+    48,
+    "Yes",
+    45
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B98,'Gas pipelines'!$A$3:$DT$3,0))",
+    "FID [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B99,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Opposition",
+    "",
+    "Any evidence of opposition (such as lawsuits, protests, regulatory challenges) to this specific project? (Yes/No)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B100,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ESJNotes",
+    "",
+    "Experimental column: notes or URLs for any environmental or social justice reporting on the impacts of this infrastructure",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B101,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PCI3",
+    "PCI3",
+    "\"yes\" if project is on the EU's 3rd PCI list",
+    "Yes",
+    49,
+    "Yes",
+    46
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B102,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PCI4",
+    "PCI4",
+    "\"yes\" if project is on the EU's 4th PCI list",
+    "Yes",
+    50,
+    "Yes",
+    47
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B103,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PCI5",
+    "PCI5",
+    "\"yes\" if project is on the EU's 5th PCI list",
+    "Yes",
+    51,
+    "Yes",
+    48
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B104,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PCI345ID",
+    "",
+    "Associated PCI number on the PCI list the project was most recently on among PCI3, PCI4, PCI5. Note the PCI6ID is tracked separately.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B105,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PCI6",
+    "PCI6",
+    "\"yes\" if project is on the EU's 6th PCI list",
+    "Yes",
+    52,
+    "Yes",
+    49
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B106,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PCI6ID",
+    "",
+    "The PCI6 list project ID",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B107,'Gas pipelines'!$A$3:$DT$3,0))",
+    "DraftPCI7",
+    "",
+    "On the draft PCI7 list",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B108,'Gas pipelines'!$A$3:$DT$3,0))",
+    "EuropeTracker",
+    "",
+    "\"yes\" if the project is included in the GEM European Gas Tracker.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B109,'Gas pipelines'!$A$3:$DT$3,0))",
+    "RouteType",
+    "RouteType",
+    "Type of route (whether it's mapped, unmapped but could be, etc.).\nDropdown: Mapped route (at any accuracy); Not mapped (but could be — route or endpoints are known); Capacity expansion only; Bidirectionality upgrade only; Unavailable (cannot find route); Included in other ProjectID; N/A; NETWORK ROUTE\nIf \"Included in other ProjectID\", this row's route is included in another project in the tracker, and the length of it is not included in overall totals.",
+    "Yes",
+    54,
+    "Yes",
+    50
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B110,'Gas pipelines'!$A$3:$DT$3,0))",
+    "RouteAccuracy",
+    "RouteAcc",
+    "very low (straight line/schematic): route is a straight line or schematic — a basic point A to point B connection, not an actual alignment\nlow: route follows the general path of the actual alignment, but is only coarsely or partially traced\nmedium: route is not a straight line, but hasn't been traced\nhigh: route has been digitally traced in GIS software or the shapefile has been obtained from a reliable source\nvery high (within meters): route has been traced to within meters of the actual alignment\nno route: we don't have a route for it, either because it's unavailable/unknown or is a capacity/directionality expansion\nUnbuilt pipelines cap at medium: if a project’s status is proposed, shelved, cancelled, or under construction but not yet complete, high and very high do not apply — those grades are reserved for pipe that is built, or whose construction can be traced from satellite imagery.",
+    "Yes",
+    53,
+    "Yes",
+    51
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B111,'Gas pipelines'!$A$3:$DT$3,0))",
+    "RouteNotes",
+    "",
+    "Link to image of project's route (if accuracy=low/medium); OR notes on a route (e.g., if the endpoints are accurate but the rest of the route isn't, say so here)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B112,'Gas pipelines'!$A$3:$DT$3,0))",
+    "RouteCreator",
+    "",
+    "Initials of the person who made the route and uploaded it to our shared folder (CB = Claude Bot)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B113,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Route [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B114,'Gas pipelines'!$A$3:$DT$3,0))",
+    "OtherIDs",
+    "",
+    "Add IDs for the projects if they exist in ENTSOG and other databases. Mostly relevant for European pipelines, but can be added for others if researchers find it useful.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B115,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2Notes",
+    "",
+    "Any notes about H2 not covered by the columns above",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B116,'Gas pipelines'!$A$3:$DT$3,0))",
+    "CCSNotes",
+    "",
+    "Any notes about CCS (carbon capture and storage), including links or language found during the research process",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B117,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2PipelineType",
+    "",
+    "Dropdown: new; converted; new AND converted segments; unknown",
+    "",
+    "",
+    "Yes",
+    52
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B118,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2RepurposedKm",
+    "",
+    "Length in kilometers of the project made up of existing pipeline repurposed to carry hydrogen (see \"H2PipelineType\")",
+    "",
+    "",
+    "Yes",
+    53
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B119,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2NewBuildKm",
+    "",
+    "Length in kilometers of the project made up of newly built pipeline rather than repurposed existing pipeline (see \"H2PipelineType\")",
+    "",
+    "",
+    "Yes",
+    54
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B120,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2Repurposed%",
+    "",
+    "Percentage of the project's length that is repurposed existing pipeline rather than new build, i.e. H2RepurposedKm / (H2RepurposedKm + H2NewBuildKm)",
+    "",
+    "",
+    "Yes",
+    55
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B121,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2RepurposedKmOr% [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B122,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2%",
+    "",
+    "% of H2 in the pipeline (note if \"new\" or \"repurposed - converted\", it's 100%)",
+    "",
+    "",
+    "Yes",
+    56
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B123,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2ProposedYear",
+    "",
+    "Proposed year of H2 in pipeline.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B124,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2StartYear",
+    "",
+    "Projected or actual start year of H2 in pipeline.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B125,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2Cost",
+    "",
+    "Cost (number only)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B126,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2CostUnits",
+    "",
+    "Cost units (3-letter country currency)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B127,'Gas pipelines'!$A$3:$DT$3,0))",
+    "CostUSDPerKm",
+    "",
+    "Pipeline construction cost in USD per kilometer (where both values are available)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B128,'Gas pipelines'!$A$3:$DT$3,0))",
+    "CostEuroPerKm",
+    "",
+    "Pipeline construction cost in Euro per kilometer (where both values are available)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B129,'Gas pipelines'!$A$3:$DT$3,0))",
+    "AssociatedWithLNGExportOrImport",
+    "",
+    "export when a source ties this pipeline, segment, or expansion to LNG export: it delivers gas into an LNG export terminal, carries feedgas toward one (including upstream supply lines), or has an LNG exporter as a named shipper or reason for the project. import when the tie is only to an LNG import terminal. A line tied to both is export. Terminals outside the US, such as those in Mexico and Canada, count. Blank otherwise, never no. The terminal name goes in AssociatedLNGTerminal(s).",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B130,'Gas pipelines'!$A$3:$DT$3,0))",
+    "AssociatedLNGTerminal(s)",
+    "",
+    "LNG terminal name(s) that are associated with the pipeline",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B131,'Gas pipelines'!$A$3:$DT$3,0))",
+    "AssociatedLNG [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B132,'Gas pipelines'!$A$3:$DT$3,0))",
+    "AssociatedLNGNotes",
+    "",
+    "Plain-language notes on why the pipeline is tied to an LNG terminal: whether it delivers gas into the terminal or carries feedgas toward it, the terminal or terminals, the shippers or supply deal behind it, naming the source for each fact. Blank when AssociatedWithLNGExportOrImport and AssociatedLNGTerminal(s) are both blank.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B133,'Gas pipelines'!$A$3:$DT$3,0))",
+    "DraftPCI6List",
+    "",
+    "Whether the project appears on the EU's draft 6th PCI list (\"yes\"; \"maybe\" where inclusion is uncertain). Unlike PCI3–PCI5, which record final lists, this tracks a draft",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B134,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PCI6ProjectCode",
+    "",
+    "The project's identifier on the EU's draft 6th PCI list (e.g. \"HYD-N-1001\" or \"9.1.3\")",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B135,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PipelineDirectionality",
+    "",
+    "experimental column, but researchers are encouraged to fill this out (vast majority of gas pipelines are unidirectional, though some can flow in both directions); ideally the directionality corresponds to start and end locations\nDropdown: unidirectional; bidirectional; unknown",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B136,'Gas pipelines'!$A$3:$DT$3,0))",
+    "SciGridNames",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DV$2, MATCH(B137,'Gas pipelines'!$A$3:$DV$3,0))",
+    "DataCenter",
+    "",
+    "yes when a validated source names the pipeline and ties it to supplying data centers (a data center campus, its on-site power plant, or a named hyperscaler customer); blank otherwise",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DV$2, MATCH(B138,'Gas pipelines'!$A$3:$DV$3,0))",
+    "DataCenter [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DW$2, MATCH(B139,'Gas pipelines'!$A$3:$DW$3,0))",
+    "DataCenterNotes",
+    "",
+    "Plain-language notes on the related data center: the campus name, developer and tenant, location, size, the power plant between the pipeline and the campus, the gas supply deal, and the campus status, naming the source for each fact. Blank when DataCenter is blank.",
+    "",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "after": [
+   [
+    "GasOrderInSheet",
+    "VariableName",
+    "ShapefileFieldName",
+    "Definition",
+    "IncludeWithDataRelease",
+    "DataReleaseColumnOrder",
+    "IncludeWithEGTDataRelease",
+    "EGTDataReleaseColumnOrder"
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B2,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PrimaryNetwork",
+    "",
+    "The main pipeline network or system this pipeline belongs to (OPTIONAL). Use it for a larger network that reports costs or lengths that cannot be itemized by individual pipeline. Ideally matches the network's PipelineName, but not required. It is also a way to group pipelines on different wiki pages that are part of one network. This is used in Chinese networks in particular, given their complexity, but researchers can fill it out in other places, too.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B3,'Gas pipelines'!$A$3:$DT$3,0))",
+    "SecondaryNetworks",
+    "",
+    "Other networks this pipeline also belongs to, e.g., a pipeline that is part of both the Russian and Chinese networks. Fill in PrimaryNetwork first. Separate multiple networks with a comma and a space.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B4,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PipelineName",
+    "PipeName",
+    "Name of the pipeline (or pipeline system, when it has multiple pieces, phases, segments, or expansions)",
+    "Yes",
+    1,
+    "Yes",
+    1
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B5,'Gas pipelines'!$A$3:$DT$3,0))",
+    "SegmentName",
+    "SegName",
+    "Name of the pipeline segment (which can be a segment of a bigger pipeline system/network, or an expansion project)",
+    "Yes",
+    2,
+    "Yes",
+    2
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B6,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Wiki",
+    "Wiki",
+    "Link to project's GEM.wiki page",
+    "Yes",
+    3,
+    "Yes",
+    3
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B7,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ProjectID",
+    "ProjectID",
+    "A unique ID for each project (all the phases, segments, expansions, etc. belonging to the same overall pipeline do not necessarily share a ProjectID, but they should share the same PipelineName)",
+    "Yes",
+    4,
+    "Yes",
+    4
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B8,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Status",
+    "Status",
+    "Dropdown: proposed; construction; operating; shelved; cancelled; idle; mothballed; retired; N/A; mixed status\n\nIf there have been no development updates in the two years following the project's proposal, then the status is assumed to be \"Shelved\". If there have been no development updates in the 4 years following the project's proposal or longer, the status is assumed to be \"Cancelled\". If Shelved, Cancelled, or Retired, these are associated with ShelvedYear, CancelledYear, and StopYear",
+    "Yes",
+    5,
+    "Yes",
+    5
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B9,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Status [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B10,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Researcher",
+    "",
+    "Initials for the researcher who last updated a pipeline",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B11,'Gas pipelines'!$A$3:$DT$3,0))",
+    "LastUpdated",
+    "LastUpdate",
+    "Date this was last checked/updated (filled in by Researcher)",
+    "Yes",
+    6,
+    "Yes",
+    6
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B12,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Fuel",
+    "Fuel",
+    "Gas, Hydrogen, or Gas and Hydrogen (for projects that are billed as H2 pipelines but will first transport gas...)",
+    "Yes",
+    7,
+    "Yes",
+    7
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B13,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Fuel [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B14,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PreviousFuel",
+    "",
+    "What the pipeline carried before it was converted to its current fuel. Uses the same values as Fuel (including gas, for a gas pipeline converted to liquids). Fill it in only when the line itself has already been converted, not for a planned conversion. If the pipeline was converted more than once, list every earlier fuel, oldest first, separated by a semicolon, e.g., \"oil; NGL\".",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B15,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ConversionYear",
+    "",
+    "Year the pipeline started carrying its new fuel. Leave blank if no source gives the year. If the pipeline was converted more than once, list one year for each entry in PreviousFuel, in the same order, separated by a semicolon, e.g., \"2013; 2018\" means the first change was in 2013 and the second in 2018. Write \"unknown\" in the place of any year in a list that is not known.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B16,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Conversion [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B17,'Gas pipelines'!$A$3:$DT$3,0))",
+    "OtherEnglishNames",
+    "OtherEngNm",
+    "Alternate pipeline names in English, if applicable; if there are multiple, separate by a semicolon (;)",
+    "Yes",
+    8,
+    "Yes",
+    8
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B18,'Gas pipelines'!$A$3:$DT$3,0))",
+    "OtherLanguagePrimaryPipelineName",
+    "OtherName",
+    "Primary name in other relevant search language.",
+    "Yes",
+    9,
+    "Yes",
+    9
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B19,'Gas pipelines'!$A$3:$DT$3,0))",
+    "OtherLanguageSegmentName",
+    "OtherSegNm",
+    "Pipeline segment/expansion name in other relevant search languages.",
+    "Yes",
+    10,
+    "Yes",
+    10
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B20,'Gas pipelines'!$A$3:$DT$3,0))",
+    "OtherLanguageAlternativePipelineNames",
+    "",
+    "Additional, alternative pipeline names in a different language (multiple separated by semicolons [;]).",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B21,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PipelineType",
+    "",
+    "Dropdown: transmission; gathering; both transmission and gathering; distribution; both transmission and distribution. For INTERNAL GEM use right now.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B22,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PipelineType [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B23,'Gas pipelines'!$A$3:$DT$3,0))",
+    "CountriesOrAreas",
+    "Countries",
+    "Countries that the pipeline passes through, in order from beginning to end (where possible); note Hong Kong and Macao are recognized as sovereign states here",
+    "Yes",
+    11,
+    "Yes",
+    11
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B24,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ResearcherNotes",
+    "",
+    "Notes from researchers",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B25,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Background",
+    "",
+    "FOR 2024 UPDATE: IF YOU ARE NOT CREATING A WIKI PAGE, WRITE THE BACKGROUND SECTION HERE. INCLUDE THE RELEVANT REFERENCES, SEPARATED BY COMMAS, IN THE REFERENCES COLUMN TO THE RIGHT.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B26,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Background [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B27,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Owner",
+    "Owner",
+    "Auto-filled: immediate owner name(s), percent ownership if available; here \"owner\" means lowest level of ownership that we're able to find in our research.",
+    "Yes",
+    12,
+    "Yes",
+    12
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B28,'Gas pipelines'!$A$3:$DT$3,0))",
+    "OwnerEntityIDs",
+    "OwnerIDs",
+    "Owner company ID(s) within GEM's Global Energy Ownership Tracker, in the same order as the companies in Owner",
+    "Yes",
+    13,
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B29,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Parent",
+    "Parent",
+    "Parent company name(s), percent ownership if available; here \"parent\" means highest level of ownership that we're able to trace (e.g., parent companies or ultimate shareholders).",
+    "Yes",
+    14,
+    "Yes",
+    13
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B30,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ParentEntityIDs",
+    "ParentIDs",
+    "Parent company ID(s) within GEM's Global Energy Ownership Tracker, in the same order as the companies in Parent",
+    "Yes",
+    15,
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B31,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ProposalYear",
+    "PropYear",
+    "Year the project was first proposed",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B32,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ProposalMonth",
+    "",
+    "Month the project was first proposed",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B33,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Proposal [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B34,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ConstructionYear",
+    "ConstYear",
+    "Year construction began, or (if Status=\"Proposed\") expected to begin",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B35,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ConstructionMonth",
+    "",
+    "Month construction began",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B36,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Construction [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B37,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartYear1",
+    "StartYear1",
+    "First year operations initiated, or expected to initiate",
+    "Yes",
+    16,
+    "Yes",
+    14
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B38,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartMonth1",
+    "",
+    "Month the project started, associated with StartYear1",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B39,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartYear2",
+    "StartYear2",
+    "Year operations re-initiated, or are expected to re-initiate",
+    "Yes",
+    17,
+    "Yes",
+    15
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B40,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartYear2Month",
+    "",
+    "Month the project restarted, associated with StartYear2",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B41,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartYear3",
+    "StartYear3",
+    "Year operations re-initiated a second time, or are expected to re-initiate",
+    "Yes",
+    18,
+    "Yes",
+    16
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B42,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartYear3Month",
+    "",
+    "Month the project restarted, associated with StartYear3",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B43,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Start [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B44,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Delayed",
+    "",
+    "Yes, if the project has been delayed (i.e., the original StartYear1, 2, or 3 was increased)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B45,'Gas pipelines'!$A$3:$DT$3,0))",
+    "DelayType",
+    "DelayType",
+    "If Delayed=yes, DelayType is either inferred or confirmed. inferred is when there's no concrete evidence or announcement of the delay; confirmed is when there has been reporting or a statement by the pipeline owners.\nDropdown: inferred; confirmed",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B46,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Delay [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B47,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartYearEarliest",
+    "",
+    "Takes the earliest estart year among StartYear1, StartYear2, and StartYear3",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B48,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ShelvedYear",
+    "ShelvedYr",
+    "If Status=Shelved, the year this became true",
+    "Yes",
+    19,
+    "Yes",
+    17
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B49,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Shelved [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B50,'Gas pipelines'!$A$3:$DT$3,0))",
+    "CancelledYear",
+    "CancelYear",
+    "If Status=Cancelled, the year this became true",
+    "Yes",
+    20,
+    "Yes",
+    18
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B51,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Cancelled [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B52,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StopYear",
+    "StopYear",
+    "Year operations ended (if Status=\"Mothballed\", Status=\"Idle\", or Status=\"Retired\") or the year the project was cancelled (if Status=\"Cancelled\").",
+    "Yes",
+    21,
+    "Yes",
+    19
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B53,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Stop [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B54,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ShelvedCancelledType",
+    "",
+    "If Status=shelved or Status=cancelled, how was this determined? If it's based on GEM's 2- or 4-year rule, then ShelvedCancelledType=inferred; if it was officially reported in the news or in an owner press release, then ShelvedCancelledType=confirmed.\nDropdown: inferred; confirmed",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B55,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Capacity",
+    "Capacity",
+    "Maximum potential capacity",
+    "Yes",
+    22,
+    "Yes",
+    20
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B56,'Gas pipelines'!$A$3:$DT$3,0))",
+    "CapacityUnits",
+    "CapUnits",
+    "Units that \"Capacity\" is reported in (bpd, bcm/year, mtpa, MMcf/d, or TJ/d)",
+    "Yes",
+    23,
+    "Yes",
+    21
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B57,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Capacity [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B58,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Pressure",
+    "",
+    "Pressure the pipeline operates at, reported in the units given in \"PressureUnits\"",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B59,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PressureUnits",
+    "",
+    "Units that \"Pressure\" is reported in (MPa, bar, kgf/cm², psig, etc.)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B60,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Pressure [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B61,'Gas pipelines'!$A$3:$DT$3,0))",
+    "CapacityBcm/y",
+    "CapBcmY",
+    "Capacity converted to billion cubic meters (bcm) per year",
+    "Yes",
+    24,
+    "Yes",
+    22
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B62,'Gas pipelines'!$A$3:$DT$3,0))",
+    "CapacityBOEd",
+    "CapBOEd",
+    "Capacity converted to barrels of oil equivalent (BOE) per day",
+    "Yes",
+    25,
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B63,'Gas pipelines'!$A$3:$DT$3,0))",
+    "LengthKnown",
+    "LenKnown",
+    "Publicly available length (without units)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B64,'Gas pipelines'!$A$3:$DT$3,0))",
+    "LengthKnownUnits",
+    "LenKnownUn",
+    "Publicly available length units (mi or km)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B65,'Gas pipelines'!$A$3:$DT$3,0))",
+    "LengthDoubleCounting",
+    "",
+    "Experimental column",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B66,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Length [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B67,'Gas pipelines'!$A$3:$DT$3,0))",
+    "LengthKnownKm",
+    "LenKnownKm",
+    "Publicly available length, converted to km",
+    "Yes",
+    26,
+    "Yes",
+    23
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B68,'Gas pipelines'!$A$3:$DT$3,0))",
+    "LengthEstimateKm",
+    "LenEstKm",
+    "Estimated length in km, calculated using route coordinates with Geopandas Python package and taken from \"Length Estimates by Pipeline\" tab)",
+    "Yes",
+    27,
+    "Yes",
+    24
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B69,'Gas pipelines'!$A$3:$DT$3,0))",
+    "LengthMergedKm",
+    "LenMergKm",
+    "Merge between LengthKnownKm and LengthEstimateKm (LengthKnownKm is prioritized when available; otherwise LengthEstimateKm is used).",
+    "Yes",
+    28,
+    "Yes",
+    25
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B70,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Diameter",
+    "Diameter",
+    "Pipeline's diameter (without units); when multiple values are reported, they are separated by a comma",
+    "Yes",
+    29,
+    "Yes",
+    26
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B71,'Gas pipelines'!$A$3:$DT$3,0))",
+    "DiameterUnits",
+    "DiamUnits",
+    "Pipeline's diameter units. Dropdown: in; mm",
+    "Yes",
+    30,
+    "Yes",
+    27
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B72,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Diameter [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B73,'Gas pipelines'!$A$3:$DT$3,0))",
+    "DiameterInMm",
+    "",
+    "Pipeline's diameter converted to mm",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B74,'Gas pipelines'!$A$3:$DT$3,0))",
+    "FuelSource",
+    "FuelSource",
+    "Name of oil or gas field, or pipeline, the fuel is sourced from",
+    "Yes",
+    31,
+    "Yes",
+    28
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B75,'Gas pipelines'!$A$3:$DT$3,0))",
+    "FuelSource [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B76,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartLocation",
+    "StartLoc",
+    "Town, city, or village the pipeline starts in",
+    "Yes",
+    32,
+    "Yes",
+    29
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B77,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartPrefecture/District",
+    "StartDist",
+    "Prefecture or district the pipeline starts in",
+    "Yes",
+    33,
+    "Yes",
+    30
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B78,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartState/Province",
+    "StartState",
+    "State or province pipeline starts in",
+    "Yes",
+    34,
+    "Yes",
+    31
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B79,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartCountryOrArea",
+    "StartCntry",
+    "Country the pipeline starts in",
+    "Yes",
+    35,
+    "Yes",
+    32
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B80,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartRegion",
+    "StartReg",
+    "Pipeline's start region. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+    "Yes",
+    36,
+    "Yes",
+    33
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B81,'Gas pipelines'!$A$3:$DT$3,0))",
+    "StartSubRegion",
+    "StartSubRg",
+    "Pipeline's start subregion. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+    "Yes",
+    37,
+    "Yes",
+    34
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B82,'Gas pipelines'!$A$3:$DT$3,0))",
+    "EndLocation",
+    "EndLoc",
+    "Town, city, or village the pipeline ends in",
+    "Yes",
+    38,
+    "Yes",
+    35
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B83,'Gas pipelines'!$A$3:$DT$3,0))",
+    "EndPrefecture/District",
+    "EndDist",
+    "Prefecture or district the pipeline ends in",
+    "Yes",
+    39,
+    "Yes",
+    36
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B84,'Gas pipelines'!$A$3:$DT$3,0))",
+    "EndState/Province",
+    "EndState",
+    "State or province the pipeline ends in",
+    "Yes",
+    40,
+    "Yes",
+    37
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B85,'Gas pipelines'!$A$3:$DT$3,0))",
+    "EndCountryOrArea",
+    "EndCntry",
+    "Country the pipeline ends in",
+    "Yes",
+    41,
+    "Yes",
+    38
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B86,'Gas pipelines'!$A$3:$DT$3,0))",
+    "EndRegion",
+    "EndRegion",
+    "Pipeline's end region. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+    "Yes",
+    42,
+    "Yes",
+    39
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B87,'Gas pipelines'!$A$3:$DT$3,0))",
+    "EndSubRegion",
+    "EndSubRg",
+    "Pipeline's end subregion. Regions and subregions are as defined by the United Nations Statistics Division, in their M49 specification.",
+    "Yes",
+    43,
+    "Yes",
+    40
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B88,'Gas pipelines'!$A$3:$DT$3,0))",
+    "NumberOfCountries",
+    "",
+    "The number of countries a pipeline passes through (counts the number of entries in the Countries column)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B89,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Location [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B90,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ProjectLevelCost",
+    "ProjCost",
+    "Cost of the project (either estimated or actual)",
+    "Yes",
+    44,
+    "Yes",
+    41
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B91,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ProjectLevelCostUnits",
+    "ProjCostUn",
+    "Cost units/currency 3-letter code name (USD, EUR, etc.)",
+    "Yes",
+    45,
+    "Yes",
+    42
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B92,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ProjectLevelCost [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B93,'Gas pipelines'!$A$3:$DT$3,0))",
+    "SegmentCost",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B94,'Gas pipelines'!$A$3:$DT$3,0))",
+    "SegmentCostUnits",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B95,'Gas pipelines'!$A$3:$DT$3,0))",
+    "SegmentCostYear",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B96,'Gas pipelines'!$A$3:$DT$3,0))",
+    "SegmentCost [ref]",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B97,'Gas pipelines'!$A$3:$DT$3,0))",
+    "CostUSD",
+    "CostUSD",
+    "Cost of construction converted to USD",
+    "Yes",
+    46,
+    "Yes",
+    43
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B98,'Gas pipelines'!$A$3:$DT$3,0))",
+    "CostEuro",
+    "CostEuro",
+    "Cost of construction converted to Euro",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B99,'Gas pipelines'!$A$3:$DT$3,0))",
+    "FIDStatus",
+    "FIDStatus",
+    "Has the project received its Final Investment Decision (FID) yet? (if Status=\"Proposed\" then option: \"Pre-FID\"/\"FID\", if Status is anything other than \"Proposed\", then leave blank)",
+    "Yes",
+    47,
+    "Yes",
+    44
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B100,'Gas pipelines'!$A$3:$DT$3,0))",
+    "FIDYear",
+    "FIDYear",
+    "If Pre-FID status, then enter the year FID is expected; if FID already made, then enter year of decision.",
+    "Yes",
+    48,
+    "Yes",
+    45
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B101,'Gas pipelines'!$A$3:$DT$3,0))",
+    "FID [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B102,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Opposition",
+    "",
+    "Any evidence of opposition (such as lawsuits, protests, regulatory challenges) to this specific project? (Yes/No)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B103,'Gas pipelines'!$A$3:$DT$3,0))",
+    "ESJNotes",
+    "",
+    "Experimental column: notes or URLs for any environmental or social justice reporting on the impacts of this infrastructure",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B104,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PCI3",
+    "PCI3",
+    "\"yes\" if project is on the EU's 3rd PCI list",
+    "Yes",
+    49,
+    "Yes",
+    46
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B105,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PCI4",
+    "PCI4",
+    "\"yes\" if project is on the EU's 4th PCI list",
+    "Yes",
+    50,
+    "Yes",
+    47
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B106,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PCI5",
+    "PCI5",
+    "\"yes\" if project is on the EU's 5th PCI list",
+    "Yes",
+    51,
+    "Yes",
+    48
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B107,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PCI345ID",
+    "",
+    "Associated PCI number on the PCI list the project was most recently on among PCI3, PCI4, PCI5. Note the PCI6ID is tracked separately.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B108,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PCI6",
+    "PCI6",
+    "\"yes\" if project is on the EU's 6th PCI list",
+    "Yes",
+    52,
+    "Yes",
+    49
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B109,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PCI6ID",
+    "",
+    "The PCI6 list project ID",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B110,'Gas pipelines'!$A$3:$DT$3,0))",
+    "DraftPCI7",
+    "",
+    "On the draft PCI7 list",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B111,'Gas pipelines'!$A$3:$DT$3,0))",
+    "EuropeTracker",
+    "",
+    "\"yes\" if the project is included in the GEM European Gas Tracker.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B112,'Gas pipelines'!$A$3:$DT$3,0))",
+    "RouteType",
+    "RouteType",
+    "Type of route (whether it's mapped, unmapped but could be, etc.).\nDropdown: Mapped route (at any accuracy); Not mapped (but could be — route or endpoints are known); Capacity expansion only; Bidirectionality upgrade only; Unavailable (cannot find route); Included in other ProjectID; N/A; NETWORK ROUTE\nIf \"Included in other ProjectID\", this row's route is included in another project in the tracker, and the length of it is not included in overall totals.",
+    "Yes",
+    54,
+    "Yes",
+    50
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B113,'Gas pipelines'!$A$3:$DT$3,0))",
+    "RouteAccuracy",
+    "RouteAcc",
+    "very low (straight line/schematic): route is a straight line or schematic — a basic point A to point B connection, not an actual alignment\nlow: route follows the general path of the actual alignment, but is only coarsely or partially traced\nmedium: route is not a straight line, but hasn't been traced\nhigh: route has been digitally traced in GIS software or the shapefile has been obtained from a reliable source\nvery high (within meters): route has been traced to within meters of the actual alignment\nno route: we don't have a route for it, either because it's unavailable/unknown or is a capacity/directionality expansion\nUnbuilt pipelines cap at medium: if a project’s status is proposed, shelved, cancelled, or under construction but not yet complete, high and very high do not apply — those grades are reserved for pipe that is built, or whose construction can be traced from satellite imagery.",
+    "Yes",
+    53,
+    "Yes",
+    51
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B114,'Gas pipelines'!$A$3:$DT$3,0))",
+    "RouteNotes",
+    "",
+    "Link to image of project's route (if accuracy=low/medium); OR notes on a route (e.g., if the endpoints are accurate but the rest of the route isn't, say so here)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B115,'Gas pipelines'!$A$3:$DT$3,0))",
+    "RouteCreator",
+    "",
+    "Initials of the person who made the route and uploaded it to our shared folder (CB = Claude Bot)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B116,'Gas pipelines'!$A$3:$DT$3,0))",
+    "Route [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here. ",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B117,'Gas pipelines'!$A$3:$DT$3,0))",
+    "OtherIDs",
+    "",
+    "Add IDs for the projects if they exist in ENTSOG and other databases. Mostly relevant for European pipelines, but can be added for others if researchers find it useful.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B118,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2Notes",
+    "",
+    "Any notes about H2 not covered by the columns above",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B119,'Gas pipelines'!$A$3:$DT$3,0))",
+    "CCSNotes",
+    "",
+    "Any notes about CCS (carbon capture and storage), including links or language found during the research process",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B120,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2PipelineType",
+    "",
+    "Dropdown: new; converted; new AND converted segments; unknown",
+    "",
+    "",
+    "Yes",
+    52
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B121,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2RepurposedKm",
+    "",
+    "Length in kilometers of the project made up of existing pipeline repurposed to carry hydrogen (see \"H2PipelineType\")",
+    "",
+    "",
+    "Yes",
+    53
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B122,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2NewBuildKm",
+    "",
+    "Length in kilometers of the project made up of newly built pipeline rather than repurposed existing pipeline (see \"H2PipelineType\")",
+    "",
+    "",
+    "Yes",
+    54
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B123,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2Repurposed%",
+    "",
+    "Percentage of the project's length that is repurposed existing pipeline rather than new build, i.e. H2RepurposedKm / (H2RepurposedKm + H2NewBuildKm)",
+    "",
+    "",
+    "Yes",
+    55
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B124,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2RepurposedKmOr% [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B125,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2%",
+    "",
+    "% of H2 in the pipeline (note if \"new\" or \"repurposed - converted\", it's 100%)",
+    "",
+    "",
+    "Yes",
+    56
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B126,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2ProposedYear",
+    "",
+    "Proposed year of H2 in pipeline.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B127,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2StartYear",
+    "",
+    "Projected or actual start year of H2 in pipeline.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B128,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2Cost",
+    "",
+    "Cost (number only)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B129,'Gas pipelines'!$A$3:$DT$3,0))",
+    "H2CostUnits",
+    "",
+    "Cost units (3-letter country currency)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B130,'Gas pipelines'!$A$3:$DT$3,0))",
+    "CostUSDPerKm",
+    "",
+    "Pipeline construction cost in USD per kilometer (where both values are available)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B131,'Gas pipelines'!$A$3:$DT$3,0))",
+    "CostEuroPerKm",
+    "",
+    "Pipeline construction cost in Euro per kilometer (where both values are available)",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B132,'Gas pipelines'!$A$3:$DT$3,0))",
+    "AssociatedWithLNGExportOrImport",
+    "",
+    "export when a source ties this pipeline, segment, or expansion to LNG export: it delivers gas into an LNG export terminal, carries feedgas toward one (including upstream supply lines), or has an LNG exporter as a named shipper or reason for the project. import when the tie is only to an LNG import terminal. A line tied to both is export. Terminals outside the US, such as those in Mexico and Canada, count. Blank otherwise, never no. The terminal name goes in AssociatedLNGTerminal(s).",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B133,'Gas pipelines'!$A$3:$DT$3,0))",
+    "AssociatedLNGTerminal(s)",
+    "",
+    "LNG terminal name(s) that are associated with the pipeline",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B134,'Gas pipelines'!$A$3:$DT$3,0))",
+    "AssociatedLNG [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B135,'Gas pipelines'!$A$3:$DT$3,0))",
+    "AssociatedLNGNotes",
+    "",
+    "Plain-language notes on why the pipeline is tied to an LNG terminal: whether it delivers gas into the terminal or carries feedgas toward it, the terminal or terminals, the shippers or supply deal behind it, naming the source for each fact. Blank when AssociatedWithLNGExportOrImport and AssociatedLNGTerminal(s) are both blank.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B136,'Gas pipelines'!$A$3:$DT$3,0))",
+    "DraftPCI6List",
+    "",
+    "Whether the project appears on the EU's draft 6th PCI list (\"yes\"; \"maybe\" where inclusion is uncertain). Unlike PCI3–PCI5, which record final lists, this tracks a draft",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B137,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PCI6ProjectCode",
+    "",
+    "The project's identifier on the EU's draft 6th PCI list (e.g. \"HYD-N-1001\" or \"9.1.3\")",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B138,'Gas pipelines'!$A$3:$DT$3,0))",
+    "PipelineDirectionality",
+    "",
+    "experimental column, but researchers are encouraged to fill this out (vast majority of gas pipelines are unidirectional, though some can flow in both directions); ideally the directionality corresponds to start and end locations\nDropdown: unidirectional; bidirectional; unknown",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DT$2, MATCH(B139,'Gas pipelines'!$A$3:$DT$3,0))",
+    "SciGridNames",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DV$2, MATCH(B140,'Gas pipelines'!$A$3:$DV$3,0))",
+    "DataCenter",
+    "",
+    "yes when a validated source names the pipeline and ties it to supplying data centers (a data center campus, its on-site power plant, or a named hyperscaler customer); blank otherwise",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DV$2, MATCH(B141,'Gas pipelines'!$A$3:$DV$3,0))",
+    "DataCenter [ref]",
+    "",
+    "Separate multiple URLs by a comma and a space (\"URL1, URL2, URL3, ...\"). If it's a government report or other document that you've downloaded as a PDF, please upload it into the Web Archive and copy/paste its uploaded URL here.",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "=INDEX('Gas pipelines'!$A$2:$DW$2, MATCH(B142,'Gas pipelines'!$A$3:$DW$3,0))",
+    "DataCenterNotes",
+    "",
+    "Plain-language notes on the related data center: the campus name, developer and tenant, location, size, the power plant between the pipeline and the campus, the gas supply deal, and the campus status, naming the source for each fact. Blank when DataCenter is blank.",
+    "",
+    "",
+    "",
+    ""
+   ]
+  ]
+ }
+}

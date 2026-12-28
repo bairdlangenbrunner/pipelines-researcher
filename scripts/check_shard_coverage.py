@@ -186,6 +186,26 @@ OIL_FUEL_VALUES = {"oil", "NGL", "oil products (only)", "LPG", "oil, NGL", "NGL,
                    "petrochemicals - pyrolysis gasoline"}
 
 
+def conversion_problems(previous_fuel, conversion_year) -> list[str]:
+    """What is wrong with a PreviousFuel / ConversionYear pair (both tabs, added 2026-12-27).
+
+    One conversion is a single value (`oil`, `2013`, or a blank year when no source dates it). Several are
+    `; ` lists, oldest first, paired by position, with `unknown` holding the place of an undated year.
+    A line can come from the other tracker, so either tab's Fuel words are allowed."""
+    fuels = [x for x in str(previous_fuel or "").split("; ") if x.strip()]
+    years = [x for x in str(conversion_year or "").split("; ") if x.strip()]
+    why = [f"`PreviousFuel` = {f!r} is not a Fuel value of either tab" for f in fuels
+           if f not in GAS_FUEL_VALUES | OIL_FUEL_VALUES]
+    why += [f"`ConversionYear` = {y!r} is not a year" for y in years
+            if not re.fullmatch(r"(1[89]|20)\d\d", y) and not (y == "unknown" and len(fuels) > 1)]
+    if years and not fuels:
+        why.append("`ConversionYear` without `PreviousFuel`")
+    elif len(fuels) != len(years) and (len(fuels) > 1 or years):
+        why.append(f"{len(fuels)} previous fuels but {len(years)} conversion years "
+                   "(pair them by position, `unknown` for an undated one)")
+    return why
+
+
 def _fuel_values(sheet) -> tuple[set, str]:
     """(allowed Fuel words, tab label) for the tracker the sheet snapshot belongs to."""
     if sheet is not None and "CapacityBcm/y" not in sheet.columns and "StartLocation [ref]" in sheet.columns:
@@ -321,6 +341,11 @@ def check(units: list[dict], fills: list[dict], sheet=None, pid: str = ""
                 why.append(f"`Fuel` = {vals_['Fuel']!r} — the {fuel_tab} tab takes only "
                            + ", ".join(sorted(fuel_ok))
                            + (" (a plain gas pipeline is `gas`)" if fuel_tab == "gas" else ""))
+        if "PreviousFuel" in vals_ or "ConversionYear" in vals_:
+            conv = [vals_[c] if c in vals_ else
+                    (sheet_value(sheet, pid, f.get("sheet_row"), c) if sheet is not None else "")
+                    for c in ("PreviousFuel", "ConversionYear")]
+            why += conversion_problems(*conv)
         # `PipelineType` takes transmission / gathering / distribution or a combination of two (Baird
         # 2026-10-14): never lateral, expansion, interstate, intrastate (EIA's labels) or free text.
         if "PipelineType" in vals_ and str(vals_["PipelineType"]).strip() \

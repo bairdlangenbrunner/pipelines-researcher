@@ -12,8 +12,8 @@ engine in `../gem-db-ops` (`goit/pull.py`, `ggit/pull.py`).
 
 | Tab | Commodity | GID | Cols | Rows (approx) | Header row |
 |---|---|---|---|---|---|
-| GOIT (oil/NGL tracker) | crude oil + NGL | `456134080` | 110 | ~2,200 | index 2 |
-| GGIT (gas tracker) | gas | `1020144097` | ~140 | ~4,270 | index 2 |
+| GOIT (`Liquid pipelines`, called `Oil/NGL pipelines` until 2026-12-27) | crude oil, refined products, NGL, petrochemicals | `456134080` | 115 | ~2,200 | index 2 |
+| GGIT (`Gas pipelines`) | gas | `1020144097` | 127 | ~4,270 | index 2 |
 | Pipeline operators/owners | oil **and** gas | `1489950650` | 44 | ~6,466 | **index 1** |
 
 - The two **tracker** tabs: **header at CSV row index 2** (rows 0–1 are metadata);
@@ -69,7 +69,7 @@ tracker tabs; one tab covers both oil and gas). The tracker tabs carry the `Owne
 - **`Owner<N>%` cells are fractions under a percent format (`0.75`), never the text `"75.00%"`, and every tracker `*Month` cell is the integer 1-12, never a month name (Baird 2026-10-08).** Text in either is invisible to `Percentage Verification`, `AggregateOwners` and the date formulas. `review_app/push.py` coerces on write; `scripts/fix_text_numbers.py` repairs.
 - **Columns A–E are FORMULAS, not data** — `PipelineNetworkContainer`, `PipelineName`,
   `SegmentName`, `Countries`, `Wiki` are each an `iferror(xlookup(F<row>, 'Gas pipelines'!F:F,
-  …), xlookup(F<row>, 'Oil/NGL pipelines'!F:F, …))` keyed on `ProjectID` in column **F**, so
+  …), xlookup(F<row>, 'Liquid pipelines'!F:F, …))` keyed on `ProjectID` in column **F**, so
   they mirror whatever the tracker tabs hold. A CSV pull renders them as values and hides
   this. **Never write A–E** — fix the tracker-tab cell and the mirror follows. (Caught
   2026-08-05 by the FORMULA pre-read gate during the Wayback `/save/` repair, which found
@@ -159,7 +159,7 @@ Save Page Now instruction endpoint `web.archive.org/save/<url>` — see the Wayb
 
 Identity: `ProjectID`, `PipelineName`, `SegmentName`, `PipelineNetworkGrouping`,
 `OtherEnglishNames`, `Wiki`, `Researcher`, `LastUpdated`.
-Classification: `Fuel`, `PipelineType`, `CountriesOrAreas`, `Status`, `Disrupted`.
+Classification: `Fuel`, `PipelineType`, `CountriesOrAreas`, `Status`, `Disrupted`. A converted line also has `PreviousFuel`, `ConversionYear`, and `Conversion [ref]` (both tabs, after `Fuel [ref]` on gas and `Grade [ref]` on liquids, added 2026-12-27); the rule for one row or two is in `docs/liquids/README.md`.
 Physical: `Diameter`, `LengthKnown`, `Capacity`, `Pressure` (+ units + `[ref]` each). `Pressure`, `PressureUnits` and `Pressure [ref]` were inserted on the Oil/NGL tab 2026-12-11 (columns BE to BG, after `Capacity [ref]`), matching the Gas tab; the US oil sweep fills them where a source states a maximum operating pressure.
 Endpoints: `StartLocation` / `StartState/Province` / `StartCountryOrArea`,
 `EndLocation` / `EndState/Province` / `EndCountryOrArea` (+ `[ref]`).

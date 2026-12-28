@@ -200,7 +200,7 @@ Verified against the repo on 2026-09-30 (survey over all 142 staging dirs).
 10. **The sheet writer pattern** is `scripts/apply_route_candidates.py`: `gws sheets spreadsheets
     values batchGet --params valueRenderOption=FORMULA` under `gws-gem`, `values batchUpdate`
     RAW under `gws-gem-write`, column letters from the fresh CSV header, plan JSON + backup CSVs
-    in `notes/sheet-write-<date>-<scope>-*.csv`. Tabs: `Gas pipelines`, `Oil/NGL pipelines`,
+    in `notes/sheet-write-<date>-<scope>-*.csv`. Tabs: `Gas pipelines`, `Liquid pipelines`,
     `Pipeline operators/owners`.
 
 ### Architecture

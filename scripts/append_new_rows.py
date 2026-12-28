@@ -67,11 +67,11 @@ AGENT = "CB"
 NUM = re.compile(r"^-?\d+(\.\d+)?$")
 NAME_COL = re.compile(r"Owner\d+|Operator")
 TEXT_COLS = {"Diameter"}   # stored as text on the sheet: DiameterInMm runs regexmatch() over it (multi-value "24, 36"), a number errors to "--"
-TRACKER = {"gas": ("Gas pipelines", 1020144097, 3), "oil": ("Oil/NGL pipelines", 456134080, 3)}   # title, sheetId, header row (1-based)
+TRACKER = {"gas": ("Gas pipelines", 1020144097, 3), "oil": ("Liquid pipelines", 456134080, 3)}   # title, sheetId, header row (1-based)
 OO_TITLE, OO_SHEET_ID, OO_HEADER_ROW = "Pipeline operators/owners", 1489950650, 2
-LAST_COL = {"Gas pipelines": 132, "Oil/NGL pipelines": 107, OO_TITLE: 44}   # floor; tail_state reads the live grid width
+LAST_COL = {"Gas pipelines": 132, "Liquid pipelines": 107, OO_TITLE: 44}   # floor; tail_state reads the live grid width
 # tabs whose ProjectID column must not already hold a planned ID (title -> header row to search)
-PID_TABS = ["Gas pipelines", "Oil/NGL pipelines", "Hydrogen pipelines", OO_TITLE,
+PID_TABS = ["Gas pipelines", "Liquid pipelines", "Hydrogen pipelines", OO_TITLE,
             "Removed oil/NGL/gas pipelines", "Removed Chinese pipelines", "Removed hydrogen pipelines",
             "Copy of Gas pipelines", "Removed operators/owners (from removed pipelines)",
             "Pipeline operators/owners - HYDROGEN ONLY"]
@@ -411,7 +411,7 @@ def build_plan(dirs, commodity):
     # ProjectIDs
     print("reading ProjectID columns on", len(PID_TABS), "tabs ...")
     pids_by_tab = {t: tab_pids(t) for t in PID_TABS}
-    tracker_max = max(pid_num(p) for t in ("Gas pipelines", "Oil/NGL pipelines") for p in pids_by_tab[t])
+    tracker_max = max(pid_num(p) for t in ("Gas pipelines", "Liquid pipelines") for p in pids_by_tab[t])
     n_new = len(cands) - len(buf)
     if n_new < 0:
         sys.exit(f"ABORT fewer candidates ({len(cands)}) than buffer rows ({len(buf)}); this script fills buffers only when every one is used")

@@ -81,7 +81,8 @@ _UNIT_SUFFIXES = ("Units",)
 # A shared [ref] whose stripped name matches neither of its value columns: the ref -> the column its
 # cluster starts at. `AssociatedLNG [ref]` (gas, added 2026-11-17) sources BOTH the yes/blank flag and
 # the terminal names; a prefix match alone would start at AssociatedLNGTerminal(s) and drop the flag.
-CLUSTER_START = {"AssociatedLNG [ref]": "AssociatedWithLNGExportOrImport"}
+# `Conversion [ref]` (both tabs, added 2026-12-27) sources PreviousFuel AND ConversionYear the same way.
+CLUSTER_START = {"AssociatedLNG [ref]": "AssociatedWithLNGExportOrImport", "Conversion [ref]": "PreviousFuel"}
 # value columns a shared [ref] makes ref-bearing, though no same-named `<col> [ref]` exists
 _SHARED_REF_VALUES = {"AssociatedLNG [ref]": ("AssociatedWithLNGExportOrImport", "AssociatedLNGTerminal(s)")}
 

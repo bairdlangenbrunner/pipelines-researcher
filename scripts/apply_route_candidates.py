@@ -86,7 +86,7 @@ from clean_notes import split_note  # noqa: E402
 REPO = Path(__file__).resolve().parents[1]
 ROUTES_REPO = REPO.parent / "GOIT-GGIT-pipeline-routes"
 SHEET_ID = "1foPLE6K-uqFlaYgLPAUxzeXfDO5wOOqE7tibNHeqTek"
-TABS = {"gas": "Gas pipelines", "oil": "Oil/NGL pipelines"}
+TABS = {"gas": "Gas pipelines", "oil": "Liquid pipelines"}
 ROUTE_DIRS = {"gas": "gas-pipelines", "oil": "liquid-pipelines"}
 VOCAB = {"high", "medium", "low", "very low (straight line/schematic)",
          "very high (within meters)"}

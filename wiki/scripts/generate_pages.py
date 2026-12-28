@@ -242,11 +242,26 @@ def order(rows):
 
 # ---------- sections ----------
 
+LIQUID_WORDS = {"oil": "crude oil", "oil products": "refined products", "ngl": "natural gas liquids (NGL)",
+                "lpg": "liquefied petroleum gas (LPG)", "co2": "carbon dioxide", "petrochemicals": "petrochemical"}
+LIQUID_ORDER = ["crude oil", "condensate", "refined products", "naphtha", "natural gas liquids (NGL)", "liquefied petroleum gas (LPG)"]
+
+
 def fuel_phrase(rows, tracker):
     vals = sorted({(r["Fuel"] or "").strip().lower() for r in rows if r["Fuel"]})
     if tracker == "gas":
         return "gas and hydrogen" if any("hydrogen" in v for v in vals) else "gas"
-    return "crude oil"  # oil mapping not needed for the gas samples
+    # liquids: name what the rows carry, in tracker order of importance; blank Fuel stays "crude oil"
+    words = []
+    for r in rows:
+        for part in re.split(r"[,/;]", (r["Fuel"] or "").lower()):
+            part = re.sub(r"\s*\(only\)\s*", "", part).strip()
+            w = LIQUID_WORDS.get(part) or part.removeprefix("petrochemicals - ")
+            if w and w not in words:
+                words.append(w)
+    if not words:
+        return "crude oil"
+    return join_list(sorted(words, key=lambda w: LIQUID_ORDER.index(w) if w in LIQUID_ORDER else 99))
 
 
 def location_phrase(rows):
@@ -2790,7 +2805,12 @@ def main():
                 name = asked
                 continue
         if not a.live_dir:
-            live = GW.page_text(s, name) or ""
+            try:
+                live = GW.page_text(s, name) or ""
+            except GW.WikiError as e:
+                if "page not found" not in str(e):
+                    raise
+                live = ""  # a new page: nothing live to keep
             text, pg = build(name, rows, owners, live, a.tracker)
         if name != asked:
             pg.log.append(f"the Wiki cell names '{asked}', a redirect; built and saved at its current title '{name}' (the sheet's Wiki cell needs the new title)")

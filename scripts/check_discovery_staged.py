@@ -14,11 +14,13 @@ from urllib.parse import urlparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from url_verifier import BLOCKLIST_HOSTS, GEM_HOSTS  # noqa: E402
+from check_shard_coverage import conversion_problems  # noqa: E402
 from merge_qc import bad_cost_units  # noqa: E402
 
 TO_KM = {"km": 1.0, "mi": 1.609344, "miles": 1.609344, "mile": 1.609344, "m": 0.001}
 VALUE_REF = {"Capacity": ("Capacity [ref]",), "LengthKnown": ("Length [ref]", "LengthKnown [ref]"),
-             "Diameter": ("Diameter [ref]",), "DataCenter": ("DataCenter [ref]",)}  # the sheet column is Length [ref]; the builder maps LengthKnown [ref] onto it
+             "Diameter": ("Diameter [ref]",), "DataCenter": ("DataCenter [ref]",),
+             "PreviousFuel": ("Conversion [ref]",)}  # the sheet column is Length [ref]; the builder maps LengthKnown [ref] onto it
 
 
 def owner_style(name):
@@ -104,6 +106,7 @@ def check(cand, min_km):
         why.append(f"DataCenter {v.get('DataCenter')!r} takes only yes or blank")
     if str(v.get("DataCenterNotes") or "").strip() and str(v.get("DataCenter", "")).strip() != "yes":
         why.append("DataCenterNotes needs DataCenter = yes")
+    why += conversion_problems(v.get("PreviousFuel"), v.get("ConversionYear"))
     for c, rc in VALUE_REF.items():
         if v.get(c) not in (None, "") and not any(refs.get(k) for k in rc):
             why.append(f"{c} has no {rc[0]}")

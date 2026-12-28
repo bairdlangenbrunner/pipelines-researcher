@@ -34,7 +34,7 @@ set -euo pipefail
 
 # Tab titles/GIDs now live in gem-db-ops/gem_sheets.py's TABS registry; these are
 # retained as documentation of which tabs this script covers.
-#   Oil/NGL pipelines          gid 456134080   -> gem-db-ops/goit/pull.py
+#   Liquid pipelines          gid 456134080   -> gem-db-ops/goit/pull.py
 #   Gas pipelines              gid 1020144097  -> gem-db-ops/ggit/pull.py
 #   Pipeline operators/owners  gid 1489950650  -> --with-owners
 

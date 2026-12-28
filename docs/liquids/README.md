@@ -14,6 +14,14 @@ A meeting with an energy-systems modeling group (open-source model, in the famil
 - Pressure means maximum operating pressure. Keep the source's own units (psig, psi, MPa, bar).
 - Refined products lines (gasoline, diesel, jet) are `oil products` in `Fuel`. CO2 and naphtha-only lines are out of the US update.
 
+## Converted pipelines (2026-12-27)
+
+- **The line already changed product and stayed on the liquids tab** (crude to refined products, crude to NGL): keep one row. `Fuel` is what it carries now, `PreviousFuel` what it carried before, `ConversionYear` the year service with the new product started, and `Conversion [ref]` the source. Capacity, name, status, and dates describe the line today; the old capacity goes in the notes and the old name in `OtherEnglishNames`.
+- **The conversion crossed between gas and liquids:** a row in each tracker. The old row is retired in the conversion year, the new row carries `PreviousFuel` and `ConversionYear`, and the notes on each name the other.
+- **The conversion is planned, was cancelled, or covers only part of the line:** a row of its own, and the existing row keeps describing what is in service. The new columns stay blank until the conversion happens.
+- **A new line built partly from converted pipe** gets the columns only when at least half its length was converted. Otherwise the reused part goes in the notes.
+- **More than one conversion:** `; ` lists, oldest first, paired by position (`oil; NGL` with `2013; 2018`), `unknown` for an undated one. A reversal, an expansion, or a change of grade is not a conversion.
+
 ## Source leads to verify in the pilot
 
 - PHMSA hazardous-liquid annual data (mileage by commodity and install decade; local operator list in `data/`)

@@ -65,6 +65,10 @@ FILL_PAIRS_DEFAULT = ("Length", "Capacity", "Diameter", "Start", "Construction",
                       "SegmentCost", "Pressure", "FuelSource", "Proposal",
                       "Operator", "Owner")
 
+# Columns that are blank on most rows because the thing does not apply (never converted, no grade
+# stated, no data center, no LNG terminal). A blank there is an answer, so `--fill-pairs all` skips them.
+NEVER_OWED = frozenset({"Conversion", "Grade", "DataCenter", "AssociatedLNG"})
+
 # The sheet's own "no value" marker in some raw cells (e.g. Owner `--`). Treated as blank.
 _BLANK_MARKERS = {"", "--", "-", "n/a", "na"}
 
@@ -578,7 +582,7 @@ def main() -> None:
     if owe_fills and args.fill_pairs and args.fill_pairs.strip().lower() == "all":
         _probe = _load_indexed(csv)
         fill_pairs = frozenset(_ref_stem(p["ref_col"]) for p in discover_ref_pairs(list(_probe.columns))
-                               if p["ref_col"]) | {"Operator", "Owner"}
+                               if p["ref_col"]) - NEVER_OWED | {"Operator", "Owner"}
 
     if args.verify_existing:
         # verify_many runs once per HAS_REF unit, so a row whose 20 cells cite one document
