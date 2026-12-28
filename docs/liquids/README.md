@@ -6,6 +6,10 @@ Gas rules and sources in the rest of this repo do not carry over to crude, NGL a
 
 A meeting with an energy-systems modeling group (open-source model, in the family of the power-sector REEDS model) asked for capacitated state-to-state pipeline values for crude and refined liquids. That sets the priorities: capacity, start and end states, diameter, pressure, status of in-development lines and capacity expansions, then routes. Barge and rail routes and refinery capacity are outside the tracker. EIA's refinery capacity tables are public.
 
+## Owner parents and IDs (2026-12-28)
+
+The `Parent` and `OwnerEntityIDs` columns on the liquids tab read a snapshot we build from the GEM database. Rebuild it after adding rows or changing owners: `ownership_handoff.md` in this folder.
+
 ## Terminology that differs from gas
 
 - Capacity is quoted in bpd or Mb/d (NGL also as Y-grade or by purity product), and depends on pump stations, drag reducer, product and batch mix. Record "nameplate", "current" and "after expansion" as stated, never as one number.

@@ -24,6 +24,8 @@ Code: `scripts/entity_style.py` (`style(name) -> StyleResult`; CLI `python scrip
 | GEM entity database (every live entity's display name = name + legal entity type, `E…` id, `nameOther` aliases, abbreviation, local-script name) → `data/owner_gazetteer.csv` | read-only Postgres via `../gem-db-ops/gem_entities.py` (`GEM_READONLY_DB_URL`). The source for every entity the official export does not list (Baird 2026-11-23, narrowed 2026-11-24); the `ownership_v5_11_0` export and the tracker `Parent` columns lag it and are no longer read. An alias, abbreviation or local name maps to the entity's display name (kinds `alias`/`abbr`/`local`) unless the entity was merged into another, two entities share it, it is another entity's display name, the entity is `[TO BE DELETED]`, or it is in `DB_ALIAS_HOLD` (Naturgy, Caltex, South Stream BV: database aliases that point at a different company than the pipeline owner) |
 | Backend tab `Owner/parent formatted` (gid `1530223718`) — the team's own raw→formatted crosswalk | gone from the sheet by 2026-11-24; the builder reads its last cached pull (`work/own/owner_parent_formatted.csv`) for the alias seed |
 
+Liquids rows are not on the official export. Their `Parent` and `OwnerEntityIDs` columns read our own tab, `Liquids ownership from database - YYYY/MM/DD`, built from the database (`docs/liquids/ownership_handoff.md`).
+
 Rebuild the local copies: `python3 scripts/build_owner_gazetteer.py [--no-refresh] [--seed-aliases]`
 (`--no-refresh` reuses the cached sheet pulls, the database is always read live; `--seed-aliases` regenerates
 `data/owner_aliases.seed.json`, a review artifact that is gitignored — the curated
