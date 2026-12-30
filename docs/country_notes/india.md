@@ -1,5 +1,7 @@
 # India
 
+**Staged research retired 2026-12-30 (Baird).** All undecided staged work for this country is outdated. Redo the research against a fresh snapshot before staging anything new. The old files are in `batches/<scope>/archive/retired-20261230/` as history only, so every "staged, not applied" or "files to work" line below is void, and any `staging/` or `deliverables/` path below now sits under that folder. Values already applied to the sheet stand.
+
 **75 gas rows** in scope (GGIT): 71 whose `CountriesOrAreas` is exactly `India`, plus 4
 multi-country rows in which India is a participant (P0451 IPI, P0766 TAPI, P0928
 India–Myanmar–Bangladesh, P2213 Gorakhpur–Rupandehi). Plus **26 oil rows (GOIT)**.

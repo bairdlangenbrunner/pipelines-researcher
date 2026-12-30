@@ -1,5 +1,7 @@
 # Malaysia
 
+**Staged research retired 2026-12-30 (Baird).** All undecided staged work for this country is outdated. Redo the research against a fresh snapshot before staging anything new. The old files are in `batches/<scope>/archive/retired-20261230/` as history only, so every "staged, not applied" or "files to work" line below is void, and any `staging/` or `deliverables/` path below now sits under that folder. Values already applied to the sheet stand.
+
 **5 gas rows (GGIT) and 5 oil rows (GOIT).** Gas was swept in full on **2026-08-12** — a §2
 reconciliation against **three** sources (a first: GulfPub, OSM, and the newly registered
 Malaysian Gas Map), a §3 deep sweep of all 5 rows, and the §6 handoff packet. **Oil has not

@@ -1,5 +1,7 @@
 # China
 
+**Staged research retired 2026-12-30 (Baird).** All undecided staged work for this country is outdated. Redo the research against a fresh snapshot before staging anything new. The old files are in `batches/<scope>/archive/retired-20261230/` as history only, so every "staged, not applied" or "files to work" line below is void, and any `staging/` or `deliverables/` path below now sits under that folder. Values already applied to the sheet stand.
+
 **Gas only this cycle** (decision 2026-07-29). Biggest single scope in GGIT: 984 gas
 rows at the 2026-07-29 snapshot (23% of the tracker — 612 operating, 294 in-dev,
 74 cancelled/shelved/retired; 971 domestic-only). GOIT has 363 China oil rows, staler

@@ -1,5 +1,7 @@
 # Kazakhstan
 
+**Staged research retired 2026-12-30 (Baird).** All undecided staged work for this country is outdated. Redo the research against a fresh snapshot before staging anything new. The old files are in `batches/<scope>/archive/retired-20261230/` as history only, so every "staged, not applied" or "files to work" line below is void, and any `staging/` or `deliverables/` path below now sits under that folder. Values already applied to the sheet stand.
+
 52 gas rows (GGIT) and 41 oil rows (GOIT). Gas was swept in full on **2026-08-11** — the §9
 composite: operating deep sweep (39 rows), in-development annual review (11), cancelled /
 mothballed review (2), a redundancy-cluster adjudication (11 clusters / 28 rows), GulfPub and

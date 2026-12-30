@@ -1,5 +1,7 @@
 # Egypt — country notes
 
+**Staged research retired 2026-12-30 (Baird).** All undecided staged work for this country is outdated. Redo the research against a fresh snapshot before staging anything new. The old files are in `batches/<scope>/archive/retired-20261230/` as history only, so every "staged, not applied" or "files to work" line below is void, and any `staging/` or `deliverables/` path below now sits under that folder. Values already applied to the sheet stand.
+
 MENA deep-coverage country (GGIT gas focus so far). Gas packet legs:
 
 - **In-dev status sweep (Leg A)** — delivered `pipelines_batch_20260709_0724_ET_egypt-gas_annual-indev.xlsx` (7 in-dev rows).

@@ -21,8 +21,8 @@ shared P3381 / P3382 geojson were QC-leg findings). Ukraine gas is in the review
   operator blanks were owed, not deferred.
 - `pipelines_batch_20261002_2038_ET_ukraine-gas_discovery.xlsx`. 26 seeds (23 GulfPub
   candidates + 3 Crimea leads from the Russia pass): 2 new rows, 24 monitor, 4 matched to
-  existing rows. **Check new row "Dolyna-Uzhhorod-State Border II" (182 km, 1400 mm) against
-  P0774 / P0768 before adding.** It rests only on the VTG table, and the rowspan trap below
+  existing rows. **"Dolyna-Uzhhorod-State Border II" (182 km, 1400 mm) was added 2026-12-30 as P8773;
+  still check it against P0774 / P0768.** It rests only on the VTG table, and the rowspan trap below
   could make it the western tail of one of those systems. Most Crimea lines stay on monitor
   for want of a sourced length. The 62 GulfPub near-miss records were not seeded and still
   need hand adjudication.

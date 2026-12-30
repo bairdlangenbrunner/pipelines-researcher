@@ -1,5 +1,7 @@
 # Saudi Arabia
 
+**Staged research retired 2026-12-30 (Baird).** All undecided staged work for this country is outdated. Redo the research against a fresh snapshot before staging anything new. The old files are in `batches/<scope>/archive/retired-20261230/` as history only, so every "staged, not applied" or "files to work" line below is void, and any `staging/` or `deliverables/` path below now sits under that folder. Values already applied to the sheet stand.
+
 Crude, NGL, and gas. Deep-dive country and the home of the GulfPub reconciliation
 proof-of-concept (`working_files/GOIT_SaudiArabia_Gulfpub_Comparison.xlsx`, the
 golden reference the engine generalizes).

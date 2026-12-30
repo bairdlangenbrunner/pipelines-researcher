@@ -1,5 +1,7 @@
 # Israel
 
+**Staged research retired 2026-12-30 (Baird).** All undecided staged work for this country is outdated. Redo the research against a fresh snapshot before staging anything new. The old files are in `batches/<scope>/archive/retired-20261230/` as history only, so every "staged, not applied" or "files to work" line below is void, and any `staging/` or `deliverables/` path below now sits under that folder. Values already applied to the sheet stand.
+
 Gas only (no GOIT crude/NGL rows). Small, dense, well-documented transmission grid
 plus a cluster of offshore field-to-shore export lines (Tamar, Leviathan, Karish) and
 several cross-border/paper lines (EMG, Israel–Jordan, Israel–Cyprus, EastMed, Gas for
