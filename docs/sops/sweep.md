@@ -875,6 +875,8 @@ anyone noticed the Backend tab had not moved. When a shard's own prose says "sta
 `__VALIDITY__` concern rather than a silent change", that conservative choice is also the
 structurally correct one.
 
+**A concern whose fix is known does not stay only a concern (Baird 2026-12-30).** After the merge and before delivery, go through the run's `__VALIDITY__` records. Where a source states the right value, stage it as a suggested change in a separate update store (`staging/update-<name>-<date>/staged_resolutions.json`), with its links re-opened and a note that says where the value is on the page. Keep it a concern only when a person has to choose, the sources disagree, more research is needed, or a source already states the sheet's value. `check_shard_coverage.py` reads shards only and passes an update store without looking at it, so call its `check()` on the records directly.
+
 **Put the ruling where a reviewer will see it: the record's `recommendation`.** A
 `__VALIDITY__` note runs 1,000–4,000 characters, so the workbook's `Recommendation` column
 is the only place an actionable change is legible. `harvest_sentinel_findings.py` honours a

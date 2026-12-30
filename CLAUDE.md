@@ -173,7 +173,7 @@ is not used (its `download_file_content` is first tab only, `read_file_content` 
   run wiki-fetching passes in both at the same time.
 - Full writeup, including the account's actual rights: that repo's
   `gem-wiki/README.md` → Auth and the Cloudflare section.
-- **Saving a gem.wiki page goes through `scripts/wiki_save.py`, never `gemwiki.edit_page` directly (Baird 2026-11-06).** A page saved through the API is cached without the Google Maps script and its map shows "Your browser is not compatible with Google Maps v3"; `wiki_save.save()` edits, purges and checks the render, and the PreToolUse hook `.claude/hooks/guard-wiki-save.py` blocks a hand-rolled save. Repair: `python scripts/wiki_save.py --check --since <date> --purge`. **This repo edits pipeline wiki pages and nothing else (Baird 2026-11-10):** no category, template, help or other-tracker page, even to fix something a pipeline page shows; `wiki_save.save()` refuses any title the GOIT/GGIT snapshots don't name (Wiki cell, PipelineName, network columns), except the pipeline pages' own two stylesheets. A wiki-wide fix gets reported, not made. Every save also upserts the page's row in the backend sheet's `Wiki overhaul (Nov 2026)` tab (`scripts/wiki_log.py`; standing permission for that tab only, Baird 2026-11-09). Detail: `docs/sops/wiki_pages.md`.
+- **Saving a gem.wiki page goes through `scripts/wiki_save.py`, never `gemwiki.edit_page` directly (Baird 2026-11-06).** A page saved through the API is cached without the Google Maps script and its map shows "Your browser is not compatible with Google Maps v3"; `wiki_save.save()` edits, purges and checks the render, and the PreToolUse hook `.claude/hooks/guard-wiki-save.py` blocks a hand-rolled save. Repair: `python scripts/wiki_save.py --check --since <date> --purge`. **This repo edits pipeline wiki pages and nothing else (Baird 2026-11-10):** no category, template, help or other-tracker page, even to fix something a pipeline page shows; `wiki_save.save()` refuses any title the GOIT/GGIT snapshots don't name (Wiki cell, PipelineName, network columns), except the pipeline pages' own two stylesheets. A wiki-wide fix gets reported, not made. Every save also upserts the page's row in the backend sheet's wiki overhaul tab (gid 1473484672, `Wiki overhaul (starting Nov 2026)` since 2026-12-28) (`scripts/wiki_log.py`; standing permission for that tab only, Baird 2026-11-09). Detail: `docs/sops/wiki_pages.md`.
 
 ---
 
@@ -195,6 +195,7 @@ Read the relevant `docs/workflows.md` section + SOP before starting a batch.
 | **Full country pass** (composite: operating deep sweep + in-dev + cancelled review + redundancy adjudication + every recon + handoff — one run dir each) | "full pass on <country>", "sweep everything in <country>", "go all the way on <country>" | `workflows.md` §9 (chains §2/§3/§6) |
 
 Routing notes:
+- **Keep the `Research coverage` tab current, unasked (Baird 2026-12-27).** It records which countries have had a comprehensive pass, per fuel. When research on a country and fuel starts, run `python scripts/research_coverage.py set --country "<C>" --fuel <gas|crude|ngl|products|petrochemicals> --status "in progress"`; set `done` once the whole country is covered (existing rows swept and discovery run) and the accepted results are on the sheet. A targeted update, one slice or province, or a recon alone is never `done`. Standing permission covers this tab's AI-assisted columns, Notes, and LastUpdated only; the manual columns change only when Baird says so.
 - **Ask about the review-app batch at every delivery**: `review_app/scopes.py check` exit 3 →
   ask Baird "Add <Country> <commodity> to the review app? Y / n / later" and `scopes.py set` the
   answer (`workflows.md`, "Review-app batch"). `python review_app/server.py` with no `--country`
@@ -493,6 +494,7 @@ staged counts regenerate via `python scripts/staged_summary.py --country <C>
 `docs/research_backlog.md`. "Recons standalone" = the handoff packet does NOT carry the
 §2 recon workbooks (`recon_actions=0`), so they are separate review surfaces.
 
+- **RETIRED 2026-12-30, never stage from it (Baird):** all undecided research for the countries that were never added to the review app is outdated: gas for Belarus, China, Egypt, India, Iran, Iraq, Israel, Kazakhstan, Libya, Malaysia, Nigeria, Pakistan, Saudi Arabia, and Uzbekistan; oil for Egypt, Iraq, Saudi Arabia, and the United Arab Emirates. **To stage anything new for one of these countries, redo the research against a fresh snapshot.** The old staging and workbooks are in `batches/<scope>/archive/retired-20261230/`, as history only: never paste, accept, push, or move them back to `staging/`, and never use them to skip rows (`--exclude-pids`). What was already applied to the sheet stands. The country notes keep the source leads and structural lessons; every "staged, not applied" line in them is void.
 - **Owner-style normalization (tracker-wide, operators/owners tab):** re-staged 2026-11-23 against the GEM entity database, not applied: `batches/owners-style/staging/update-owner-style-20261123/` (268 cells, 136 `Owner<N>` + 132 `Operator`, 236 ProjectIDs; the 10-22/10-23 stores were pushed; the official ownership export's spelling beats the database and every ruling, Baird 2026-11-24; the database spelling counts only for entities the export does not list). `scripts/stage_owner_export_sync.py` stages every Owner<N>/Owner<N>% cell that differs from the export (2026-11-24: 243 shares pushed; owner-count mismatches and name changes without refs are held). The notes below describe the 10-05 slice. The store is deliberately
   UNSCOPED (`meta.country = ""`, `meta.style_only = true`), so no country packet picks it up; the
   review app reads it as the **tracker-wide scope** (country `*`, commodity `both`;
@@ -508,15 +510,6 @@ staged counts regenerate via `python scripts/staged_summary.py --country <C>
   `Researcher`). **Plan + decisions:** `docs/plans/2026-10-05_owner-style-normalization.md`
   (Phase 0 and 1.1–1.2 done 2026-10-05; next: include the scope, click, push; Phase 2b parked in
   Asana gem-desk).
-- **Iran (gas packet 2026-07-05 staged not applied; + oil open items):** `docs/country_notes/iran.md`.
-- **Iraq (gas: full pass 2026-07-28, rebuilt 2026-07-29, staged not applied — supersedes the 07-05
-  packet; §8 routes APPLIED 2026-08-03; + oil open items; 4 files to work):** `docs/country_notes/iraq.md`.
-  Recons standalone; the GulfPub recon was re-run 2026-08-12 — work the newer workbook.
-- **Saudi Arabia (gas packet 2026-07-08, rebuilt 2026-07-28, PARTIALLY APPLIED — check each cell
-  before pasting; hinges on the P1897–P1925 class decision; oil ref-sweep partial):** `docs/country_notes/saudi-arabia.md`.
-- **Egypt (gas + oil: deep sweep + recon + routes 2026-08-27, staged not applied; 7 files to work):**
-  `docs/country_notes/egypt.md`. Gas researched only 40 of 127 rows — the other 87 carry unapplied
-  July/August staged work (`--exclude-pids`); the deep sweeps do NOT subsume the four recon workbooks.
 - **United States (gas: slice 1 batches 1-5 staged not applied, 5 files to work — batches 1-4
   rebuilt on the rule-4(e) recovery pass, batch 5 closed slice 1; all US deep-sweep workbooks re-tiered 2026-09-30 (`20260930_1455_ET`). Campaign order fixed
   2026-09-10: batch 5 -> slice 2 -> in-dev/status-review -> discovery -> maybe routes/recon.
@@ -525,26 +518,10 @@ staged counts regenerate via `python scripts/staged_summary.py --country <C>
   **OIL WAS REOPENED 2026-12-11** — a separate US crude/NGL/refined-liquids update, guided by `docs/liquids/README.md`; gas sources and rules do not carry over to liquids):** `docs/country_notes/united-states.md`.
   Sliced, never whole-country; recon legs deliberately off (GulfPub has 10 US gas / 0 US oil
   features — nothing to diff).
-- **Pakistan (gas: first-ever full pass 2026-08-07 + SNGPL crosswalk 2026-08-10, staged not applied;
-  3 files to work):** `docs/country_notes/pakistan.md`. Recons standalone; 51 of 70 rows are one bulk
-  map load, so `UNRESOLVED` is often the correct outcome — never delete a row off an existence flag.
-- **India (gas: first-ever full pass 2026-08-10, staged not applied; 4 files to work):**
-  `docs/country_notes/india.md`. Recons standalone; India is the INVERSE of Pakistan — a blank ref
-  means nobody looked, so `UNRESOLVED` is unfinished, not correct.
-- **Kazakhstan (gas: first-ever full pass 2026-08-11, staged not applied; 3 files to work):**
-  `docs/country_notes/kazakhstan.md`. Work the handoff re-tiered 2026-09-30 (`20260930_1455_ET`; the 08-11 pair is superseded after
-  cluster A's reversal); recons standalone and both re-run (GulfPub 08-12, OSM 08-14).
-- **Malaysia (gas: first-ever full pass 2026-08-12, staged not applied; 5 files to work):**
-  `docs/country_notes/malaysia.md`. Recons standalone; the headline is a SCOPE ruling (5 GEM rows vs
-  ~150 in three sources) that gates everything else — nothing staged as Discovery until Baird rules.
 - **Ukraine (gas: lean re-sweep + discovery 2026-10-02, staged not applied, in the review app;
   4 files to work; the August legs and handoffs are archived, so the 10-02 run is the only input):**
   `docs/country_notes/ukraine.md`. Recons standalone; 3.29% citation base — calibrate as the inverse
   of Kazakhstan: a blank means nobody looked.
-- **Uzbekistan (gas: first-ever full pass 2026-08-26, staged not applied; 3 files to work):**
-  `docs/country_notes/uzbekistan.md`. 13 of its 31 gas rows ARE Kazakhstan's (research legs scoped to
-  the 18 domestic rows, recon keeps all 31); recons standalone; work the `20260930_1455_ET` handoff only (the 08-27 `0931_ET` one, re-tiered).
-- **Nigeria (divestiture ownership sweep not started):** `docs/country_notes/nigeria.md`.
 - **Russia (gas: campaign running — 8 regional deep-sweep batches with status review; R1 Far Eastern,
   R2 NW-operating and R3 NW in-dev delivered 2026-09-15 staged not applied; **R5 Volga delivered
   2026-09-16 as the lean-pass pilot** (`docs/sops/lean_pass.md`; ~38 k tokens/row vs R3's ~184 k, findings
@@ -554,19 +531,10 @@ staged counts regenerate via `python scripts/staged_summary.py --country <C>
   delivered 2026-09-30** (lean, ~34 k/row; 9 status changes, 2 duplicates) — regional pass complete, all R1–R7 workbooks re-tiered 2026-09-30 (`20260930_1455_ET`); next is
   the campaign-wide fills pass over the five lean `deferred_units.json` ledgers (R4a–R7);
   GulfPub recon delivered standalone
-  `20260914_1648_ET`; 33 rows carried from Ukraine/Kazakhstan/Uzbekistan/Iran/China passes excluded
-  from research legs; oil out of scope this cycle; rulings + batch plan + R1/R2/R3 results in
+  `20260914_1648_ET`; 33 rows carried from Ukraine/Kazakhstan/Uzbekistan/Iran/China passes were excluded
+  from research legs, and all but Ukraine's now count as not researched (those passes were retired 2026-12-30); oil out of scope this cycle; rulings + batch plan + R1/R2/R3 results in
   `notes/triage-2026-09-14-russia-gas-campaign.md`):**
   `docs/country_notes/russia.md`. Sliced by federal district from the state audit, never whole-country.
-- **Israel (gas: INGL/TMNG-map batch 2026-07-23 staged not applied; Ashdod-vs-Ashkelon landfall +
-  P3620 open):** `docs/country_notes/israel.md`.
-- **China (gas: province-level program ahead of MZ's queue; Guangxi pilot 2026-07-30 + Jiangxi v3
-  2026-09-10 staged not applied, one file each — v3 supersedes v2/v1; §8 routes applied; oil out of
-  scope until post-cycle):**
-  `docs/country_notes/china.md`. Scope is per-PROVINCE via `--province`, never whole-country.
-- **Libya (gas: full pass 2026-07-28 staged not applied; 3 files to work):** `docs/country_notes/libya.md`.
-  Recons standalone — ~100 gas rows are decided only there, and the GulfPub file's `Oil_*` tabs are
-  Libya's only (untriaged) oil output.
 
 ## External tools & resources
 

@@ -42,6 +42,9 @@ lives under `batches/<country-slug>-<commodity>/` (e.g. `batches/egypt-gas/`):
 - `archive/` — lifecycle is by MOVE: when a batch is applied to the sheet or a
   workbook is superseded by a regeneration, move the staging dir / old xlsx here.
   Anything still in `staging/`+`deliverables/` is live pending work, by definition.
+  `archive/retired-<date>/` holds research Baird declared outdated: history only, never moved back or staged from (list in `CLAUDE.md` → Pending country items).
+
+**Research coverage tab — update at the start and the finish.** Mark the country and fuel `in progress` when a sweep, discovery run, or full pass starts, and `done` when the whole country is covered and the accepted results are on the sheet: `python scripts/research_coverage.py set --country "<C>" --fuel <fuel> --status "in progress"|done`. No need to ask; the rule is in `CLAUDE.md` → Workflow router.
 
 **Review-app batch — ask at every delivery.** `batches/review-app/manifest.json` lists which
 countries the review app shows (`review_app/README.md`). After delivering any batch (§2–§8) for a
