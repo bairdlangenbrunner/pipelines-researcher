@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Keep the `Wiki overhaul (Nov 2026)` tab of the backend sheet listing every gem.wiki page the agent has saved.
+"""Keep the wiki overhaul tab of the backend sheet (gid 1473484672) listing every gem.wiki page the agent has saved.
+
+The tab is found by its gid, never its name: it was renamed 2026-12-28 to `Wiki overhaul (starting Nov 2026)`.
 
 One row per page: pipelinename (the page title), wiki (its URL), last updated (full timestamp, Eastern, `2026-11-10 17:41 ET`), reason
 (plain words for what the edits did, newest first), new design (`yes` when the saved page has the current layout,
@@ -13,6 +15,7 @@ writes it.
     python scripts/wiki_log.py --rebuild --since 2026-07-01            # plan the tab from the account's edit history
     python scripts/wiki_log.py --rebuild --since 2026-07-01 --apply    # write it
     python scripts/wiki_log.py --design --apply                         # re-check every listed page against the current design
+    python scripts/wiki_log.py --gaps --since 2026-11-09 [--apply]     # find saves that skipped the log (another tool, a browser paste) and add them
     python scripts/wiki_log.py --flush                                 # write entries a failed save left behind
 
 The rebuild counts an edit as the agent's when it is in the main namespace, on or after --since, and its edit
@@ -26,7 +29,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 SHEET_ID = '1foPLE6K-uqFlaYgLPAUxzeXfDO5wOOqE7tibNHeqTek'
-TAB = 'Wiki overhaul (Nov 2026)'
+TAB_GID = 1473484672   # the tab is looked up by gid, so renaming it breaks nothing (Baird 2026-12-28)
 HEADER = ['pipelinename', 'wiki', 'last updated', 'reason', 'new design', 'out of date']
 PENDING = Path(__file__).resolve().parents[1] / 'work' / 'wiki_log_pending.jsonl'
 ET = ZoneInfo('America/New_York')
@@ -125,18 +128,28 @@ def url(title):
     return 'https://www.gem.wiki/' + title.replace(' ', '_')
 
 
-def _gws(config, *args):
+def _gws(config, *args, resource=('values',)):
     env = dict(os.environ, GOOGLE_WORKSPACE_CLI_CONFIG_DIR=os.path.expanduser(f'~/.config/{config}'),
                GOOGLE_WORKSPACE_CLI_KEYRING_BACKEND='file')
-    p = subprocess.run(['gws', 'sheets', 'spreadsheets', 'values', *args], capture_output=True, text=True, env=env)
+    p = subprocess.run(['gws', 'sheets', 'spreadsheets', *resource, *args], capture_output=True, text=True, env=env)
     if p.returncode != 0:
         raise RuntimeError(f'gws {args[0]} failed: {p.stderr.strip()[:300]}')
     out = p.stdout
     return json.loads(out[out.index('{'):])
 
 
+def tab_range(cells):
+    """A1 range on the log tab, under whatever name it has right now."""
+    r = _gws('gws-gem', 'get', '--params', json.dumps({'spreadsheetId': SHEET_ID,
+             'fields': 'sheets.properties(sheetId,title)'}), resource=())
+    for s in r['sheets']:
+        if s['properties']['sheetId'] == TAB_GID:
+            return "'" + s['properties']['title'].replace("'", "''") + "'!" + cells
+    raise RuntimeError(f'the wiki log tab (gid {TAB_GID}) is not in the backend sheet')
+
+
 def read_tab():
-    r = _gws('gws-gem', 'get', '--params', json.dumps({'spreadsheetId': SHEET_ID, 'range': f"'{TAB}'!A:F",
+    r = _gws('gws-gem', 'get', '--params', json.dumps({'spreadsheetId': SHEET_ID, 'range': tab_range('A:F'),
                                                         'valueRenderOption': 'FORMULA'}))
     return r.get('values', [])
 
@@ -166,22 +179,23 @@ def merge(entries, rows):
 
 
 def write(updates, appends, header_ok=True):
-    data = [{'range': f"'{TAB}'!A{n}:F{n}", 'values': [row]} for n, row in sorted(updates.items())]
+    tab = tab_range('')
+    data = [{'range': f"{tab}A{n}:F{n}", 'values': [row]} for n, row in sorted(updates.items())]
     if not header_ok:
-        data.insert(0, {'range': f"'{TAB}'!A1:F1", 'values': [HEADER]})
+        data.insert(0, {'range': f"{tab}A1:F1", 'values': [HEADER]})
     if data:
         _gws('gws-gem-write', 'batchUpdate', '--params', json.dumps({'spreadsheetId': SHEET_ID}),
              '--json', json.dumps({'valueInputOption': 'RAW', 'data': data}))
     for i in range(0, len(appends), 500):
         _gws('gws-gem-write', 'append', '--params', json.dumps({
-            'spreadsheetId': SHEET_ID, 'range': f"'{TAB}'!A:F", 'valueInputOption': 'RAW',
+            'spreadsheetId': SHEET_ID, 'range': f"{tab}A:F", 'valueInputOption': 'RAW',
             'insertDataOption': 'INSERT_ROWS'}), '--json', json.dumps({'values': appends[i:i + 500]}))
 
 
 def upsert(entries):
     rows = read_tab()
     if any(str(c).startswith('=') for r in rows for c in r):   # never write over a formula
-        raise RuntimeError(f'{TAB} holds a formula cell; not writing')
+        raise RuntimeError(f'the wiki log tab holds a formula cell; not writing')
     updates, appends = merge(entries, rows)
     write(updates, appends, header_ok=bool(rows) and rows[0][:6] == HEADER)
     return updates, appends
@@ -210,7 +224,7 @@ def record(title, summary, text=None):
         PENDING.parent.mkdir(exist_ok=True)
         with PENDING.open('a') as f:
             f.write(json.dumps(entry) + '\n')
-        print(f'WARNING: {TAB} tab not updated for {title} ({e}); queued in {PENDING}', file=sys.stderr)
+        print(f'WARNING: wiki log tab not updated for {title} ({e}); queued in {PENDING}', file=sys.stderr)
 
 
 def from_history(since):
@@ -227,6 +241,20 @@ def from_history(since):
         out.append({'title': c['title'], 'date': stamp(ts),
                     'reason': reason(c['comment'])})
     return out
+
+
+def gaps(entries, rows):
+    """The history entries the tab does not show: a page not listed, or an edit newer than its row's date.
+    An edit stamped up to two minutes after the row's date is the same save (the wiki and this machine keep their own clocks)."""
+    listed = {r[0]: (list(r) + [''] * 6)[2] for r in rows[1:] if r}
+
+    def when(s):
+        try:
+            return datetime.strptime(str(s)[:16], '%Y-%m-%d %H:%M')
+        except ValueError:
+            return datetime.min
+    return [e for e in entries if e['title'] not in listed
+            or (when(e['date']) - when(listed[e['title']])).total_seconds() > 120]
 
 
 def live_texts(titles):
@@ -253,6 +281,7 @@ def main():
     ap.add_argument('--apply', action='store_true')
     ap.add_argument('--flush', action='store_true')
     ap.add_argument('--design', action='store_true', help='re-check every listed page against the current design')
+    ap.add_argument('--gaps', action='store_true', help='list agent edits the tab does not show; --apply adds them')
     a = ap.parse_args()
     if a.flush:
         p = _pending()
@@ -260,8 +289,19 @@ def main():
             upsert(p); PENDING.unlink()
         print(f'flushed {len(p)} entries')
         return
-    if not (a.rebuild or a.design):
-        ap.error('--rebuild, --design or --flush')
+    if not (a.rebuild or a.design or a.gaps):
+        ap.error('--rebuild, --design, --gaps or --flush')
+    if a.gaps:
+        found = gaps(from_history(a.since), read_tab())
+        titles = sorted({e['title'] for e in found})
+        print(f'{len(titles)} pages have edits since {a.since} that the tab does not show')
+        for e in found:
+            print(' | '.join((e['title'], e['date'], e['reason'])))
+        if a.apply and found:
+            texts = live_texts(titles)
+            u, new = upsert(found + [{'title': k, 'design': design_cells(v)} for k, (v, _) in texts.items() if v])
+            print(f'{len(u)} rows updated, {len(new)} added')
+        return
     rows = read_tab()
     entries = from_history(a.since) if a.rebuild else []
     if a.design:
@@ -276,7 +316,7 @@ def main():
     if a.apply:
         write(updates, appends, header_ok=bool(rows) and rows[0][:6] == HEADER)
         after = read_tab()
-        print(f'{TAB} now holds {len(after) - 1} pages')
+        print(f'the wiki log tab now holds {len(after) - 1} pages')
 
 
 if __name__ == '__main__':

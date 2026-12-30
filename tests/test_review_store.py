@@ -363,8 +363,9 @@ def test_item_call_writes_same_sidecars_with_item_shape(scope):
 def test_item_vocabulary_per_kind_enforced(scope):
     d = scope["dataset"]
     assert store.ITEM_CALLS["concern"] == ("confirmed", "dismissed", "needs_research")
+    assert store.ITEM_CALLS["dedupe"] == ("accept", "hold", "reject")
     for k in store.ITEM_KINDS:
-        if k != "concern":
+        if k not in ("concern", "dedupe"):
             assert store.ITEM_CALLS[k] == ("noted", "todo", "dismissed")
     assert "wikidiff" not in store.ITEM_KINDS       # sheet-vs-wiki diffs left the app 2026-10-02
     concern, rqc = items_of(d, "concern")[0], items_of(d, "routeqc")[0]
@@ -592,6 +593,16 @@ def p9001_concern(data, contested):
     return c
 
 
+def test_accepting_a_value_never_closes_an_identity_concern(scope):
+    d = scope["dataset"]
+    status = line(d, "P9001", "ref", "Status")
+    c = p9001_concern(d, {"Status": "operating"})
+    assert store.resolves(status, c) == ["Status"]
+    for kind in ("duplicate", "existence", "existence/duplicate", "line_identity"):
+        c["concern_type"] = kind
+        assert store.resolves(status, c) == [], kind
+
+
 def test_resolves_equality_rule_and_empty_never_matches(scope):
     d = scope["dataset"]
     status, owner = line(d, "P9001", "ref", "Status"), line(d, "P9001", "oo")
@@ -599,7 +610,7 @@ def test_resolves_equality_rule_and_empty_never_matches(scope):
     assert store.resolves(status, c) == ["Status"] and store.rival_of(status, c["key"]) is None
     assert status["rivals"] == [dict(status["rivals"][0], cols={}, agrees=["Status"], value="")]
     rv = store.rival_of(owner, c["key"])                             # proposed NewCo != candidate OldCo
-    assert (rv["cols"], rv["value"], rv["agrees"], rv["concern_type"]) == ({"Owner1": "OldCo"}, "OldCo", [], "duplicate")
+    assert (rv["cols"], rv["value"], rv["agrees"], rv["concern_type"]) == ({"Owner1": "OldCo"}, "OldCo", [], "attribution")
     assert c["rival_lines"] == [status["key"], owner["key"]]
     c = p9001_concern(d, {"Status": "suspended"})                    # (b) a differing value is a rival
     assert store.resolves(status, c) == [] and store.rival_of(status, c["key"])["cols"] == {"Status": "suspended"}

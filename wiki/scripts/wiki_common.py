@@ -37,7 +37,7 @@ def _known_titles():
 def ref_title(u):
     # a real document title when one is known (PDF first page, hand-written _refs); otherwise the full URL,
     # never the bare hostname, so the reference list shows which page it is (Baird 2026-11-05)
-    t = (pdf_title(u) if u.lower().split('?')[0].endswith('.pdf') else None) or _known_titles().get(u)
+    t = pdf_title(u) or _known_titles().get(u)
     return t or u.replace('|', '%7C')
 
 WAYBACK_FOR = {

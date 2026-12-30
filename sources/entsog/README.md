@@ -35,5 +35,5 @@ offset **4.2 km**, p90 **13 km**. Hence traced ENTSOG geometry is capped at
 `RouteAccuracy = medium` and is never used to overrule a `high` route.
 
 First used: Egypt gas §8 route-creation pass 2026-08-04
-(`batches/egypt-gas/staging/route-creation-20260804/` — network matcher
+(`batches/egypt-gas/archive/staging/route-creation-20260804/` — network matcher
 `entsog_match.py` there builds a routable graph from these strokes).

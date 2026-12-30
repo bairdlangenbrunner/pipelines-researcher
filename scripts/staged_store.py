@@ -68,7 +68,7 @@ BATCHES_ROOT = REPO_ROOT / "batches"
 
 # files that make a staging dir visible to discovery (any one, meta-scoped)
 _STORE_FILES = ("staged_resolutions.json", "staged_new.json",
-                "staged_updates.json")
+                "staged_updates.json", "duplicates.json")
 
 # the tracker-wide scope: update stores with NO country (owner-style normalization over the whole
 # operators/owners tab, scripts/stage_owner_style.py). Invisible to _dir_scope / discover_staging_dirs
@@ -185,7 +185,7 @@ def trackerwide_dirs(root: str | Path = BATCHES_ROOT) -> list[Path]:
 
 def _dir_mode(d: Path) -> str:
     for fn in ("staged_resolutions.json", "staged_updates.json",
-               "staged_new.json"):
+               "staged_new.json", "duplicates.json"):
         f = d / fn
         if not f.exists():
             continue

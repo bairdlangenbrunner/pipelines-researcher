@@ -31,7 +31,7 @@ def test_every_kind_once_with_the_right_key(built):
     data, stats, s = built
     kinds = Counter(o["kind"] for _, o, _ in _all(data))
     for k in rd.LINE_KINDS + rd.ITEM_KINDS:
-        assert kinds[k] >= 1, k
+        assert k == "dedupe" or kinds[k] >= 1, k        # duplicates.json has its own tests (test_review_duplicates.py)
     # the lone record that fits no kind is kept and counted, not dropped
     assert kinds["other"] == 1
     keys = [o["key"] for _, o, _ in _all(data)]
@@ -46,7 +46,7 @@ def test_every_kind_once_with_the_right_key(built):
     assert not any(i["kind"] == "wikidiff" for p in data["pipelines"] for i in p["items"])
     assert stats["wikidiff_skipped"] == 3           # deepsweep-x P9004 + the qc dir's carried copy + P9001 Owner
     assert _find(data, "P9004", "routeqc", check="length_ratio")
-    assert _find(data, "P9001", "concern")[0]["key"].endswith("|__VALIDITY__:duplicate")
+    assert _find(data, "P9001", "concern")[0]["key"].endswith("|__VALIDITY__:attribution")
     assert _find(data, "scope", "escalation")[0]["key"].split("::")[1].startswith("scope|")
     assert _find(data, "P9002", "flag")
 
@@ -297,6 +297,24 @@ def _with_concern(tmp_path, contested, concern_in_qc=True):
     return data, stats
 
 
+def test_identity_concern_never_agrees_but_can_still_be_a_rival(tmp_path):
+    """P2583, 2026-12-30: an accepted start year must not close "is this row the right pipeline?"."""
+    import json
+    s = make_scope(tmp_path)
+    for d in (s["deep"], s["qc"]):
+        f = d / "staged_resolutions.json"
+        doc = json.loads(f.read_text())
+        for r in doc["resolutions"]:
+            if r.get("ref_col") == "__VALIDITY__" and r["project_id"] == "P9001":
+                r["concern_type"], r["contested"] = "duplicate", {"Status": "operating", "Owner1": "OldCo"}
+        f.write_text(json.dumps(doc))
+    data, stats = rd.build([s["qc"], s["deep"]], "Russia", "gas", data_dir=s["data"], root=s["root"])
+    (st,), (oo,) = _find(data, "P9001", "ref", column="Status"), _find(data, "P9001", "oo")
+    assert "rivals" not in st                                   # same value: no "concern agrees", nothing to dismiss
+    assert oo["rivals"][0]["cols"] == {"Owner1": "OldCo"}       # a different candidate is still offered
+    assert (stats["rivals"], stats["corroborations"]) == (1, 0)
+
+
 def test_blank_candidate_is_a_note_never_a_rival(built):
     data, stats, _ = built
     (c,) = _find(data, "P9001", "concern")
@@ -313,7 +331,7 @@ def test_dict_shaped_contested_is_normalized_and_becomes_a_rival(tmp_path):
     (st,) = _find(data, "P9001", "ref", column="Status")
     (rv,) = st["rivals"]
     assert (rv["key"], rv["cols"], rv["agrees"], rv["value"], rv["concern_type"]) == \
-        (c["key"], {"Status": "suspended"}, [], "suspended", "duplicate")
+        (c["key"], {"Status": "suspended"}, [], "suspended", "attribution")
     assert rv["text"] and isinstance(rv["refs"], list)
     (oo,) = _find(data, "P9001", "oo")
     assert "rivals" not in oo                                   # Owner1 candidate is blank: nothing to take
@@ -516,6 +534,29 @@ def test_ref_line_echoing_its_research_snapshot_is_dropped_once_the_sheet_moved(
     assert [l["proposed_values"] for l in _find(data, "P9002", "ref")] == [{"Capacity": "3"}]
 
 
+def test_echo_is_dropped_when_the_research_snapshot_was_overwritten(tmp_path):
+    """P7992 Cost (2026-12-25): the snapshot was pulled again after the push under the same name, so
+    only the dir's worklist still holds the value the REVERIFIED record checked. A record whose value
+    is not the worklist's is a real proposal and stays."""
+    import json
+    from review_fixture import SCOPE, _rec
+    s = make_scope(tmp_path)
+    d = s["root"] / "russia-gas" / "staging" / "deepsweep-y"
+    d.mkdir(parents=True)
+    recs = [_rec(pid, row, "Capacity [ref]", "HAS_REF", "REVERIFIED", value_cols=["Capacity"],
+                 primary_value_col="Capacity", values={"Capacity": v}, proposed_refs=["http://echo.example/c"], tier="")
+            for pid, row, v in (("P9001", 4, "8"), ("P9002", 5, "3"))]
+    (d / "staged_resolutions.json").write_text(json.dumps({"meta": {"mode": "deepsweep", "commodity": "gas",
+        "scope": dict(SCOPE, csv=SNAP_NAME), "generated": "2099-01-02"}, "resolutions": recs}))
+    (d / "worklist.json").write_text(json.dumps({"units": [
+        {"project_id": "P9001", "sheet_row": 4, "ref_col": "Capacity [ref]", "values": {"Capacity": "8"}},
+        {"project_id": "P9002", "sheet_row": 5, "ref_col": "Capacity [ref]", "values": {"Capacity": "4"}}]}))
+    data, stats = rd.build([d], "Russia", "gas", data_dir=s["data"], root=s["root"])
+    assert stats["value_moved"] == 1
+    assert not _find(data, "P9001", "ref")
+    assert [l["proposed_values"] for l in _find(data, "P9002", "ref")] == [{"Capacity": "3"}]
+
+
 def _decided_newer_copy(tmp_path, extra_refs, applied):
     """deepsweep-x holds a person's accept on P9001 Status [ref]; a newer store (deepsweep-y)
     stages the same unit again, with `extra_refs` on top."""
@@ -665,3 +706,14 @@ def test_route_already_in_the_repo_sends_no_second_copy(tmp_path, monkeypatch):
     data, _ = rd.build([s["qc"], s["deep"]], "Russia", "gas", data_dir=s["data"], root=s["root"])
     geo = _find(data, "P9004", "route", sheet_row=7)[0]["geo"]
     assert geo["current"] is None and geo["current_length_km"] is None
+
+
+def test_db_refs_keep_the_tracker_and_owners_rows_apart():
+    from types import SimpleNamespace as NS
+    snap = NS(by_pid={"P1": [(5, {"Status": "operating", "Status [ref]": "https://a.example/1, https://b.example/2"}),
+                             (6, {"Status [ref]": "https://a.example/1"})]})
+    own = NS(by_pid={"P1": [(5, {"Owner [ref]": "https://a.example/1"})]})
+    assert rd._db_refs(snap, own, "P1") == {
+        "https://a.example/1": {"Status [ref]": [5, 6], "owners tab Owner [ref]": ["o5"]},
+        "https://b.example/2": {"Status [ref]": [5]}}
+    assert rd._db_refs(snap, None, "P9") == {}

@@ -58,6 +58,7 @@ for _p in (ROOT / "scripts", ROOT / "review_app"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
+import duplicates  # noqa: E402
 import entity_style  # noqa: E402
 import paths  # noqa: E402
 import route_provenance  # noqa: E402
@@ -65,7 +66,7 @@ import route_state  # noqa: E402
 import scopes  # noqa: E402
 import staged_store  # noqa: E402
 import store  # noqa: E402
-from trackers.pipelines.config import make_key  # noqa: E402  (store puts ../gem-review-app on sys.path)
+from trackers.pipelines.config import asks_identity, make_key  # noqa: E402  (store puts ../gem-review-app on sys.path)
 from clean_notes import clean_store  # noqa: E402
 from ref_pairs import OO_PRIMARY  # noqa: E402
 from adapter_base import geodesic_km  # noqa: E402
@@ -73,7 +74,7 @@ from build_ref_workbook import J, _annotate_kept_refs, _ref_cell_text  # noqa: E
 
 OO_TAB = "operators_owners"
 LINE_KINDS = ("ref", "fill", "status", "oo", "route", "new_row")
-ITEM_KINDS = ("concern", "routeqc", "route_suggestion", "monitor", "flag",
+ITEM_KINDS = ("dedupe", "concern", "routeqc", "route_suggestion", "monitor", "flag",
               "escalation", "unresolved", "confirmed", "other")
 SKIP_ROUTEQC = True        # route-QC records stay out of the app for now (Baird 2026-10-02)
 SKIP_RECON_DIRS = True     # recon-* staging dirs stay out of the app for now (Baird 2026-10-02)
@@ -95,6 +96,7 @@ _NO_COL = 10 ** 6          # sort position for a column the snapshot does not ha
 _OO_OFFSET = 10 ** 4       # owners-tab columns sort after every tracker column
 INFO_KINDS = {"confirmed"}  # items nobody is asked to call (the page's INFO_KINDS, from the shared config)
 SCOPE_PID = "scope"        # pseudo-card for escalations / pid-less flags
+DUP_PID = "dup:"           # card id prefix for a duplicates card: one card per group of duplicates.json
 NAME_PID = "name:"         # card id prefix for a NAME card: one card per current owner spelling (a style store)
 TRACKER_WIDE = staged_store.TRACKER_WIDE   # the "*" country of the tracker-wide scope (style stores)
 COMMODITY_GLOB = {"gas": "GGIT_gas_snapshot_*.csv", "oil": "GOIT_oil_ngl_snapshot_*.csv"}
@@ -211,6 +213,24 @@ def _same_displayed(shown, proposed):
 
 def _urls(text):
     return [u.strip() for u in (text or "").replace("\n", ",").split(",") if u.strip().startswith("http")]
+
+
+def _db_refs(snap, own, pid):
+    """{link: {"X [ref]": [rows]}}: every link the backend sheet holds now for one ProjectID, so the page
+    can say whether a proposed source is already in the sheet and where. A tracker row is its sheet row
+    number; an owners tab cell is `owners tab X [ref]` and its row `o<number>`, since the tabs number rows apart."""
+    out = {}
+    for tab, pre, rp in ((snap, "", ""), (own, "owners tab ", "o")):
+        for sr, row in (tab.by_pid.get(pid, []) if tab else []):
+            for col, text in row.items():
+                if not (col and str(col).endswith("[ref]")):
+                    continue
+                for u in _urls(text):
+                    rows = out.setdefault(u, {}).setdefault(pre + col, [])
+                    r = f"{rp}{sr}" if rp else sr
+                    if r not in rows:
+                        rows.append(r)
+    return out
 
 
 def _host(u):
@@ -442,6 +462,15 @@ def _load_dir(d, root, order0, country=""):
                     order += 1
         else:
             skipped["updates"] += 1
+    f = d / "duplicates.json"
+    if f.exists():
+        data = _read_json(f)
+        sc = data.get("meta", {}).get("scope") or {}
+        csvs.append(sc.get("csv") or "")
+        owners.append(sc.get("owners_csv") or "")
+        for pid, colid, r in duplicates.records(data):
+            out.append(Entry("item", "dedupe", pid, r, dirp, "duplicates", colid, order, country))
+            order += 1
     f = d / "staged_new.json"
     if f.exists():
         data = _read_json(f)
@@ -576,6 +605,15 @@ def build(dirs, country, commodity, snapshot=None, owners=None, data_dir=None,
     own_path = _pick_owners(rec_own, snap_path, data_dir)
     own = Snapshot(own_path, 1)
 
+    # a duplicate concern about a pair staged on the duplicates tab is the same question asked twice
+    dup_groups = [set(e.rec["drop_ids"] + e.rec["keep_ids"]) for e in entries if e.kind == "dedupe"]
+    n0 = len(entries)
+    entries = [e for e in entries if not (e.kind == "concern" and duplicates.covers(e.rec, e.pid, dup_groups))]
+    stats["dup_concerns_covered"] = n0 - len(entries)
+    for e in entries:
+        if e.kind == "dedupe":
+            duplicates.enrich(e.rec, snap)
+
     # ---- resolve rows, drop N/A / excluded, compute dedupe keys
     kept, seen_in_dir = [], Counter()
     for e in entries:
@@ -683,6 +721,7 @@ def build(dirs, country, commodity, snapshot=None, owners=None, data_dir=None,
         primary.append(e)
 
     research_snaps = _SnapCache(data_dir)
+    worklists = _WorklistCache(root.parent)
 
     # ---- pipelines
     # scope-level items get one card per country when several countries share the dataset
@@ -693,21 +732,26 @@ def build(dirs, country, commodity, snapshot=None, owners=None, data_dir=None,
         ng = e.rec.get("name_group") if (e.group == "line" and e.rec.get("style_only")) else None
         if ng is not None:          # a style store: one NAME card per current spelling, tracker-wide
             ck = ("name", ng)
+        elif e.kind == "dedupe":
+            ck = ("dup", e.dir, e.rec["group"])
         else:
             ck = (e.pid, e.country) if (multi and e.pid == SCOPE_PID) else e.pid
         card = cards.get(ck)
         if card is None:
-            cards[ck] = card = {"pid": (NAME_PID + ng) if ng is not None else e.pid, "entries": [], "name_group": ng}
+            cards[ck] = card = {"pid": (NAME_PID + ng) if ng is not None else (DUP_PID + e.rec["group"]) if e.kind == "dedupe" else e.pid, "entries": [], "name_group": ng}
         card["entries"].append(e)
 
     pipelines = []
     for card in cards.values():
         pid = card["pid"]
-        rows = snap.by_pid.get(pid, [])
-        first = rows[0][1] if rows else {}
+        dup = duplicates.card_fields(card["entries"], snap) if pid.startswith(DUP_PID) else None
+        rows = dup["rows"] if dup else snap.by_pid.get(pid, [])
+        first = rows[0][1] if rows and not dup else {}
         rec0 = card["entries"][0].rec
         name = (first.get("PipelineName") or rec0.get("pipeline_name") or rec0.get("name")
                 or rec0.get("title") or "")
+        if dup:
+            name = dup["name"]
         if pid == SCOPE_PID:
             name = "Scope-level items (escalations, flags with no ProjectID)"
             if multi:
@@ -735,7 +779,7 @@ def build(dirs, country, commodity, snapshot=None, owners=None, data_dir=None,
             (lines if e.group == "line" else items).append(obj)
             recs[obj["key"]], ents[obj["key"]] = e.rec, e
         lines = _fold_status_covers(lines, recs, stats)
-        echoes = {l["key"] for l in lines if echo_moved(l, ents[l["key"]], research_snaps)}
+        echoes = {l["key"] for l in lines if echo_moved(l, ents[l["key"]], research_snaps, worklists)}
         if echoes:
             stats["value_moved"] = stats.get("value_moved", 0) + len(echoes)
             lines = [l for l in lines if l["key"] not in echoes]
@@ -758,6 +802,10 @@ def build(dirs, country, commodity, snapshot=None, owners=None, data_dir=None,
         }
         if pid.startswith("new:"):
             card_out["existing"] = _existing_by_name(snap, name, rec0)
+        if dup:
+            card_out.update({"dup": True, "dup_pids": dup["pids"], "country": dup["country"]})
+        elif not name_card:   # a name card spans many ProjectIDs: its tags speak for its own cells only
+            card_out["db_refs"] = _db_refs(snap, own, pid)
         if name_card:       # a name card spans both trackers (the owners tab is shared)
             card_out.update({"name_card": name_card, "commodity": "both"})
         pipelines.append(card_out)
@@ -1125,7 +1173,9 @@ def line_ops(line):
 # StartYear1 2027 -> 2026 after the 2026-10-02 push. Its refs backed the old value, so the line is
 # dropped, never offered (2026-10-08). Only a value that matched the snapshot the dir was researched
 # on is an echo: some ref records do carry a real proposal (an Operator filled on a blank cell, an
-# owner re-spelled), and those stay. No research snapshot on disk -> not provably an echo, kept.
+# owner re-spelled), and those stay. The dir's own worklist is read first: a snapshot re-pulled the
+# same day overwrites the research-time file under the same name (P7992 Cost, 2026-12-25). Neither
+# on disk -> not provably an echo, kept.
 ECHO_CLASSES = ("HAS_REF", "MISSING_REF")
 
 
@@ -1143,12 +1193,37 @@ class _SnapCache:
         return self.cache[name]
 
 
-def echo_moved(line, entry, snaps):
+class _WorklistCache:
+    """The sheet values each staging dir's worklist recorded, {(pid, sheet_row, ref_col): values}."""
+
+    def __init__(self, base):
+        self.base, self.cache = Path(base), {}
+
+    def get(self, dirp):
+        if dirp not in self.cache:
+            units = {}
+            for name in ("worklist.json", "worklist_full.json"):      # the full list wins
+                f = self.base / dirp / name
+                if f.exists():
+                    data = _read_json(f)
+                    for u in (data.get("units") or []) if isinstance(data, dict) else []:
+                        if isinstance(u.get("values"), dict):
+                            units[(u.get("project_id"), str(u.get("sheet_row")), u.get("ref_col"))] = u["values"]
+            self.cache[dirp] = units
+        return self.cache[dirp]
+
+
+def echo_moved(line, entry, snaps, worklists=None):
     """True for a ref-only line that echoes the value its dir was researched on, now off the sheet."""
     if line.get("kind") not in ("ref", "oo") or line.get("class_in") not in ECHO_CLASSES:
         return False
     if not any(o in ("fill", "change", "clear") for o in (line.get("ops") or line_ops(line))):
         return False
+    vals = line.get("proposed_values") or {}
+    rec = entry.rec
+    seen = worklists.get(entry.dir).get((entry.pid, str(rec.get("sheet_row")), rec.get("ref_col"))) if worklists else None
+    if seen and vals and all(c in seen and _same(seen[c], v) for c, v in vals.items()):
+        return True
     oo = line.get("kind") == "oo"
     snap = snaps.get(entry.rec_owners if oo else entry.rec_csv, 1 if oo else 2)
     rows = snap.by_pid.get(entry.pid) if snap else None
@@ -1157,7 +1232,6 @@ def echo_moved(line, entry, snaps):
     was = rows[0][1]
     if not oo:
         was = next((r for sr, r in rows if sr == entry.rec.get("sheet_row")), was)
-    vals = line.get("proposed_values") or {}
     return bool(vals) and all(c in was and _same(was[c], v) for c, v in vals.items())
 
 
@@ -1341,7 +1415,8 @@ def _attach_rivals(lines, items, stats):
     where it is the same value], value: rival_value(cols), concern_type, text, refs} and the
     concern gains `rival_lines` [line keys]. A differing candidate is a second proposal the
     reviewer decides between on the line (accept proposed / accept candidate); an agreeing one is
-    corroboration (a chip). A concern with blank candidates only, or on columns no line proposes,
+    corroboration (a chip), except for a concern about the row's identity (duplicate, existence):
+    accepting a value does not answer it, so it stays open (Baird 2026-12-30, P2583). A concern with blank candidates only, or on columns no line proposes,
     attaches to nothing here: it is the inline contested note and an Items-tab call, as before.
     An Owner<N>/Operator candidate the styler holds for a person (several owners in one cell, a
     slash between two names: Baird 2026-10-16, P6584 `TC Offshore / Kinetica Deepwater Express`;
@@ -1366,6 +1441,8 @@ def _attach_rivals(lines, items, stats):
                 if pv == "":
                     continue            # the line proposes nothing on C: no second proposal to weigh
                 (agrees.append(c) if pv == cont[c] else differs.__setitem__(c, cont[c]))
+            if asks_identity(it):
+                agrees = []             # accepting a value never closes a duplicate or existence concern
             if not differs and not agrees:
                 continue
             l.setdefault("rivals", []).append({

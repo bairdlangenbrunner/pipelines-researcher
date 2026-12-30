@@ -156,9 +156,9 @@ Every staging dir gets two sidecars, committed with the batch:
   P6011's ProposalMonth 6 → 9 accept as `…|ProposalYear`; `carry_forward` and `decisions.py` still
   understand that legacy form. `basis` = `review_data.basis(line)`, the hash of the backend
   cells the call was made against, which `publish.py` (drift) and `push.py` (stale) compare.
-  `decision` is `accept|hold|reject|suggest`; `note` is the reviewer's optional why: a note box appears
+  `decision` is `accept|hold|reject|suggest` (`suggest`: see Suggest below); `note` is the reviewer's optional why: a note box appears
   beside the buttons once a line has an accept, hold, reject or taken candidate, and editing it
-  re-saves that call (a suggestion takes its note in its own form); `ts` is ISO-8601 with timezone, stamped by the
+  re-saves that call; `ts` is ISO-8601 with timezone, stamped by the
   server along with `reviewer` (the client cannot set either). **A person is recorded by first +
   last initials, never a full name** (Baird 2026-10-01): `store.initials()` turns
   "Baird Langenbrunner" and `baird.langenbrunner@globalenergymonitor.org` into `BL` on every
@@ -183,7 +183,7 @@ sidecars on every request, so rebuilt datasets and reloads show decisions.
 Status value onto `Status [ref]` are two staged records for one decision, so the builder folds the
 ref record into the status line: no card of its own, its refs and verifications join the status
 card, and the line carries `covers` (one entry per folded record: key, dir, kind, classes, notes).
-Deciding the status line (accept / hold / reject / suggest, undo, backend sync) writes the same
+Deciding the status line (accept / hold / reject, undo, backend sync) writes the same
 record to every covered key in the same transaction, with `via` = the status line's key, so each
 staged record still has its own decision and the consumers below need no special case
 (`update_seed.py` skips `via` records: one suggestion, one unit). Folded only when the partner
@@ -203,15 +203,15 @@ own, one of three ways:
   button names each value). Pressing it is stored as a `suggest` whose `suggested_value` is the
   candidate (request `{key, rival: <concern key>}`; the record carries `rival`), plus a `confirmed`
   call on the concern (note "candidate accepted on <cols>") in the same write — so it reaches the
-  Update seed like any confirmed concern, and `push.py` writes the candidate's cells (the concern's `contested` columns, backed by the concern's refs) like any other suggest (Baird 2026-10-02). Accept / hold / reject / your own
-  suggest stay available and leave the concern alone. A `rival` request with any other decision,
+  Update seed like any confirmed concern, and `push.py` writes the candidate's cells (the concern's `contested` columns, backed by the concern's refs) like any other suggest (Baird 2026-10-02). Accept / hold / reject
+  stay available and leave the concern alone. A `rival` request with any other decision,
   on a line the concern has no differing candidate for, or naming an unknown key is refused (400,
   nothing written).
 - **Corroboration.** The concern's candidate equals the proposal: a "concern agrees" chip, and
   accepting the line records a `dismissed` call on the concern (note "resolved by accepted <col>
   fill", reviewer = the person) in the same write. Equality is on trimmed strings against
   `proposed_values[col]` (`store.proposed_on`; a status line's `proposed_status`); a blank candidate
-  never matches. Within one request, `confirmed` wins over `dismissed` for the same concern.
+  never matches. Within one request, `confirmed` wins over `dismissed` for the same concern. **A concern about the row's identity (`duplicate`, `existence`) is never closed this way (Baird 2026-12-30, P2583):** accepting a start year does not answer whether the row is the right pipeline, so it stays open until it gets its own call (`config.asks_identity`).
 - **Note only.** A concern with blank candidates (the current value is disputed, nothing offered)
   or on columns no line proposes stays an Items-tab call. Under a value row it is one line of
   context ("a validity concern also questions this cell … it stays an item to call"), shown only
@@ -238,15 +238,9 @@ Russia gas data.
 
 ## Suggest
 
-`s` (or the "suggest (s)" button) opens an inline form on the current line: **Suggested value**
-(prefilled with the proposed value for fill / owners-tab lines, the proposed status for status
-lines, the proposed `[ref]` cell text for ref lines; empty for routes) and **Note**. Enter or
-"Save suggestion" posts `decision: suggest` with `suggested_value` + `note` to `/api/decide`;
-Esc cancels. Either field may be empty but not both (400). The line then reads
-"suggested: <value> by <reviewer> <time>", counts as decided (a person's call: `store.reviewed`,
-the progress bar, the Decision filter's `suggest` option), is skipped by every bulk action, and
-shows in the session summary ("decided lines by call", "this session"). Clicking the pressed
-button or `u` undoes it. Re-opening the form on a suggested line prefills the earlier suggestion.
+The page has no suggest button (removed 2026-12-28). When another value is right, a reviewer holds the line and writes the value and its link in the note. A hold's note is not picked up by `update_seed.py` or `push.py`, so read the held lines' notes.
+
+`suggest` stays as a stored decision. It is what **accept candidate** writes, what `ledger.py decide --decision suggest` records for a call made in chat, and what the calls made before 2026-12-28 hold. Such a line reads "suggested: <value> by <reviewer> <time>", counts as decided (`store.reviewed`, the progress bar), is skipped by every bulk action, can be undone with `u`, and is listed under "suggested" in the Decision filter when the page has one.
 Paste surfaces never carry a suggestion; `scripts/update_seed.py` routes it to an Update worklist.
 `push.py` also writes a person's suggestion (2026-10-02): the suggested value goes to the cell it names —
 type `Column=value; Column2=value2`, or a bare value on a line with one proposed column, a status line,
@@ -276,6 +270,15 @@ output + `notes/push_concerns.csv` on apply). Rival suggests stay Update items.
 - `python scripts/apply_route_candidates.py --staging DIR ... --decisions` takes its PID list
   from the accepted `route` lines instead of `--pids` (both together, or none accepted, is
   refused). Plan / review / `--apply` are unchanged.
+
+## Duplicates tab
+
+A pair (or group) of rows that may be one pipeline entered twice is staged as `duplicates.json` in a staging dir, in the shape the LNG carriers page uses: `groups`, each with `id`, `label`, `why`, `sources`, `confidence` (`G`, or `Y` for a judgment call) and `calls`. A call is a delete (`row_id`, `live_row`, `name`, `duplicate_of`, `why`) or a keep (`row_ids`, `apart_from`, `why`), and an id is a ProjectID. `review_app/duplicates.py` holds the full description and reads it: each group is one card on the **duplicates** tab, with the rows side by side, then accept / hold / reject on each call and a list of the values only the row to delete has. That comparison is worked out from the newest snapshot at build time, so nothing about the rows is stored in the file.
+
+- An accepted delete is never pushed. `push.py` writes lines only, so the row is deleted by hand, on Baird's word, after any value worth keeping is moved to the kept row.
+- A `duplicate` concern on one of the rows that names another of them is left out of the page, because the tab asks the same question. Other concerns stay on the row's own card.
+- Corrections to the kept row are ordinary records in a `staged_resolutions.json` beside the file. Do not stage new values for a row proposed for deletion.
+- First run: `batches/united-states-oil/staging/duplicates-us-liquids-20261228/` (four US crude pairs).
 
 ## Items and calls
 
@@ -393,8 +396,9 @@ python review_app/import_log.py FILE.json --reviewer AL=researcher@globalenergym
   to the same link. A rebuilt page picks up the decisions a browser made on any earlier build,
   even one with a different set of staging folders (2026-10-14), and the shared log is the same collection. A page lays its owner's shared-log records over the build even when the log arrives after the 4-second load wait, and it never writes the shared log before that first read (both fixed 2026-10-14: before then, accepts made in another browser could show as fresh).
 - **Pull and import before every rebuild (2026-10-14).** `build_all.py` reads only the ledger, never the artifact's shared log, so a rebuild without an import first publishes a page that leaves out every click since the last import. Those clicks are not lost (they stay in the shared log and the clicking browser), but the page shows them as fresh anywhere else. Run steps 1 and 2 of "Bring them back" first, every time. The shared log is not an archive either: when a sheet re-sort changes a line's key, the page drops the old record from its document on the next save, which is harmless only once that record is in the ledger.
+- **No card without a note, and no card that offers an old value back (2026-12-25).** A `HAS_REF` / `MISSING_REF` record copies the value it checked. Once the sheet has moved on from that value the line is dropped (`review_data.echo_moved`), judged by the folder's own `worklist.json` / `worklist_full.json` first, because a snapshot pulled again the same day overwrites the research-time file. Every build then prints a `WARN` naming any undecided change that has no note: write the note, or fix why the line is there, before publishing.
 - **A moved line keeps its decision (2026-10-15).** When a sheet re-sort or a restaged file gives a decided line a new key, `build_static.py` runs the same carry-forward as `publish.py`: it writes the decision under the new key to the store `log` tab first, then the sidecar. Several orphaned records that agree (same decision, call, basis and suggested value) carry the latest one. Orphans that disagree are listed and not carried. A `--no-pull` build, or one whose pull failed, only reports the carries, so its page shows those lines fresh.
-- **Lines already on the sheet never count as to decide (2026-10-15).** The progress dialog, the tab counts and the left-list badge all skip them. They stay in the list, grayed, and the "hide done" switch hides them.
+- **Lines already on the sheet never count as to decide (2026-10-15).** The progress dialog, the tab counts and the left-list badge all skip them. They stay in the list, grayed, and the "hide done" switch hides them. A pipeline is done once none of its changes is left to decide, even with notes or concerns still open. An open question about whether it is a duplicate, or exists at all, keeps it listed until that question has a call (2026-12-30).
 - **Where decisions go.** `static_store.js` checks each decision against the dataset's key index
   the way `gas/Code.gs` does, then keeps the record in the browser and in the artifact's shared
   database (collection `logs`, one document per viewer id, device and 250 records). Reviewers see

@@ -172,6 +172,11 @@ def main(argv=None):
     print(f"{rep['label']}: {len(pipes)} pipelines, {sum(len(p['lines']) for p in pipes)} lines, "
           f"{sum(len(p['items']) for p in pipes)} items; {rep['decided']} lines already decided by a person; "
           f"snapshot {data['scope'].get('snapshot', '')}")
+    bare = [f"{p['pid']} {l.get('column') or l['kind']}" for p in pipes for l in p["lines"]
+            if l.get("severity") == "major" and not l.get("in_backend") and not l.get("reviewed")
+            and not str(l.get("notes") or "").strip()]
+    if bare:      # every suggestion a person decides carries a note (Baird 2026-12-25)
+        print(f"  WARN {len(bare)} undecided changes have no note: {', '.join(bare[:20])}")
     if rep["synced_in_memory"]:
         print(f"  {rep['synced_in_memory']} backend sync records shown in memory "
               "(lines the sheet already holds that no one had decided; not written)")

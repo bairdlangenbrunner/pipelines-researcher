@@ -480,3 +480,33 @@ def test_a_respelled_owner_keeps_its_refs_and_a_sentence_is_not_an_owner():
     assert not push.respelling("Owner1", "Gazprom PJSC", "Novatek PJSC")
     note = "Sakhalin Energy LLC (100.00%) — value confirmed correct, but the stake is not resolved"
     assert push.unstyled_names({"Owner1": note})[0][3].startswith("held: note text")
+
+
+def test_a_link_never_reaches_a_name_column(world, monkeypatch, tmp_path):
+    """P2687 / P2694, 2026-12-24: `ref_col` was the name column, so its refs overwrote the name."""
+    pid, line = next((p["pid"], l) for p in world["dataset"]["pipelines"] for l in p["lines"] if l["kind"] == "fill")
+    url = "https://example.org/annual-report"
+    bad = dict(line, ref_col="OtherEnglishNames", value_cols=["OtherEnglishNames"],
+               proposed_values={"OtherEnglishNames": "Gulf Coast NGL Express"}, proposed_refs=[url])
+    monkeypatch.setattr(push, "pushable_lines", lambda ds: [(pid, bad, "accept")])
+    monkeypatch.setattr(push, "staleness", lambda *a: "")
+    with pytest.raises(SystemExit, match="link into a name column"):
+        push.build_plan("gas")
+    plan, _, _ = push.build_plan("gas", hold_keys={bad["key"]})
+    assert plan == []
+    monkeypatch.setattr(push, "pushable_lines", lambda ds: [(pid, dict(bad, ref_col=""), "accept")])
+    plan, _, _ = push.build_plan("gas")
+    assert [p["after"] for p in plan if p["column"] == "OtherEnglishNames"] == ["Gulf Coast NGL Express"]
+    # the write step refuses a plan file holding one, before it reads or writes the sheet
+    cells = [{"tab": "Gas pipelines", "column": "Owner1", "cell": "A5", "before": "", "after": url}]
+    f = tmp_path / "plan.json"
+    f.write_text(push.json.dumps({"token": push.token(cells), "plan": cells, "meta": {}}))
+    monkeypatch.setattr(push, "gws", lambda *a, **k: pytest.fail("the sheet was touched"))
+    with pytest.raises(SystemExit, match="link into a name column"):
+        push.apply(f)
+
+
+def test_links_stay_allowed_where_they_belong():
+    url = "https://example.org/a"
+    assert push.links_in_names([("Status [ref]", url), ("Wiki", url), ("ResearcherNotes", url), ("Owner1 [ref]", url)]) == []
+    assert [c for c, _ in push.links_in_names([("SegmentName", url), ("Operator", url), ("PipelineName", "A-B")])] == ["SegmentName", "Operator"]

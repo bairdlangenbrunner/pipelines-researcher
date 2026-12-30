@@ -69,6 +69,11 @@ Rules (CLAUDE.md "Hard requirements"; docs/plans/2026-09-30_review-app.md §5):
     when each one is already in style (Baird 2026-10-22, P5585): there is no Operator2 column. A list with
     a slash, or with any name the styler would re-spell, is still refused. Owner cells keep one company each,
     even when the list is a ruled spelling (the ruling was made for an Operator cell; entity_style.owner_list).
+  * NO LINKS IN NAME COLUMNS (Baird 2026-12-30): a plan that would write a URL into a name column
+    (LINK_FREE_COLS, Owner<N>, Operator) is REFUSED and the cells listed, and --apply refuses such a plan
+    file before it writes anything. No flag overrides it. The usual cause is a staged record whose `ref_col`
+    is the name column itself: leave `ref_col` blank on those (P2687 and P2694, 2026-12-24, got two SEC
+    links in OtherEnglishNames instead of the name). --hold leaves the line out so the rest can go.
   * STYLE-ONLY lines (Baird 2026-10-05): a line flagged `style_only` (an owner-style batch: the entity is
     unchanged, only its spelling moves) stamps LastUpdated but leaves Researcher as it is -- the person
     who researched the ownership keeps the credit. A row with any non-style-only line is stamped in full
@@ -194,6 +199,16 @@ class Tab:
 # (Baird 2026-10-16), so a changed alias never counts as a changed value there
 ALIAS_COLS = {"OtherEnglishNames", "OtherLanguagePrimaryPipelineName",
               "OtherLanguageAlternativePipelineNames", "OtherLanguageSegmentName"}
+
+# columns that hold a name and never a link (Owner<N> / Operator are matched by NAME_COL)
+LINK_FREE_COLS = ALIAS_COLS | {"PipelineName", "SegmentName", "PipelineNetworkGrouping", "PipelineNetworkContainer"}
+LINK = re.compile(r"https?://|\bwww\.", re.I)
+
+
+def links_in_names(cells):
+    """The (column, value) pairs that would put a link in a name column."""
+    return [(c, str(v)) for c, v in cells
+            if (c in LINK_FREE_COLS or NAME_COL.fullmatch(str(c))) and LINK.search(str(v or ""))]
 
 
 # a reviewer's suggestion sometimes repeats the cell name before a URL (`URL1, Owner [ref]=URL2`),
@@ -531,6 +546,7 @@ def build_plan(commodity="gas", include_stale=False, allow_unstyled=False, count
     cells, skipped, meta, stale = {}, [], {}, []     # (tab, row, col) -> {"after", "before", "pid", "lines": [keys]}
     meta["__scope__"] = dict(zip(("id", "snapshot"), ledger.scope_of(ds)))
     concerns = []
+    linked = []                         # (line key, col, value) -- a link bound for a name column
     unstyled = []                       # (line key, col, value, styled) -- the owner-style guard
     row_lines = {}                      # (tab, row, pid) -> [style_only flags of the lines on it]
     lines = list(pushable_lines(ds))
@@ -659,7 +675,10 @@ def build_plan(commodity="gas", include_stale=False, allow_unstyled=False, count
                 continue
         # judged only on lines that stay in the plan: a superseded or stale line writes nothing (P7861's
         # 10-02 owner line, 2026-10-18, refused a plan it was never going to be part of)
-        unstyled += [(l["key"],) + u for u in unstyled_names(writes)]
+        links = links_in_names(writes.items())
+        linked += [(l["key"],) + x for x in links]
+        unstyled += [(l["key"],) + u for u in unstyled_names({c: v for c, v in writes.items()
+                                                              if c not in {x[0] for x in links}})]
         meta[l["key"]] = {"kind": l["kind"], "sheet_row": row, "ref_col": rc or l.get("column") or "", "decision": dec}
         if dec == "suggest":
             concerns += [dict(c, key=l["key"]) for c in geo_concerns(pid, row, writes, tab)]
@@ -675,6 +694,12 @@ def build_plan(commodity="gas", include_stale=False, allow_unstyled=False, count
                 cells[k] = {"before": tab.cell(row, c), "after": v, "pid": pid, "lines": []}
             cells[k]["lines"].append(l["key"])
             row_lines.setdefault((tname, row, pid), []).append(bool(l.get("style_only")))
+    if linked:
+        print(f"LINK IN A NAME COLUMN: {len(linked)} cell(s) (a staged record's `ref_col` must be a [ref] "
+              "column or blank; fix the record, or --hold the line, then re-plan):", file=sys.stderr)
+        for key, c, v in linked:
+            print(f"  {key} {c}: {v!r}", file=sys.stderr)
+        sys.exit("REFUSED: the plan would write a link into a name column")
     if unstyled:
         print(f"OWNER STYLE: {len(unstyled)} cell(s) would be written in a spelling the ownership team "
               "would not use (restyle: scripts/restyle_staged_owners.py; held: suggest the right value "
@@ -748,6 +773,9 @@ def apply(plan_path):
     pl = json.loads(Path(plan_path).read_text())
     plan = pl["plan"]
     assert token(plan) == pl["token"], "plan file was edited"
+    linked = links_in_names((p["column"], p["after"]) for p in plan)
+    if linked:
+        sys.exit(f"REFUSED: the plan would write a link into a name column: {linked}")
     # 1. pre-read with FORMULA: nothing may have changed since the plan, no formulas
     by_tab = {}
     for p in plan:

@@ -50,7 +50,7 @@ def test_suggest_and_concern_become_units(scope, capsys):
     assert u["source_dir"].endswith("deepsweep-x")
     r = by["research"]
     assert (r["project_id"], r["concern_type"], r["contested_columns"], r["call"], r["note"]) == \
-        ("P9001", "duplicate", ["Status"], "needs_research", "check the twin")
+        ("P9001", "attribution", ["Status"], "needs_research", "check the twin")
     # update-store shape: rows keyed by PID
     ch = seed["rows"]["P9002"]["changes"]["Capacity"]
     assert ch["new"] == "8.0" and ch["action"] == "suggest" and ch["evidence"] == "use the 2025 figure" and ch["old"] == ""

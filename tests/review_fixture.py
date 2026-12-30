@@ -114,7 +114,7 @@ def _deepsweep_records():
              value_cols=["Capacity"], primary_value_col="Capacity", values={"Capacity": "500"},
              proposed_refs=["http://already.example/cap"], verifications=v, tier="high"),
         # ITEMS
-        _rec("P9001", 4, "__VALIDITY__", "VALIDITY", "UNRESOLVED", verdict="concern", concern_type="duplicate",
+        _rec("P9001", 4, "__VALIDITY__", "VALIDITY", "UNRESOLVED", verdict="concern", concern_type="attribution",
              recommendation="check", contested={"Status": ""}),
         # a sheet-vs-wiki diff stays in the staging dir but is NOT a review-app item (2026-10-02)
         _rec("P9004", 7, "__WIKIDIFF__", "WIKIDIFF", "WIKI_UPDATE", field="Status", sheet_value="construction"),
