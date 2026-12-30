@@ -1,0 +1,398 @@
+{
+ "meta": {
+  "commodity": "oil",
+  "mode": "update",
+  "run": "update-p0131-legacy-system-20261230",
+  "purpose": "P0131 is the older South Texas system: take off the Eagle Ford Expansion figures and give it its own. P2596 Rancho I is marked abandoned by the state.",
+  "scope": {
+   "tracker": "oil",
+   "country": "United States",
+   "csv": "GOIT_oil_ngl_snapshot_20261228.csv",
+   "owners_csv": "GEM_operators_owners_snapshot_20261228.csv",
+   "province": "",
+   "exclude_network_regex": "",
+   "exclude_pids": [],
+   "pids": [
+    "P0131",
+    "P2596"
+   ]
+  }
+ },
+ "resolutions": [
+  {
+   "project_id": "P0131",
+   "tab": "oil",
+   "sheet_row": 351,
+   "pipeline_name": "South Texas Crude Oil Pipeline System (Enterprise)",
+   "segment_name": "Mainline",
+   "ref_col": "",
+   "value_cols": [
+    "SegmentName"
+   ],
+   "primary_value_col": "SegmentName",
+   "values": {
+    "SegmentName": "Legacy system"
+   },
+   "primary_value": "Legacy system",
+   "current_ref": "",
+   "class_in": "FILL",
+   "class_out": "REFS_ADDED",
+   "proposed_refs": [
+    "https://www.sec.gov/Archives/edgar/data/857644/000085764409000021/tppform10k_123108.htm",
+    "https://www.sec.gov/Archives/edgar/data/1061219/000106121913000011/epdform10k_123112.htm"
+   ],
+   "verifications": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/857644/000085764409000021/tppform10k_123108.htm",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "South Texas System, 1,150 miles of small diameter pipeline"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1061219/000106121913000011/epdform10k_123112.htm",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "Eagle Ford expansion of our South Texas Crude Oil Pipeline System"
+    }
+   ],
+   "tier": "medium",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "I propose renaming this segment from Mainline to Legacy system. The row is the older pipeline system, not the 2012 Eagle Ford Expansion.\n\nWhere to find it\n- TEPPCO annual report for 2008: https://www.sec.gov/Archives/edgar/data/857644/000085764409000021/tppform10k_123108.htm . The crude oil pipeline table lists the South Texas System, \"1,150 miles of small diameter pipeline\".\n- Enterprise annual report for 2012: https://www.sec.gov/Archives/edgar/data/1061219/000106121913000011/epdform10k_123112.htm . It calls the new line the \"Eagle Ford expansion of our South Texas Crude Oil Pipeline System\".\n\nWhy\n- The system was running years before the expansion opened in June 2012.\n- The expansion has its own row, P2527. Rancho I and Rancho II are P2596 and P2595.\n- \"Legacy system\" is my description. No source uses it as a name.",
+   "wiki": "https://www.gem.wiki/South_Texas_Crude_Oil_Pipeline_System_(Enterprise)"
+  },
+  {
+   "project_id": "P0131",
+   "tab": "oil",
+   "sheet_row": 351,
+   "pipeline_name": "South Texas Crude Oil Pipeline System (Enterprise)",
+   "segment_name": "Mainline",
+   "ref_col": "",
+   "value_cols": [
+    "OtherEnglishNames"
+   ],
+   "primary_value_col": "OtherEnglishNames",
+   "values": {
+    "OtherEnglishNames": "South Texas System; TEPPCO South Texas Crude Lines"
+   },
+   "primary_value": "South Texas System; TEPPCO South Texas Crude Lines",
+   "current_ref": "",
+   "class_in": "FILL",
+   "class_out": "REFS_ADDED",
+   "proposed_refs": [
+    "https://www.sec.gov/Archives/edgar/data/857644/000085764409000021/tppform10k_123108.htm",
+    "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=SYSTEM_NAME=%27TEPPCO+SOUTH+TEXAS+CRUDE+LINES%27+AND+STATUS=%27In+Service%27+AND+DIAMETER%3C24+AND+SUBSYSTEM_NAME+NOT+LIKE+%27MIDLAND%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,STATUS,T4PERMIT,T4PERMIT_MILES,COMMODITY_DESCRIPTION&returnGeometry=false&f=json"
+   ],
+   "verifications": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/857644/000085764409000021/tppform10k_123108.htm",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "South Texas System"
+    },
+    {
+     "url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=SYSTEM_NAME=%27TEPPCO+SOUTH+TEXAS+CRUDE+LINES%27+AND+STATUS=%27In+Service%27+AND+DIAMETER%3C24+AND+SUBSYSTEM_NAME+NOT+LIKE+%27MIDLAND%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,STATUS,T4PERMIT,T4PERMIT_MILES,COMMODITY_DESCRIPTION&returnGeometry=false&f=json",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "TEPPCO SOUTH TEXAS CRUDE LINES"
+    }
+   ],
+   "tier": "medium",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "I propose replacing the other names on this row. The current ones belong to other rows.\n\nWhere to find it\n- TEPPCO annual report for 2008: https://www.sec.gov/Archives/edgar/data/857644/000085764409000021/tppform10k_123108.htm . The crude oil pipeline table uses \"South Texas System\".\n- Texas Railroad Commission pipeline map data: https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=SYSTEM_NAME=%27TEPPCO+SOUTH+TEXAS+CRUDE+LINES%27+AND+STATUS=%27In+Service%27+AND+DIAMETER%3C24+AND+SUBSYSTEM_NAME+NOT+LIKE+%27MIDLAND%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,STATUS,T4PERMIT,T4PERMIT_MILES,COMMODITY_DESCRIPTION&returnGeometry=false&f=json . The system name is \"TEPPCO SOUTH TEXAS CRUDE LINES\".\n\nWhy\n- Eagle Ford Expansion is row P2527.\n- Rancho I and Rancho II are rows P2596 and P2595.",
+   "wiki": "https://www.gem.wiki/South_Texas_Crude_Oil_Pipeline_System_(Enterprise)"
+  },
+  {
+   "project_id": "P0131",
+   "tab": "oil",
+   "sheet_row": 351,
+   "pipeline_name": "South Texas Crude Oil Pipeline System (Enterprise)",
+   "segment_name": "Mainline",
+   "ref_col": "Length [ref]",
+   "value_cols": [
+    "LengthKnown",
+    "LengthKnownUnits"
+   ],
+   "primary_value_col": "LengthKnown",
+   "values": {
+    "LengthKnown": "261.26",
+    "LengthKnownUnits": "mi"
+   },
+   "primary_value": "261.26",
+   "current_ref": "https://www.sec.gov/Archives/edgar/data/1061219/000106121915000007/form10k.htm, https://www.ogj.com/pipelines-transportation/pipelines/article/17273974/eagle-ford-oil-pipeline-due-july-start-up, https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=T4PERMIT+IN+(%2704568%27,%2709127%27)+AND+DIAMETER+%3E%3D+24+AND+OPERATOR+LIKE+%27%25ENTERPRISE+CRUDE%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT,T4PERMIT_MILES,COMMODITY_DESCRIPTION&returnGeometry=false&f=json",
+   "class_in": "FILL",
+   "class_out": "REFS_ADDED",
+   "proposed_refs": [
+    "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=SYSTEM_NAME=%27TEPPCO+SOUTH+TEXAS+CRUDE+LINES%27+AND+STATUS=%27In+Service%27+AND+DIAMETER%3C24+AND+SUBSYSTEM_NAME+NOT+LIKE+%27MIDLAND%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,STATUS,T4PERMIT,T4PERMIT_MILES,COMMODITY_DESCRIPTION&returnGeometry=false&f=json"
+   ],
+   "verifications": [
+    {
+     "url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=SYSTEM_NAME=%27TEPPCO+SOUTH+TEXAS+CRUDE+LINES%27+AND+STATUS=%27In+Service%27+AND+DIAMETER%3C24+AND+SUBSYSTEM_NAME+NOT+LIKE+%27MIDLAND%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,STATUS,T4PERMIT,T4PERMIT_MILES,COMMODITY_DESCRIPTION&returnGeometry=false&f=json",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "sum of T4PERMIT_MILES over 55 in-service records = 261.26"
+    }
+   ],
+   "tier": "medium",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "I propose changing the length from 147 miles to 261.26 miles. This is the older pipe still in service.\n\nWhere to find it\n- Texas Railroad Commission pipeline map data: https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=SYSTEM_NAME=%27TEPPCO+SOUTH+TEXAS+CRUDE+LINES%27+AND+STATUS=%27In+Service%27+AND+DIAMETER%3C24+AND+SUBSYSTEM_NAME+NOT+LIKE+%27MIDLAND%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,STATUS,T4PERMIT,T4PERMIT_MILES,COMMODITY_DESCRIPTION&returnGeometry=false&f=json . I added up the T4PERMIT_MILES field for all 55 records.\n\nWhy\n- 147 miles is the Eagle Ford Expansion, which is row P2527.\n- The count takes in lines under 24 inches that the state lists as in service. That leaves out the Eagle Ford and Rancho lines.\n- It also leaves out the 31.2-mile Midland to Sealy segment, which belongs to a different pipeline.\n- It includes short lines between gathering points in the Eagle Ford area.\n- An empty length would make the sheet use the mapped route, 678 km, which includes the expansion.\n\nWhat I could not find\n- No company report gives a length for the older lines alone. The total is my sum.\n- The system was longer before. TEPPCO gave 1,150 miles for 2008. The state now lists many of its lines as abandoned.",
+   "wiki": "https://www.gem.wiki/South_Texas_Crude_Oil_Pipeline_System_(Enterprise)"
+  },
+  {
+   "project_id": "P0131",
+   "tab": "oil",
+   "sheet_row": 351,
+   "pipeline_name": "South Texas Crude Oil Pipeline System (Enterprise)",
+   "segment_name": "Mainline",
+   "ref_col": "Diameter [ref]",
+   "value_cols": [
+    "Diameter",
+    "DiameterUnits"
+   ],
+   "primary_value_col": "Diameter",
+   "values": {
+    "Diameter": "6, 8, 10, 12, 16",
+    "DiameterUnits": "in"
+   },
+   "primary_value": "6, 8, 10, 12, 16",
+   "current_ref": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=T4PERMIT+IN+(%2704568%27,%2709127%27)+AND+DIAMETER+%3E%3D+24+AND+OPERATOR+LIKE+%27%25ENTERPRISE+CRUDE%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT,T4PERMIT_MILES,COMMODITY_DESCRIPTION&returnGeometry=false&f=json, https://www.ogj.com/pipelines-transportation/pipelines/article/17273974/eagle-ford-oil-pipeline-due-july-start-up",
+   "class_in": "FILL",
+   "class_out": "REFS_ADDED",
+   "proposed_refs": [
+    "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=SYSTEM_NAME=%27TEPPCO+SOUTH+TEXAS+CRUDE+LINES%27+AND+STATUS=%27In+Service%27+AND+DIAMETER%3C24+AND+SUBSYSTEM_NAME+NOT+LIKE+%27MIDLAND%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,STATUS,T4PERMIT,T4PERMIT_MILES,COMMODITY_DESCRIPTION&returnGeometry=false&f=json"
+   ],
+   "verifications": [
+    {
+     "url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=SYSTEM_NAME=%27TEPPCO+SOUTH+TEXAS+CRUDE+LINES%27+AND+STATUS=%27In+Service%27+AND+DIAMETER%3C24+AND+SUBSYSTEM_NAME+NOT+LIKE+%27MIDLAND%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,STATUS,T4PERMIT,T4PERMIT_MILES,COMMODITY_DESCRIPTION&returnGeometry=false&f=json",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "6.63, 8.63, 10.75, 12.75, 16"
+    }
+   ],
+   "tier": "medium",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "I propose changing the diameter from 24 inches to 6, 8, 10, 12, and 16 inches.\n\nWhere to find it\n- Texas Railroad Commission pipeline map data: https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=SYSTEM_NAME=%27TEPPCO+SOUTH+TEXAS+CRUDE+LINES%27+AND+STATUS=%27In+Service%27+AND+DIAMETER%3C24+AND+SUBSYSTEM_NAME+NOT+LIKE+%27MIDLAND%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,STATUS,T4PERMIT,T4PERMIT_MILES,COMMODITY_DESCRIPTION&returnGeometry=false&f=json . The DIAMETER field shows 6.63, 8.63, 10.75, 12.75, and 16. The first four are the outside measurements of 6, 8, 10, and 12 inch pipe.\n\nWhy\n- 24 inches is the Eagle Ford Expansion, which is row P2527.\n- The longest older lines are Hope to Sealy, 72.88 miles of 8 inch pipe, and West Columbia to Shaver Junction, 44.01 miles of 16 inch pipe.",
+   "wiki": "https://www.gem.wiki/South_Texas_Crude_Oil_Pipeline_System_(Enterprise)"
+  },
+  {
+   "project_id": "P0131",
+   "tab": "oil",
+   "sheet_row": 351,
+   "pipeline_name": "South Texas Crude Oil Pipeline System (Enterprise)",
+   "segment_name": "Mainline",
+   "ref_col": "Capacity [ref]",
+   "value_cols": [
+    "Capacity",
+    "CapacityUnits"
+   ],
+   "primary_value_col": "Capacity",
+   "values": {
+    "Capacity": "",
+    "CapacityUnits": ""
+   },
+   "primary_value": "",
+   "current_ref": "https://www.sec.gov/Archives/edgar/data/1061219/000106121915000007/form10k.htm, https://www.ogj.com/pipelines-transportation/pipelines/article/17273974/eagle-ford-oil-pipeline-due-july-start-up, https://www.upi.com/Energy-News/2012/06/08/Enterprise-moves-oil-to-US-gulf-coast/91361339154835/",
+   "class_in": "FILL",
+   "class_out": "REFS_ADDED",
+   "proposed_refs": [],
+   "verifications": [],
+   "tier": "medium",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "I propose clearing the capacity. 350,000 barrels per day belongs to the Eagle Ford Expansion.\n\nWhy\n- Enterprise's annual report for 2014: https://www.sec.gov/Archives/edgar/data/1061219/000106121915000007/form10k.htm . The crude oil pipelines section gives these figures to the Eagle Ford Expansion, which is row P2527.\n\nWhat I could not find\n- I found no capacity for the older lines in the TEPPCO annual reports for 1998, 2000, and 2008 or the Enterprise annual reports for 2011, 2012, and 2014.",
+   "wiki": "https://www.gem.wiki/South_Texas_Crude_Oil_Pipeline_System_(Enterprise)"
+  },
+  {
+   "project_id": "P0131",
+   "tab": "oil",
+   "sheet_row": 351,
+   "pipeline_name": "South Texas Crude Oil Pipeline System (Enterprise)",
+   "segment_name": "Mainline",
+   "ref_col": "Start [ref]",
+   "value_cols": [
+    "StartYear1"
+   ],
+   "primary_value_col": "StartYear1",
+   "values": {
+    "StartYear1": ""
+   },
+   "primary_value": "",
+   "current_ref": "https://www.ogj.com/pipelines-transportation/pipelines/article/17273974/eagle-ford-oil-pipeline-due-july-start-up, https://www.upi.com/Energy-News/2012/06/08/Enterprise-moves-oil-to-US-gulf-coast/91361339154835/",
+   "class_in": "FILL",
+   "class_out": "REFS_ADDED",
+   "proposed_refs": [],
+   "verifications": [],
+   "tier": "medium",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "I propose clearing the start year. 2012 is when the Eagle Ford Expansion opened.\n\nWhy\n- Enterprise annual report for 2012: https://www.sec.gov/Archives/edgar/data/1061219/000106121913000011/epdform10k_123112.htm . It says the expansion began operating in June 2012.\n- TEPPCO annual report for 1998: https://www.sec.gov/Archives/edgar/data/857644/0000950129-99-000921.txt . It already describes the South Texas System, with 550 miles of pipeline. So the system was running by then.\n\nWhat I could not find\n- I found no source for the year the older lines first opened.",
+   "wiki": "https://www.gem.wiki/South_Texas_Crude_Oil_Pipeline_System_(Enterprise)"
+  },
+  {
+   "project_id": "P0131",
+   "tab": "oil",
+   "sheet_row": 351,
+   "pipeline_name": "South Texas Crude Oil Pipeline System (Enterprise)",
+   "segment_name": "Mainline",
+   "ref_col": "StartLocation [ref]",
+   "value_cols": [
+    "StartPrefecture/District"
+   ],
+   "primary_value_col": "StartPrefecture/District",
+   "values": {
+    "StartPrefecture/District": ""
+   },
+   "primary_value": "",
+   "current_ref": "https://www.sec.gov/Archives/edgar/data/1061219/000106121915000007/form10k.htm, https://www.ogj.com/pipelines-transportation/pipelines/article/17273974/eagle-ford-oil-pipeline-due-july-start-up",
+   "class_in": "FILL",
+   "class_out": "REFS_ADDED",
+   "proposed_refs": [],
+   "verifications": [],
+   "tier": "medium",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "I propose clearing Wilson County as the start. The state stays as Texas.\n\nWhy\n- Enterprise's annual report for 2014: https://www.sec.gov/Archives/edgar/data/1061219/000106121915000007/form10k.htm . The crude oil pipelines section gives these figures to the Eagle Ford Expansion, which is row P2527.\n- The older system has several starting points, so no single county fits.",
+   "wiki": "https://www.gem.wiki/South_Texas_Crude_Oil_Pipeline_System_(Enterprise)"
+  },
+  {
+   "project_id": "P0131",
+   "tab": "oil",
+   "sheet_row": 351,
+   "pipeline_name": "South Texas Crude Oil Pipeline System (Enterprise)",
+   "segment_name": "Mainline",
+   "ref_col": "EndLocation [ref]",
+   "value_cols": [
+    "EndLocation"
+   ],
+   "primary_value_col": "EndLocation",
+   "values": {
+    "EndLocation": "Houston"
+   },
+   "primary_value": "Houston",
+   "current_ref": "https://www.sec.gov/Archives/edgar/data/1061219/000106121915000007/form10k.htm, https://www.ogj.com/pipelines-transportation/pipelines/article/17273974/eagle-ford-oil-pipeline-due-july-start-up",
+   "class_in": "FILL",
+   "class_out": "REFS_ADDED",
+   "proposed_refs": [
+    "https://www.sec.gov/Archives/edgar/data/857644/000085764409000021/tppform10k_123108.htm"
+   ],
+   "verifications": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/857644/000085764409000021/tppform10k_123108.htm",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "South Central Texas to Houston, Texas area"
+    }
+   ],
+   "tier": "medium",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "I propose changing the end from Sealy to Houston.\n\nWhere to find it\n- TEPPCO annual report for 2008: https://www.sec.gov/Archives/edgar/data/857644/000085764409000021/tppform10k_123108.htm . The crude oil pipeline table says \"South Central Texas to Houston, Texas area\".\n\nWhy\n- Sealy is where the Eagle Ford Expansion ends. That is row P2527.\n- Some older lines also end at Sealy. The West Columbia line runs on to Shaver Junction.",
+   "wiki": "https://www.gem.wiki/South_Texas_Crude_Oil_Pipeline_System_(Enterprise)"
+  },
+  {
+   "project_id": "P0131",
+   "tab": "oil",
+   "sheet_row": 351,
+   "pipeline_name": "South Texas Crude Oil Pipeline System (Enterprise)",
+   "segment_name": "Mainline",
+   "ref_col": "Status [ref]",
+   "value_cols": [
+    "Status"
+   ],
+   "primary_value_col": "Status",
+   "values": {
+    "Status": "operating"
+   },
+   "primary_value": "operating",
+   "current_ref": "https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm, https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=T4PERMIT+IN+(%2704568%27,%2709127%27)+AND+DIAMETER+%3E%3D+24+AND+OPERATOR+LIKE+%27%25ENTERPRISE+CRUDE%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,T4PERMIT,T4PERMIT_MILES,COMMODITY_DESCRIPTION&returnGeometry=false&f=json",
+   "class_in": "FILL",
+   "class_out": "REFS_ADDED",
+   "proposed_refs": [
+    "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=SYSTEM_NAME=%27TEPPCO+SOUTH+TEXAS+CRUDE+LINES%27+AND+STATUS=%27In+Service%27+AND+DIAMETER%3C24+AND+SUBSYSTEM_NAME+NOT+LIKE+%27MIDLAND%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,STATUS,T4PERMIT,T4PERMIT_MILES,COMMODITY_DESCRIPTION&returnGeometry=false&f=json"
+   ],
+   "verifications": [
+    {
+     "url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=SYSTEM_NAME=%27TEPPCO+SOUTH+TEXAS+CRUDE+LINES%27+AND+STATUS=%27In+Service%27+AND+DIAMETER%3C24+AND+SUBSYSTEM_NAME+NOT+LIKE+%27MIDLAND%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,STATUS,T4PERMIT,T4PERMIT_MILES,COMMODITY_DESCRIPTION&returnGeometry=false&f=json",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "STATUS = In Service, 55 records"
+    }
+   ],
+   "tier": "high",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "The status stays operating. I propose adding a source that covers the older lines.\n\nWhere to find it\n- Texas Railroad Commission pipeline map data: https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=SYSTEM_NAME=%27TEPPCO+SOUTH+TEXAS+CRUDE+LINES%27+AND+STATUS=%27In+Service%27+AND+DIAMETER%3C24+AND+SUBSYSTEM_NAME+NOT+LIKE+%27MIDLAND%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,STATUS,T4PERMIT,T4PERMIT_MILES,COMMODITY_DESCRIPTION&returnGeometry=false&f=json . The STATUS field says \"In Service\" for all 55 records.\n\nWhy\n- The state map link now in the cell covers only lines of 24 inches and wider.",
+   "wiki": "https://www.gem.wiki/South_Texas_Crude_Oil_Pipeline_System_(Enterprise)"
+  },
+  {
+   "sheet_row": 696,
+   "project_id": "P2596",
+   "pipeline_name": "South Texas Crude Oil Pipeline System (Enterprise)",
+   "segment_name": "Rancho I Oil Pipeline",
+   "wiki": "https://www.gem.wiki/South_Texas_Crude_Oil_Pipeline_System_(Enterprise)",
+   "ref_col": "Status [ref]",
+   "value_cols": [
+    "Status"
+   ],
+   "primary_value_col": "Status",
+   "values": {
+    "Status": "retired"
+   },
+   "primary_value": "retired",
+   "current_ref": "",
+   "class_in": "FILL",
+   "class_out": "REFS_ADDED",
+   "proposed_refs": [
+    "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=OPERATOR=%27ENTERPRISE+CRUDE+PIPELINE+LLC%27+AND+SUBSYSTEM_NAME+LIKE+%27RANCHO%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,STATUS,T4PERMIT,T4PERMIT_MILES,COMMODITY_DESCRIPTION&returnGeometry=false&f=json"
+   ],
+   "verifications": [
+    {
+     "url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=OPERATOR=%27ENTERPRISE+CRUDE+PIPELINE+LLC%27+AND+SUBSYSTEM_NAME+LIKE+%27RANCHO%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,STATUS,T4PERMIT,T4PERMIT_MILES,COMMODITY_DESCRIPTION&returnGeometry=false&f=json",
+     "ok": true,
+     "contains_value": true,
+     "name_found": true,
+     "note": "RANCHO SEALY TO GENOA JUNCTION, 24 in, 58.75 miles, STATUS Abandoned"
+    }
+   ],
+   "tier": "medium",
+   "independent": false,
+   "source_language": "en",
+   "researcher_notes": "I propose changing the status from operating to retired. The Texas Railroad Commission marks almost all of this line as abandoned.\n\nWhere to find it\n- Texas Railroad Commission pipeline map data: https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=OPERATOR=%27ENTERPRISE+CRUDE+PIPELINE+LLC%27+AND+SUBSYSTEM_NAME+LIKE+%27RANCHO%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,STATUS,T4PERMIT,T4PERMIT_MILES,COMMODITY_DESCRIPTION&returnGeometry=false&f=json . Four records are named RANCHO SEALY TO GENOA JUNCTION. They add up to 58.75 miles of 24 inch crude oil pipe. The STATUS field says \"Abandoned\" on all four.\n\nWhy\n- The row is 63 miles from Sealy to the ECHO terminal. The abandoned piece is 58.75 miles of that.\n- The last 4.25 miles, RANCHO GENOA JCT. TO ECHO, are still \"In Service\".\n- An earlier check of this row, on December 18, called the line active. That was a mistake. The state map link it used did not show the STATUS field.\n- Enterprise's annual report for 2014 lists Rancho I at 63 miles: https://www.sec.gov/Archives/edgar/data/1061219/000106121915000007/form10k.htm . That is the newest company statement found for this line.\n\nWhat I could not find\n- I found no company statement that the line was closed, and no date for it. The stop year stays blank.\n- This is one source, so please check it before accepting."
+  },
+  {
+   "project_id": "P0131",
+   "sheet_row": 351,
+   "pipeline_name": "South Texas Crude Oil Pipeline System (Enterprise)",
+   "segment_name": "Mainline",
+   "wiki": "https://www.gem.wiki/South_Texas_Crude_Oil_Pipeline_System_(Enterprise)",
+   "ref_col": "__VALIDITY__",
+   "value_cols": [],
+   "primary_value_col": null,
+   "values": {},
+   "primary_value": "",
+   "current_ref": "",
+   "class_in": "VALIDITY",
+   "class_out": "UNRESOLVED",
+   "proposed_refs": [],
+   "verifications": [],
+   "tier": "low",
+   "independent": false,
+   "source_language": "en",
+   "verdict": "concern",
+   "concern_type": "route",
+   "researcher_notes": "The mapped route on this row covers more than the older South Texas lines. It needs a person to decide what to keep.\n\nWhat the route shows\n- The route is about 421 miles long. The older lines still in service add up to 261.26 miles.\n- It also draws the Eagle Ford Expansion, which is row P2527.\n- It also draws the line from Sealy to the ECHO terminal, which belongs to the Rancho rows.\n- It also draws several lines the state now marks as abandoned.\n- The route note on the sheet already asks \"includes eagle ford and rancho?\"\n\nWhere to find the older lines\n- Texas Railroad Commission pipeline map data: https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/13/query?where=SYSTEM_NAME=%27TEPPCO+SOUTH+TEXAS+CRUDE+LINES%27+AND+STATUS=%27In+Service%27+AND+DIAMETER%3C24+AND+SUBSYSTEM_NAME+NOT+LIKE+%27MIDLAND%25%27&outFields=OPERATOR,SYSTEM_NAME,SUBSYSTEM_NAME,DIAMETER,STATUS,T4PERMIT,T4PERMIT_MILES,COMMODITY_DESCRIPTION&returnGeometry=false&f=json . These are the 55 records still in service. The same map layer also holds their shapes, so a new route can be drawn from it.\n\nWhy I did not propose a new route\n- The sheet grades the current route as high accuracy. A route with that grade is not replaced without a person's decision.",
+   "recommendation": "Decide whether to redraw this route from the state map, using only the older lines still in service."
+  }
+ ]
+}

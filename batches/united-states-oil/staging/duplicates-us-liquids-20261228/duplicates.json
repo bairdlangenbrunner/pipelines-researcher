@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "commodity": "oil",
+    "mode": "update",
+    "run": "duplicates-us-liquids-20261228",
+    "built": "2026-12-28",
+    "scope": {
+      "tracker": "oil",
+      "country": "United States",
+      "csv": "GOIT_oil_ngl_snapshot_20261228.csv",
+      "owners_csv": "GEM_operators_owners_snapshot_20261228.csv"
+    }
+  },
+  "groups": [
+    {
+      "id": "p6528-p3159",
+      "label": "Port Neches Link",
+      "match_keys": [
+        "start and end",
+        "length",
+        "diameter",
+        "capacity",
+        "start date"
+      ],
+      "why": "Both rows describe the 5-mile crude line from Nederland to Motiva's terminal in Port Neches, Texas.\n\n- EIA's article describes one Port Neches Link of 630,000 barrels per day, developed by Port Neches Link, LLC.\n- EIA's liquids pipeline project list has one entry, completed in early 2023: 5 miles, 36 and 30 inches, 630,000 barrels per day (sheet Pipeline_projects, row 241).",
+      "sources": [
+        "https://www.eia.gov/todayinenergy/detail.php?id=63484",
+        "https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx"
+      ],
+      "confidence": "G",
+      "calls": [
+        {
+          "action": "delete",
+          "row_id": "P6528",
+          "live_row": 1435,
+          "name": "Keystone Port Neches Link",
+          "duplicate_of": [
+            "P3159"
+          ],
+          "why": "P3159 is the fuller row. It has the project company as owner, proposal and construction dates, and a route. P6528 has no route.\n\nBefore deleting: P6528 has a pipeline type and a background note that P3159 does not."
+        }
+      ]
+    },
+    {
+      "id": "p2618-p0031",
+      "label": "Southern Access Extension",
+      "match_keys": [
+        "start and end",
+        "diameter",
+        "capacity",
+        "start date",
+        "owner"
+      ],
+      "why": "Both rows describe the 24-inch crude line from Flanagan to Patoka, Illinois, that entered service in December 2015. Enbridge calls it Line 63.\n\n- The owner's audited accounts describe one 168-mile, 24-inch line from Flanagan to Patoka with an initial capacity of 300,000 barrels per day.\n- Enbridge's asset fact sheet lists it as Southern Access Extension Pipeline (Line 63), pages 58 and 59.",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1552000/000155200017000067/mplxex99-3saxauditedfinanc.htm",
+        "https://www.enbridge.com/~/media/Enb/Documents/Factsheets/FS_EnergyInfrastructureAssets.pdf?la=en"
+      ],
+      "confidence": "G",
+      "calls": [
+        {
+          "action": "delete",
+          "row_id": "P2618",
+          "live_row": 761,
+          "name": "Enbridge Line 61 Oil Pipeline",
+          "duplicate_of": [
+            "P0031"
+          ],
+          "why": "P0031 has the right name, its own wiki page, a cost, and a better route. P2618 is filed under Line 61, a different 42-inch line that ends where this one starts."
+        }
+      ]
+    },
+    {
+      "id": "p5483-p2513",
+      "label": "Patoka-to-Catlettsburg Expansion",
+      "match_keys": [
+        "segment name",
+        "capacity",
+        "start year",
+        "owner"
+      ],
+      "why": "Both rows describe the 14,000 barrels per day expansion of Marathon's Patoka-to-Catlettsburg crude line. The line belongs to neither Ozark nor Capline.\n\n- EIA's liquids pipeline project list has one entry for it, completed in 2012: capacity went from 256,000 to 270,000 barrels per day (sheet Pipeline_projects, row 24).\n- MPLX's 2013 annual report describes one Patoka-to-Catlettsburg line and says the upgrade was completed in 2013, a year later than EIA.\n- The two filings around the project agree on the size. MPLX's 2012 annual report gives the line a capacity of 256,000 barrels per day, and its 2013 report gives 270,000. Neither report describes a second expansion.",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1552000/000119312513124428/d453381d10k.htm",
+        "https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx",
+        "https://www.sec.gov/Archives/edgar/data/1552000/000155200014000004/mplx-20131231x10k.htm"
+      ],
+      "confidence": "G",
+      "calls": [
+        {
+          "action": "delete",
+          "row_id": "P5483",
+          "live_row": 441,
+          "name": "Ozark Crude Oil Pipeline",
+          "duplicate_of": [
+            "P2513"
+          ],
+          "why": "P2513 has a route and P5483 does not. P5483 has nothing that P2513 lacks except its name and wiki link.\n\nP2513 was renamed from Capline Oil Pipeline to Patoka-to-Catlettsburg Oil Pipeline on December 28, 2026."
+        }
+      ]
+    }
+  ]
+}

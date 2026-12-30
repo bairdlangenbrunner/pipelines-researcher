@@ -1,0 +1,370 @@
+These open concerns look safe to close. Each was read against the sheet as of December 28, 2026. Nothing has been closed.
+
+Each line gives the pipeline ID, its name, the kind of concern, and why it can close.
+
+## Already fixed on the sheet, or already suggested on another line (103)
+
+- P0750, Minsk-Kaliningrad Interconnection Gas Pipeline, spec: A line proposing 2.50 bcm/y already exists and is on hold.
+- P0752, Nord Stream 2 Gas Pipeline, spec: The sheet holds 1153 mm and a 1150 mm line was accepted.
+- P0752, Nord Stream 2 Gas Pipeline, attribution: The sheet already records Nord Stream 2 AG as owner.
+- P0753, Nord Stream Gas Pipeline, spec: A line proposing EUR 7.4 billion already exists, marked suggest.
+- P1466, Petrovsk-Elets Gas Pipeline Main Line, attribution: The sheet already shows Lipetsk Oblast.
+- P2424, Sobolevo-Petropavlovsk-Kamchatsky Gas Pipeline, attribution: The operator on the sheet is already Gazprom Transgaz Tomsk LLC.
+- P2424, Sobolevo-Petropavlovsk-Kamchatsky Gas Pipeline, attribution: Both feeding fields are already listed on the sheet.
+- P2424, Sobolevo-Petropavlovsk-Kamchatsky Gas Pipeline, spec: The start location and region are already corrected on the sheet.
+- P2430, Syzran-Ulyanovsk Gas Pipeline, spec: The length on the sheet is already 152 km.
+- P2707, Ukhta-Torzhok (Yamal) 3 Gas Pipeline, attribution: The fuel source already reads Bovanenkovo and Kharasavey; only the old reference remains wrong.
+- P3176, Gryazovets-Volkhov-Slavyanskaya Gas Pipeline, attribution: Operator already reads Gazprom PJSC; the subsidiary split is only a note.
+- P3493, Urengoy-Petrovsk Gas Pipeline, spec: Rejected before: a person rejected the 1981 start year.
+- P3977, Shumikha-Almenevo Gas Pipeline, status: An accepted change already proposes operating status, though the sheet still shows proposed.
+- P5535, Gryazovets-Leningrad Gas Pipeline II, spec: The sheet already shows 1220 mm; the 1991 start year remains unresolved with no replacement.
+- P6710, Srednetyungskoye-Nakyn Gas Pipeline, spec: No concern text; capacity change already accepted in existing lines.
+- P6710, Srednetyungskoye-Nakyn Gas Pipeline, status: No concern text; status change to operating already accepted in existing lines.
+- P7559, Volkhov-Petrozavodsk-Kondopoga Gas Pipeline Volkhov-Petrozavodsk Gas Pipeline, spec: rejected before
+- P7600, Power of Siberia Gas Pipeline Tas-Yuryakhskoye-Verkhnevilyuchanskoye Gas Pipeline, spec: District values already accepted in an existing line.
+- P7817, Taganrog-Mariupol-Berdyansk Gas Pipeline Reconstructed Segment (Taganrog-Mariupol), spec: Length of 42.625 km already accepted in an existing line.
+- P0144, Algonquin Gas Transmission Pipeline Access Northeast Gas Pipeline, attribution: The sheet already lists Eversource and National Grid as co-owners; no source gives the equity shares.
+- P0145, Access South Gas Pipeline, spec: The sheet now shows 16.30 miles instead of the old corridor distance.
+- P0154, Atlantic Bridge Gas Project Phase I, spec: Second start year is now empty on the sheet, which matches the Phase I scope of this row.
+- P0165, Chandeleur Gas Pipeline, attribution: The sheet already shows Third Coast Midstream as owner.
+- P0169, Columbia Gas Transmission Full system/network info, attribution: The sheet already shows TC Energy 60 percent and Global Infrastructure Partners 40 percent.
+- P0169, Columbia Gas Transmission Full system/network info, spec: The sheet now shows 11,899 miles, the current operator figure.
+- P0176, Dominion Gas Pipeline Main Line, attribution: The sheet already shows Eastern Gas Transmission and Storage instead of Dominion Energy.
+- P0185, AlaTenn Gas Pipeline Main Line, spec: The sheet now shows 292 MDth per day as the operator states.
+- P0187, Midla Natchez Pipeline, attribution: The sheet already shows Enstor Pipeline Holdings instead of Third Coast Midstream.
+- P0189, Fayetteville Express Gas Pipeline, attribution: The sheet already shows Energy Transfer LP.
+- P0192, Garden Banks Gas Pipeline, spec: The sheet now shows 50 miles, matching every source.
+- P0193, Gator Express Gas Pipeline Phase I, attribution: The sheet already shows Venture Global Gator Express LLC, the recommended form.
+- P0196, Gulf Crossing Pipeline Main Line, attribution: The sheet already shows Gulf South Pipeline as owner.
+- P0205, Iroquois Gas Pipeline Main Line, attribution: The sheet already shows United States as the start country.
+- P0213, Midcontinent Express Gas Pipeline, attribution: The sheet already shows Energy Transfer LP as second owner.
+- P0223, Nautilus Gas Pipeline, attribution: The sheet already shows Nautilus Pipeline Company as owner, which a person accepted.
+- P0236, Ozark Gas Transmission Pipeline, attribution: The sheet already shows Ozark Gas Transmission LLC as operator.
+- P0242, Portland Natural Gas Transmission System (PNGTS) Main Line, attribution: The sheet already shows BlackRock and Morgan Stanley, and an accepted line covers this.
+- P0252, Southern Natural Gas Pipeline Main Line, attribution: The sheet already shows Louisiana as the start state.
+- P0252, Southern Natural Gas Pipeline Main Line, spec: The sheet already shows the current 6,900 mile figure.
+- P0258, Tejas Gas Pipeline Main Line, spec: The sheet now shows 3,400 miles instead of the lower figure the note questioned.
+- P0259, Tennessee Gas Pipeline Main Line, attribution: The sheet now shows Massachusetts instead of the corrupted end state.
+- P0271, Transcontinental Gas Pipeline Full system/network info, spec: The sheet now shows the length in miles.
+- P0271, Transcontinental Gas Pipeline Full system/network info, spec: The sheet now shows 9,600 miles instead of the kilometer figure the note questioned.
+- P0273, Transwestern Gas Pipeline Main Line, spec: The sheet already shows 2,590 miles.
+- P0300, Arctic Fox Pipeline, spec: An accepted line already sets the cancellation and length now reads 514; only the 2014 start year remains unclear.
+- P0311, Buncombe County Pipeline, attribution: The sheet already shows Enbridge Inc as owner.
+- P0327, Bluebonnet Market Express Pipeline, spec: An accepted line already sets cancelled, confirmed, 2025.
+- P1294, Gulf Run Pipeline, spec: The sheet already shows USD 540 million.
+- P1299, Steady Eddy Pipeline, status: An accepted status line already sets cancelled, inferred, with year 2023.
+- P1926, DeRuyter Pipeline Expansion, attribution: The sheet already names New York State Electric and Gas Corp, which is NYSEG, as owner.
+- P2438, Rover Pipeline Phase 2, attribution: Ares Management is already the second owner on the sheet.
+- P2497, Tennessee Gas Pipeline Acadiana Expansion Project, spec: The sheet already shows a start of October 2021.
+- P2499, Agua Blanca Pipeline Sendero Gateway Project, spec: The start month of May is already on the sheet.
+- P2500, AlaTenn Gas Pipeline Alabama Compressor Station Upgrade, spec: The cost on the sheet already matches the filing figure.
+- P2516, Columbia Gas Transmission Central Virginia Connector Project, spec: The sheet already shows 0.12 miles of 8 inch pipe.
+- P2524, Transcontinental Gas Pipeline Diamond East Project, attribution: The end state already reads Pennsylvania and the cancellation year is already 2025.
+- P2588, Portland Natural Gas Transmission System (PNGTS) Portland Xpress Expansion Project, attribution: The sheet already names the new owners; no source gives their new share split.
+- P2594, Florida Gas Transmission Pipeline Putnam Expansion Project, spec: The sheet already shows 20.7 miles.
+- P2597, Red Bluff Express Pipeline, attribution: The end location already reads Waha.
+- P2601, Roadrunner Pipeline Phase 2, spec: The sheet already shows the government figure of 400.
+- P2607, Natural Gas Pipeline Company of America System Sabine Pass Compression Expansion Project, attribution: The sheet already names Natural Gas Pipeline Company of America.
+- P2607, Natural Gas Pipeline Company of America System Sabine Pass Compression Expansion Project, spec: The unsupported 61 million figure is no longer on the sheet, which shows 65.9 million.
+- P2613, Sierrita Gas Pipeline Main Line, attribution: The start state already reads Arizona.
+- P2613, Sierrita Gas Pipeline Main Line, spec: The start state already reads Arizona.
+- P2617, El Paso Gas Pipeline South Mainline Expansion Project, spec: The sheet already shows 140 million.
+- P2630, Dominion Gas Pipeline West Loop Expansion Project, attribution: The sheet already names Eastern Gas Transmission and Storage, the company that holds the line.
+- P2631, Portland Natural Gas Transmission System (PNGTS) Westbrook Xpress Project Phase 2, attribution: The sheet already names BlackRock and Morgan Stanley with an operator.
+- P3188, Columbia Gulf Transmission Pipeline East Lateral Xpress Project, attribution: Name, operator, and owner already read Columbia Gulf.
+- P3197, Port Arthur Gas Pipeline Louisiana Connector Amendment Project, spec: Start year 2026 and month 6 are already on the sheet.
+- P3590, Port Arthur Gas Pipeline Louisiana Connector Extension Project, spec: Status cancelled with 2025 cancellation year was accepted and is on the sheet.
+- P3663, Commonwealth LNG Pipeline, spec: Diameter already reads 42 inches on the sheet.
+- P4038, Florida Gas Transmission Pipeline AE Cooperative Upgrade, spec: The sheet already shows 0.2 miles.
+- P4447, Columbia Gas of Ohio Northern Loop Project, attribution: The sheet already shows Columbia Gas of Ohio Inc as owner.
+- P4449, DTE Michigan Lateral Gas Pipeline Main Line, classification: Status operating with a February 2023 start is on the sheet; that line was accepted.
+- P5405, North Brooklyn Gas Pipeline, classification: The sheet already shows the built pipeline as operating.
+- P5415, Gator Express Gas Pipeline Gator Express Meter Project (Line 40 Connection), attribution: The sheet already shows Texas Eastern Transmission LP as operator.
+- P5516, CE FLNG Terminal Pipelines, attribution: The sheet already shows CE Pipeline LLC as owner and operator.
+- P5600, Tennessee Gas Pipeline NGL Conversion Expansion Project, spec: The sheet shows 2018, matching the energy agency records; a later 2022 line was accepted.
+- P5823, Regency Intrastate Gas (RIGS) Pipeline Regency Intrastate Enhancement Project, attribution: The sheet already shows the partnership as operator; the ownership share only needs verifying.
+- P5823, Regency Intrastate Gas (RIGS) Pipeline Regency Intrastate Enhancement Project, spec: The sheet already shows diameters of 24 and 30 inches.
+- P5967, Gulf South Gas Pipeline GS Bastian Bay Extension, attribution: The sheet already shows Gulf South, the company that holds the pipeline.
+- P7462, Nuiqsut Natural Gas Pipeline, attribution: Operator on the sheet already reads North Slope Borough.
+- P7814, Rockies Express Gas Pipeline Decatur Lateral Project, attribution: Sheet already names Rockies Express; status approved was rejected before.
+- P7860, Great Basin Gas Transmission Company Pipeline System 2028 Expansion, spec: The sheet already holds the company's newer 948000 Dth/d, replacing the old 1250 estimate.
+- P7999, Columbia Gas Transmission Appalachia Supply Project, spec: RouteType no longer reads as mapped; it now agrees with no route.
+- P0071, Endymion Oil Pipeline, spec: Capacity and diameter already match; start location change to South Pass 89E was accepted.
+- P0074, Eugene Island Oil Pipeline, attribution: The sheet owner list already drops Chevron and ConocoPhillips and names Shell Pipeline Company.
+- P0115, Plantation Pipeline, spec: Endpoints and owner already match; capacity has two defensible figures, 660000 and 700000.
+- P2528, Eagle Ford JV Pipeline System Capacity Expansion, spec: Sheet already shows 70 miles instead of zero; the Gardendale stretch is still unmeasured.
+- P2550, Keystone HoustonLink Oil Pipeline, attribution: Sheet already records HoustonLink Pipeline Co LLC as sole owner.
+- P2571, North Dakota Pipeline System, spec: Sheet already shows the updated length, capacity, owner and Plentywood start.
+- P2639, Utopia Ethane Pipeline, attribution: Sheet already records Kinder Morgan Utopia LLC alone, so the wrong investor name is gone.
+- P2694, Lone Star Express Y-Grade Pipeline, attribution: Existing line already proposes Energy Transfer GC NGL Pipelines LP, not yet decided.
+- P3824, Grand Prix Y-Grade Pipeline Carlsbad Lateral, spec: Sheet already shows New Mexico as start state.
+- P5157, Keystone Oil Pipeline Phase 3b, attribution: Sheet already names South Bow (USA) LP as owner.
+- P6491, Laredo Product Pipeline, attribution: Fuel change to oil products (only) was already accepted.
+- P6497, Cajun-Sibon NGL Pipeline, attribution: Sheet already shows Louisiana as start state.
+- P6504, Hobbs East Gathering System Rio Grande Pipeline, attribution: Sheet already names Rio Grande Pipeline Co LLC as owner.
+- P6518, Black Lake Pipeline, spec: Sheet already shows 80 capacity, diameter and both endpoints.
+- P6548, Alpha Crude Connector, classification: An existing line already proposes Alpha Crude Holdings LLC as owner; not yet decided.
+- P7271, Seminoe Pipeline Expansion, spec: Sheet already shows no diameter; only the capacity overlap note remains.
+- P7275, Longhorn Oil Pipeline Refined products system expansion, spec: Clearing the delayed marking was already accepted.
+- P7372, Pacific Pipeline Reactivation project (CA-324 and CA-325), attribution: An existing line already proposes clearing the cost; not yet decided.
+
+## No change is needed (246)
+
+- P0736, Blue Stream Gas Pipeline, attribution: Facts are confirmed; the ownership split and Eni's pending exit are information only.
+- P0743, Dzhubga-Lazarevskoye-Sochi Gas Pipeline, value_spread: The note keeps the sheet values despite one differing length.
+- P0744, Dzuarikau-Tskhinvali Gas Pipeline, spec: The note keeps the row; the design and built lengths and diameter are only things to verify.
+- P0751, Hajigabul-Shirvanovka-Mozdok Pipeline, spec: The note keeps the row and confirms length and capacity.
+- P0752, Nord Stream 2 Gas Pipeline, existence: Existence, type, and lack of duplicates are confirmed.
+- P0752, Nord Stream 2 Gas Pipeline, route: The German end state is correct; the flag came from the route geometry check.
+- P0756, Pochinki-Gryazovets Gas Pipeline, n/a: No concern was found for this row.
+- P0758, Sakhalin-Khabarovsk-Vladivostok Gas Pipeline, duplicate: The two rows are not duplicates.
+- P0758, Sakhalin-Khabarovsk-Vladivostok Gas Pipeline, spec: Length and diameter match Gazprom's figures.
+- P0765, TurkStream Gas Pipeline 1, attribution: The offshore owner on the sheet is the lowest-level company; the onshore owner note is information.
+- P0783, Yelets-Kremenchuk–Kryvyi Rih Gas Pipeline, spec: The note concludes the sheet values stay.
+- P0790, Petrovsk-Novopskov Gas Pipeline, spec: The diameter difference is nominal size only, and the sheet value stays.
+- P0791, Orenburg-Novopskov Gas Pipeline, spec: Capacity and length on the sheet each have a supporting source; the other figures differ in scope or source.
+- P1368, TurkStream Gas Pipeline 2, attribution: The row is a distinct second string; only ownership scope and terminus caveats are noted.
+- P1439, Ukhta-Torzhok (Yamal) 2 Gas Pipeline, spec: The sheet already lists only Bovanenkovskoye as the fuel source.
+- P1471, Novopskov-Aksai-Mozdok Pipeline, spec: The sheet's 878 km matches the operator table; the 388 km extract could not be read.
+- P1824, Okha-Komsomolsk Gas Pipeline, attribution: The sheet already has Rosneft as owner and operator, which the sources confirm.
+- P1824, Okha-Komsomolsk Gas Pipeline, duplicate: The note concludes this row is not a duplicate.
+- P2282, Barnaul-Biysk-Gorno-Altaysk Gas Pipeline, spec: Keep start year 2006; no later completion date was found.
+- P2287, Bovanenkovo-Ukhta Gas Pipeline Pipeline 3, spec: 69.2 bcm/y is independently confirmed; only one cited page looks garbled.
+- P2297, Dolgoderevenskoye-Sysert Gas Pipeline, existence_classification: Existence note only; the length is simply unconfirmed.
+- P2298, Dombarovka-Orenburg Gas Pipeline, duplicate: Confirms this is a separate pipeline, so nothing changes.
+- P2310, Gorky-Cherepovets Gas Pipeline Main Line, classification: Row stays transmission; only a short end section was reclassified.
+- P2313, Gryazovets-Volkhov Gas Pipeline, classification: The row checks out as its own ethane-gas project; only a wider check for an older namesake is suggested.
+- P2315, Igrim-Serov-Nizhny Tagil Gas Pipeline, spec: Pipeline is confirmed; the extra diameter and capacity are merely unconfirmed.
+- P2322, Kazan-Gorky Gas Pipeline, spec: Keep 1958 from the operator's history over a database's 1957.
+- P2327, Kovykta-Sayansk-Irkutsk Gas Pipeline Main Line, classification: Row is not a duplicate; a segment name is already filled.
+- P2336, Magnitogorsk-Ishimbay Gas Pipeline, classification: Name and endpoint reflect a legitimate branch naming; no change recommended.
+- P2336, Magnitogorsk-Ishimbay Gas Pipeline, duplicate: The two rows are separate pipelines, not duplicates.
+- P2337, Magnitogorsk-Sterlitamak Gas Pipeline, classification: Row is a distinct pipeline; remaining values are merely unconfirmed.
+- P2337, Magnitogorsk-Sterlitamak Gas Pipeline, spec: 1967 fits the commissioning year, and construction year 1966 is already on the sheet.
+- P2340, Minnibaevo-Kazan Gas Pipeline I, spec: 5.25 bcm/y is a whole-corridor figure; only flagging it is recommended.
+- P2342, Mokrous-Samara-Tolyatti Gas Pipeline, existence: The existence concern was investigated and resolved.
+- P2346, Murmansk-Volkhov Gas Pipeline, duplicate: Row stays as proposed; merger note concerns other rows.
+- P2352, Power of Siberia Gas Pipeline Phase I, spec: Keep the row; the cost is only noted as project-wide.
+- P2353, Power of Siberia Gas Pipeline Phase II Kovykta-Chayanda Gas Pipeline, spec: Keep 280 billion rubles, noting it was a mid-construction estimate.
+- P2355, SRTO-Surgut-Omsk Gas Pipeline, spec: One anecdotal interview is not enough to change length or start year.
+- P2357, SRTO-Ural Gas Pipeline I, spec: Only which Urals line a cited diameter belongs to is unclear.
+- P2358, Novoportovskoye Oil and Gas Condensate Field-Yamburg Gas Pipeline, spec: Recorded values are confirmed.
+- P2362, Omsk-Novosibirsk-Kuzbass Gas Pipeline Omsk-Novosibirsk, spec: Keep the row; some figures rest on broader or partial sources.
+- P2366, Ostrogozhsk-Belousovo Gas Pipeline, spec: Capacity matches one flow direction; nothing needs changing.
+- P2370, Pochinki-Izobilnoe-North Stavropol Underground Gas Storage Pipeline, spec: All recorded values match the cited sources.
+- P2371, Pochinki-Penza Gas Pipeline, n/a: Recorded values match and no concern was found.
+- P2371, Pochinki-Penza Gas Pipeline, scope: The planned parallel line is separate; nothing changes on this row.
+- P2375, Polyana-Underground Gas Storage Compressor Station Pipeline, attribution: Recommends keeping the owner as recorded.
+- P2385, Saratov-Moscow Gas Pipeline, spec: Length matches within rounding.
+- P2387, Shebelinka-Belgorod-Kursk-Bryansk Gas Pipeline, spec: Recommends no change.
+- P2388, Shkapovo-Ishimbay Gas Pipeline, spec: Recommends no change; the length is just uncited.
+- P2390, Shkapovo-Tubankul Gas Pipeline, spec: Length and diameter match the history book.
+- P2424, Sobolevo-Petropavlovsk-Kamchatsky Gas Pipeline, existence: Confirms the row exists and is correct.
+- P2426, Pisarevka-Anapa Gas Pipeline, spec: Only notes that no cost was found; nothing on the row is wrong.
+- P2431, Tas-Yuryakh-Mirny-Udachny Gas Pipeline Tas-Yuryakh-Mirny-Aykhal Gas Pipeline, spec: Recommends keeping 686 km despite other figures.
+- P2435, Tuymazy-Ufa Gas Pipeline, spec: The sheet diameter is kept; one other source differs slightly.
+- P2458, Yurga-Novosibirsk Gas Pipeline, classification: Recommends keeping the pipeline type.
+- P2459, Zapolyarnoye-Novy Urengoy Gas Pipeline, spec_discrepancy: No value needs to change; only the number of strings differs in an internal note.
+- P2707, Ukhta-Torzhok (Yamal) 3 Gas Pipeline, duplicate: This row is a distinct third string; the mislabeled name is on sibling P7537 instead.
+- P2707, Ukhta-Torzhok (Yamal) 3 Gas Pipeline, route: End location is left as is; the longer planned route is noted for information.
+- P3175, Tas-Yuryakh-Mirny-Udachny Gas Pipeline Aykhal-Udachny Branch Gas Pipeline, spec: The recorded cost stays; the smaller contract figure is a different quantity.
+- P3176, Gryazovets-Volkhov-Slavyanskaya Gas Pipeline, spec: The main diameter stays; the short 800 mm stub is information only.
+- P3364, Srednevilyuyskoye Gas Condensate Field-Yakutsk Gas Pipeline Mastakh-Berge I Gas Pipeline, spec: Recorded capacity stays; the wording ambiguity is noted only.
+- P3500, Yamburg-Yelets Gas Pipeline I, duplicate: The two rows are real separate strings of equal length.
+- P3500, Yamburg-Yelets Gas Pipeline I, spec: Construction year stays; the conflicting signal is not citable.
+- P3506, Yamburg-Volga Region Gas Pipeline, existence: Existence, classification and ownership are confirmed.
+- P3506, Yamburg-Volga Region Gas Pipeline, misattributed_ref: Only warns that a wiki citation belongs to a different pipeline.
+- P3506, Yamburg-Volga Region Gas Pipeline, spec_discrepancy: Recorded length stays; the small discrepancy is information only.
+- P3507, Urengoy-Center Gas Pipeline I, spec: No problem found; units explain the apparent duplicate capacity.
+- P3895, Sakhalin-Khabarovsk-Vladivostok Gas Pipeline Dalnerechensk-Hulin Gas Pipeline, duplicate: Confirmed as a real, distinct branch pipeline.
+- P3895, Sakhalin-Khabarovsk-Vladivostok Gas Pipeline Dalnerechensk-Hulin Gas Pipeline, spec: Cost stays as recorded and the 2018 cost year is already on the sheet; it is a design contract value.
+- P3895, Sakhalin-Khabarovsk-Vladivostok Gas Pipeline Dalnerechensk-Hulin Gas Pipeline, spec: Recorded length stays; flagged for awareness only.
+- P3975, Mishkino-Yurgamysh-Kurgan Gas Pipeline Main Line, existence: Existence is confirmed and it is not a duplicate.
+- P3976, Mishkino-Yurgamysh-Kurgan Gas Pipeline Yurgamysh-Kurtamysh segment, classification: A regional distribution company built it, so distribution stays.
+- P3991, Vylgort-Pazhga Gas Pipeline, duplicate: The three rows are confirmed as separate pipelines.
+- P3992, Pazhga-Vizinga Gas Pipeline, duplicate: The concern carries no recommendation or notes to act on.
+- P4083, Sokol-Kharovsk Gas Pipeline, existence/duplicate: The row is confirmed as real and not a duplicate.
+- P4093, Ikhala-Sortavala Gas Pipeline, existence_confirmed: This only confirms the row exists.
+- P4095, Volkhov-Segezha-Kostomuksha Gas Pipeline Stage II: Medvezhyegorsk-Segezha Gas Pipeline, duplicate: The note concludes the row is distinct and should not be merged or relabeled.
+- P4096, Volkhov-Segezha-Kostomuksha Gas Pipeline Stage III: Segezha-Kostomuksha Gas Pipeline, duplicate: No change recommended; the possible overlap is only to watch.
+- P4130, Stomino-Nikitenki Gas Pipeline, spec: The note says to keep 67 km; the capacity basis is only a caveat.
+- P4147, Nadym-Punga Gas Pipeline IV, stale_decommission_forecast: Operating status is reconfirmed; the old retirement forecast is information only.
+- P4147, Nadym-Punga Gas Pipeline IV, start_year_discrepancy: The note says to keep 1977.
+- P4148, Nadym-Punga Gas Pipeline V, line_v_classification: The line is confirmed as a distinct fifth string.
+- P4148, Nadym-Punga Gas Pipeline V, spec_values_thin_sourcing: Values check out; only the sourcing is thin.
+- P4156, Pushkinskiye Gory-Opochka Gas Pipeline, attribution: The start point is unconfirmed but nothing contradicts it.
+- P5402, Bovanenkovo-Ukhta Gas Pipeline Pipeline 4, classification: Existence and distinctness are confirmed.
+- P5403, Bovanenkovo-Ukhta Gas Pipeline Pipeline 5, classification: Existence and distinctness are confirmed.
+- P5404, Bovanenkovo-Ukhta Gas Pipeline Pipeline 6, classification: Existence and distinctness are confirmed.
+- P5517, Omsk-Novosibirsk-Kuzbass Gas Pipeline Novosibirsk-Kuzbass, spec: The note recommends keeping the row despite thin capacity and diameter support.
+- P5534, Gryazovets-Leningrad Gas Pipeline I, attribution: Both operators stay; only the currency of one is unconfirmed.
+- P5539, Punga-Ukhta-Gryazovets Gas Pipeline IV, segment_numbering_discrepancy: The segment numbering difference is informational only.
+- P5540, Vuktyl-Ukhta Gas Pipeline II, duplicate: The two rows are separate strings and both stay.
+- P5543, Ukhta-Torzhok (Vuktyl) Gas Pipeline III, classification: All values are confirmed; the note only warns about a similarly named system.
+- P5543, Ukhta-Torzhok (Vuktyl) Gas Pipeline III, spec: The note recommends keeping the row and start year.
+- P5584, Belousovo-Leningrad Gas Pipeline Looping Gas Pipeline, existence: The row is confirmed as a real, separate cancelled looping segment.
+- P5585, Gryazovets-Vyborg Gas Pipeline II, route: The note recommends no route change.
+- P5589, Kohtla-Järve-Leningrad Gas Pipeline II, aggregate-vs-segment: Capacity reference is left open, but the value is not shown to be wrong.
+- P5621, Yamburg-Yelets Gas Pipeline II, attribution: Nothing contradicts the row; it is only thinly sourced.
+- P5621, Yamburg-Yelets Gas Pipeline II, duplicate: Not a duplicate; both strings stay.
+- P5743, Ishimbay-Ufa Gas Pipeline, spec: Both 1966 and 1967 are possible; the note keeps the row as is.
+- P5744, Minnibaevo-Kazan Gas Pipeline II, classification: The note says not to reclassify the row.
+- P5744, Minnibaevo-Kazan Gas Pipeline II, duplicate: The two rows are separate lines and both stay.
+- P5745, SRTO-Ural Gas Pipeline II, spec: The note keeps the row; only system-wide figures support the year and diameter.
+- P6682, Srednebotuobinskoye-Novolenskaya CHP Gas Pipeline, duplicate: The project is confirmed as real and distinct.
+- P6682, Srednebotuobinskoye-Novolenskaya CHP Gas Pipeline, spec: The sponsor still states 2028, so the start year stays.
+- P6690, Zapadno-Ozernoye–Anadyr Gas Pipeline, attribution: The record holds no concern text.
+- P6690, Zapadno-Ozernoye–Anadyr Gas Pipeline, spec: The company states the sheet length of 105 km; a thesis differs.
+- P6691, Srednevilyuyskoye Gas Condensate Field-Yakutsk Gas Pipeline Mastakh-Berge II Gas Pipeline, spec: Text keeps the recorded capacity of 1.50 bcm per year.
+- P6694, Srednevilyuyskoye Gas Condensate Field-Yakutsk Gas Pipeline Mastakh-Yakutsk III Gas Pipeline, duplicate: Rows confirmed distinct; keep both.
+- P6695, Srednevilyuyskoye Gas Condensate Field-Yakutsk Gas Pipeline Kysyl-Syr - Mastakh II Gas Pipeline, spec: Keep capacity; no per-line figure exists.
+- P6696, Srednevilyuyskoye Gas Condensate Field-Yakutsk Gas Pipeline Taas-Tumus - Yakutsk II Gas Pipeline, attribution: Fuel source kept as historically accurate.
+- P6710, Srednetyungskoye-Nakyn Gas Pipeline, attribution: Record carries no concern text.
+- P7537, Ukhta-Torzhok (Yamal) 4 Gas Pipeline, duplicate: Third and fourth lines confirmed separate.
+- P7546, Medvezhye-Nadym Gas Pipeline I, spec_confirmation: Diameter, capacity and start year confirmed.
+- P7547, Medvezhye-Nadym Gas Pipeline II, spec_confirmation: Length and start year confirmed.
+- P7560, Volkhov-Petrozavodsk-Kondopoga Gas Pipeline Petrozavodsk-Kondopoga Gas Pipeline, attribution: Information only; no owner change recommended.
+- P8087, Ishim-Astana Gas Pipeline, spec-capacity: Keep 10 bcm/y; the lower 6.3 figure is only worth noting.
+- P1457, Taganrog-Mariupol-Berdyansk Gas Pipeline Main Line, attribution: The note keeps Gazprom; the second owner lacks a source but is not shown wrong.
+- P1460, Dikanka-Kremenchuk–Krivyi Rih Gas Pipeline, spec: The sheet's 272.2 km is stated by two news items; the other figure does not outrank it.
+- P5935, Odessa-Chisinau Gas Pipeline, spec: The operator states the sheet capacity, so it stays.
+- P7818, Taganrog-Mariupol-Berdyansk Gas Pipeline Reconstructed Segment (Mariupol-Berdyansk), spec: Only a note that the route length is an estimate.
+- P0144, Algonquin Gas Transmission Pipeline Access Northeast Gas Pipeline, duplicate: Project Maple is a separate later proposal, so the two are not merged.
+- P0146, Alaska Pipeline Project, duplicate: The two Alaska proposals were competing projects and stay as separate rows.
+- P0147, Alaska LNG Pipeline (AKLNG), duplicate: The three Alaska rows are distinct and no merge is needed.
+- P0151, Alliance Gas Pipeline Main Line, attribution: Pembina is the parent company; the sheet already names the two partnerships that hold the pipeline.
+- P0151, Alliance Gas Pipeline Main Line, spec: The system total length is kept and the segment label only gets a remark.
+- P0174, Denali Alaskan Natural Gas Pipeline, duplicate: Denali and the other Alaska proposal were separate competing projects and stay as two rows.
+- P0177, Driftwood LNG Pipeline Mainline Pipeline, classification: The general fuel source wording suits a line fed by many pipelines.
+- P0177, Driftwood LNG Pipeline Mainline Pipeline, spec: Keep 2.2 billion dollars; the newer 1.1 billion figure has only one source.
+- P0189, Fayetteville Express Gas Pipeline, spec: The note flags a small cost tension and proposes no value change.
+- P0190, Florida Gas Transmission Pipeline Full system/network info, attribution: The operating company on the sheet is correct.
+- P0196, Gulf Crossing Pipeline Main Line, spec: Length, diameter and capacity hold up; only an unconfirmed supply attribution is noted.
+- P0197, Gulf South Gas Pipeline Main Line, spec: The sheet has since been updated, so the older 2012 comparison no longer calls for a change.
+- P0200, High Island Offshore Gas Pipeline System, spec: The note keeps the operator figures over an unofficial database that disagrees.
+- P0203, Houston Gas Pipeline (HPL) System Main Line, spec: Capacity matches and length is consistent with the operator page.
+- P0207, Kern River Gas Pipeline, attribution: The concern only asks for the parent company in place of the operating company.
+- P0207, Kern River Gas Pipeline, spec: Sources round to about 1,700 miles, which does not contradict the recorded 1,717.
+- P0213, Midcontinent Express Gas Pipeline, spec: The note keeps the recorded length.
+- P0216, Millennium Gas Pipeline, attribution: The pipeline company is the right owner on the sheet; the suggested split names its parents.
+- P0219, Mojave Gas Pipeline, spec: The note keeps the recorded 500 miles.
+- P0219, Mojave Gas Pipeline, spec: The note keeps the recorded capacity.
+- P0222, Natural Gas Pipeline Company of America System Main Line, spec: The note keeps 24 inch and only mentions other sizes in the system.
+- P0236, Ozark Gas Transmission Pipeline, spec: The note keeps the recorded length and mentions the 1981 certificate figure only as history.
+- P0242, Portland Natural Gas Transmission System (PNGTS) Main Line, spec: The note keeps 295 miles and only flags that it may cover the wider system.
+- P0248, Ruby Gas Pipeline, attribution: The sheet holds the pipeline company itself, and Tallgrass is its parent.
+- P0252, Southern Natural Gas Pipeline Main Line, spec: A one year difference in the founding year is not enough to change 1928.
+- P0252, Southern Natural Gas Pipeline Main Line, spec: The note finds 3,900 matches an earlier design capacity and proposes no new value.
+- P0253, Southern Star Central Gas Pipeline Main Line, attribution: Only the parent ownership is noted, and no sheet change is proposed.
+- P0254, Southern Trails Gas Pipeline, spec: The recorded 87 million cubic feet per day falls within the federal notice range.
+- P0262, Texas Eastern Transmission (TETCO) Gas Pipeline Main Line, spec: The note finds both length and capacity within rounding range of the operator figures.
+- P0264, Texas Intrastate System Gas Pipeline Main Line, attribution: The note flags partial ownership for awareness and proposes no change.
+- P0264, Texas Intrastate System Gas Pipeline Main Line, spec: The note only says the 1960 start year is less certain than it looks.
+- P0283, Creole Trail Pipeline Main Line, attribution: The sheet already names the pipeline company itself; the concern is only about its parent.
+- P0290, Nueva Era Pipeline, spec: The note concludes length and diameter both check out.
+- P0293, Alaska Stand Alone Pipeline, duplicate: The note concludes this is not a duplicate of Alaska LNG and both rows stay.
+- P0304, Western Energy Storage and Transportation Header Project, attribution: The note confirms the current owner and asks for no cell change.
+- P0309, Adelphia Pipeline, classification: The note confirms status and type; it is background about the conversion from oil.
+- P0309, Adelphia Pipeline, spec: 2020 is judged defensible; only firmer proof is wanted.
+- P0310, DeRuyter Pipeline Main Line, classification: The concern has no text, so there is nothing to change.
+- P0310, DeRuyter Pipeline Main Line, duplicate: The concern has no text naming a duplicate, so there is nothing to change.
+- P0310, DeRuyter Pipeline Main Line, existence: The concern has no text raising an existence doubt.
+- P0359, Cheyenne Connector Pipeline, attribution: The direct partner is unchanged; only its parent changed, and an owner line was already accepted.
+- P0359, Cheyenne Connector Pipeline, attribution: The note concludes Colorado is correct.
+- P0367, Valley Expansion Pipeline, spec: Length and cost are consistent with the sources.
+- P0373, Corpus Christi Pipeline Main Line, duplicate: The two rows are distinct pipes; the suggested segment labels are descriptive only.
+- P0376, Muskogee Pipeline, spec: The note concludes the construction-phase length matches the sheet and should stay.
+- P0382, Paso Norte Pipeline, existence: The note confirms the project is real.
+- P0382, Paso Norte Pipeline, status: The cancelled inference stands, and a line setting the year was already accepted.
+- P0392, Rover Pipeline Phase 1, spec: 711 and 713 miles agree closely, so the length stays, with a note on scope.
+- P1295, Gemini Carthage Pipeline, spec: The capacity and start values are supported.
+- P1299, Steady Eddy Pipeline, classification: The note confirms this is a transmission line; no value change is named.
+- P1299, Steady Eddy Pipeline, existence: The note confirms the pipeline is real and not a duplicate.
+- P1299, Steady Eddy Pipeline, spec: The sheet keeps 23 miles; the other figure is a rounded estimate.
+- P2039, Gulf Coast Southbound Pipeline Phase I, attribution: Text concludes the current owner and operator entity should stay.
+- P2039, Gulf Coast Southbound Pipeline Phase I, spec: Keep the $149 million figure; the smaller certificate figure is context only.
+- P2040, Mountaineer Gas Pipeline Phase II, attribution: UGI is the parent; Mountaineer Gas Co still holds the pipeline.
+- P2099, Northern Border Gas Pipeline, spec: Sources agree closely enough with 2,400 MMcf/d.
+- P2499, Agua Blanca Pipeline Sendero Gateway Project, spec: The recorded values are confirmed by independent sources.
+- P2505, Vector Gas Pipeline Blue Water Energy Center (BWEC) Pipeline, spec: Recommends keeping the capacity.
+- P2510, Canton Gas Pipeline, attribution: The owner on the sheet is right; only an internal lineage note was wrong.
+- P2519, Comanche Trail Pipeline, attribution: The fuel source name is loose wording, not an error.
+- P2521, Corpus Christi Pipeline Stage III Pipeline, attribution: Recommends no change.
+- P2529, Florida Gas Transmission Pipeline East Louisiana Project, spec: Recommends keeping the diameter.
+- P2578, Northern Natural Gas Pipeline Northern Lights 2019 Expansion Project, spec: The recorded diameters are confirmed.
+- P2606, Sabal Trail Gas Transmission Pipeline Project Phase II, spec: The state level locations are defensible; adding cities is only optional.
+- P2631, Portland Natural Gas Transmission System (PNGTS) Westbrook Xpress Project Phase 2, spec: Recommends leaving the cost blank because the figure covers two phases.
+- P2635, Rover Pipeline Wick Meter Station Expansion Project, spec: The recorded cost is within rounding of the government figure.
+- P2635, Rover Pipeline Wick Meter Station Expansion Project, spec: Capacity is still right; only a future downsize filing should be rechecked.
+- P2649, Columbia-to-Eastover Gas Pipeline, attribution: The owner was checked and is correct.
+- P3184, Alliance Gas Pipeline Capacity Expansion, attribution: The Alliance companies hold the line; Pembina and Enbridge are parent companies.
+- P3184, Alliance Gas Pipeline Capacity Expansion, duplicate: Confirmed as a separate project from P3185.
+- P3184, Alliance Gas Pipeline Capacity Expansion, existence: Existence as a cancelled offering is confirmed and current values are correct.
+- P3282, Driftwood LNG Pipeline Line 200 and Line 300 Expansion (Phase 1), attribution: Driftwood Pipeline LLC still holds the line; the joint venture question concerns its parents.
+- P3585, North Bakken Expansion Pipeline Line Section 25 Loop Pipeline, spec: Capacity is the project total; the text recommends no change.
+- P3586, North Bakken Expansion Pipeline Line Section 30 Loop Pipeline, spec: Capacity is the project total and no segment figure exists; flag only.
+- P3587, North Bakken Expansion Pipeline Tioga Compressor Lateral Pipeline, spec: Capacity is the project total and no segment figure exists; flag only.
+- P3601, Tuscarora Gas Pipeline Tuscarora XPress Project, attribution: The current owner is confirmed correct.
+- P4029, Florida Gas Transmission Pipeline Phase VIII Expansion Project, attribution: Florida Gas Transmission is the lowest-level holder; Citrus Corp is its parent.
+- P4029, Florida Gas Transmission Pipeline Phase VIII Expansion Project, duplicate: Likely not duplicates; this only asks for a sibling row cross-check.
+- P4030, Florida Gas Transmission Pipeline Jacksonville Expansion Project, attribution: Florida Gas Transmission is the lowest-level holder; Citrus Corp is its parent.
+- P4035, Florida Gas Transmission Pipeline Phase V Stage 4, spec: The row is confirmed; only a project-total caveat is noted.
+- P4037, Florida Gas Transmission Pipeline Phase V Stages 1-2, attribution: Florida Gas Transmission is the lowest-level holder; the rest is a parent-company question.
+- P4038, Florida Gas Transmission Pipeline AE Cooperative Upgrade, attribution: Florida Gas Transmission is the lowest-level holder; Citrus is its parent.
+- P4039, Florida Gas Transmission Pipeline Phase IV Project, attribution: Two citations describe a different project; this is information only.
+- P4051, Florida Gas Transmission Pipeline East-West Project, spec: Length, capacity and cost are confirmed; diameter is only unverified.
+- P4381, Carolina Gas Transmission Columbia to Eastover Pipeline, attribution: The owner is confirmed current and correct.
+- P4447, Columbia Gas of Ohio Northern Loop Project, existence: Existence is confirmed; the other concerns are filed separately.
+- P4449, DTE Michigan Lateral Gas Pipeline Main Line, spec: Not a duplicate, and length stays blank for a conversion project.
+- P4452, Eastern Gas Transmission and Storage System (EGTS) Morgantown Connector Project, spec: The note recommends no change beyond noting a small capacity difference.
+- P4455, Crow Creek Pipeline, spec: The note recommends keeping the 8-inch diameter.
+- P5547, ANR Gas Pipeline Wisconsin Reliability Project, duplicate: The two projects are confirmed distinct.
+- P6005, Kinetica Energy Express, spec: The sheet location is correct; the conflicting web page should not be used.
+- P6005, Kinetica Energy Express, spec: The 1960 start year is thinly sourced but nothing contradicts it.
+- P6008, Empire Pipeline Northern Access 2016 (PA to NY) Expansion Project, duplicate: The two rows are different parts of one filing and both stay.
+- P6008, Empire Pipeline Northern Access 2016 (PA to NY) Expansion Project, spec: The sheet values match EIA; only the comparison script was wrong.
+- P6011, Algonquin Gas Transmission Pipeline Project Maple, duplicate: No source links the two projects, so both rows stay as they are.
+- P6011, Algonquin Gas Transmission Pipeline Project Maple, spec: The sheet values match the original proposal; the later EIA relabel should not override them.
+- P6534, Point Thomson Unit Gas Transmission Pipeline, duplicate: The row is a separate line and is not a duplicate.
+- P6534, Point Thomson Unit Gas Transmission Pipeline, existence: The pipeline's existence and type are confirmed.
+- P6897, Equitrans Gas Pipeline Ohio Valley Connector, duplicate: Rows confirmed distinct; no merge.
+- P7109, Agua Blanca Pipeline Targa Red Hills Interconnect, attribution: Text keeps the recorded owner.
+- P7450, Kenai Beluga Pipeline Beluga Pipeline, duplicate: Rows confirmed distinct; keep both.
+- P7456, Kenai-Anchorage Gas Pipeline, attribution: Operator and owner confirmed as recorded.
+- P7456, Kenai-Anchorage Gas Pipeline, duplicate: Confirmed distinct from the other Cook Inlet lines.
+- P7456, Kenai-Anchorage Gas Pipeline, existence: Existence confirmed.
+- P7456, Kenai-Anchorage Gas Pipeline, spec: Keep the recorded 70 miles.
+- P7458, Beluga Pipeline, duplicate: Rows confirmed distinct; keep both.
+- P7465, Trans-Alaska Gas Pipeline, attribution: Text keeps the owner; it records a caveat about operator versus consortium owners.
+- P7769, Driftwood LNG Pipeline Line 200 and Line 300 Expansion (Phase 3), attribution: Owner stays the project company; the change is at parent level.
+- P7769, Driftwood LNG Pipeline Line 200 and Line 300 Expansion (Phase 3), classification: Zero length and blank diameter are correct.
+- P7769, Driftwood LNG Pipeline Line 200 and Line 300 Expansion (Phase 3), existence: Existence confirmed.
+- P7770, Driftwood LNG Pipeline Line 200 and Line 300 Expansion (Phase 2), attribution: Owner stays the direct owner; only the parent changed.
+- P7782, Intensity Gas Pipeline Phase I, spec: Phase I length stays at 136 miles.
+- P7783, Intensity Gas Pipeline Phase II, spec: No change recommended.
+- P7796, Traverse Gas Pipeline, spec: Sheet values match the EIA description; the conflicting table looks like an error.
+- P7829, Mountain Valley Gas Pipeline (MVP) Interconnect Expansion, attribution: Keep the row as recorded.
+- P7859, Great Basin Gas Transmission Company Pipeline System 2026 Expansion, duplicate: The three expansion rows are distinct and should all stay.
+- P7860, Great Basin Gas Transmission Company Pipeline System 2028 Expansion, duplicate: The five rows are distinct projects.
+- P0042, Bayou Bridge Oil Pipeline Phase 1, spec: Values should stay; only a per-phase cost is still wanted.
+- P0124, Grand Mesa Oil Pipeline, duplicate: Keep the row; the shared pipe is only a note.
+- P2598, Red River Oil Pipeline Expansion, classification: Keep the expansion row; the missing original line is a separate discovery item.
+- P2669, Basin Oil Pipeline Expansion 2, spec: Keep the row as an expansion increment.
+- P2679, BANGL Pipeline Mainline, duplicate: Keep the row; only an overlap check is noted.
+- P5477, Ship Shoal Oil Pipeline Expansion, duplicate: Keep both rows; only a note not to add their totals.
+- P6488, Aegis Pipeline System, spec: Recorded values stand; the changing company mileage is only a note.
+- P6490, Cajun-Sibon NGL Pipeline Expansion Phase I, spec: Values stay; they only need reading as system capacity and whole project cost.
+- P6542, Four Bears Pipeline System, spec: Keep the row; only check the end point before anyone maps it.
+- P7287, Elk Creek NGL Pipeline Mainline, spec: The recorded 240000 capacity is correct; the expansion has its own row.
+
+## The row is no longer on the sheet (9)
+
+- P0386, not on the sheet, attribution: The row has been removed from the sheet.
+- P0386, not on the sheet, classification: The row has been removed from the sheet.
+- P2041, not on the sheet, attribution: Row has been removed from the sheet.
+- P3200, not on the sheet, duplicate: The row has been removed from the sheet.
+- P3200, not on the sheet, duplicate: The row has been removed from the sheet.
+- P5509, not on the sheet, attribution: The row has been removed from the sheet.
+- P5509, not on the sheet, duplicate: The row has been removed from the sheet.
+- P7841, not on the sheet, duplicate: The row has been removed from the sheet.
+- P7853, not on the sheet, spec: The row has been removed from the sheet.

@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "commodity": "oil",
+    "mode": "update",
+    "run": "duplicates-us-liquids-20261228",
+    "purpose": "values to correct on the rows kept in duplicates.json",
+    "scope": {
+      "tracker": "oil",
+      "country": "United States",
+      "csv": "GOIT_oil_ngl_snapshot_20261228.csv",
+      "owners_csv": "GEM_operators_owners_snapshot_20261228.csv",
+      "province": "",
+      "exclude_network_regex": "",
+      "exclude_pids": [],
+      "pids": [
+        "P2513"
+      ]
+    }
+  },
+  "resolutions": [
+    {
+      "project_id": "P2513",
+      "tab": "oil",
+      "sheet_row": 440,
+      "pipeline_name": "Capline Oil Pipeline",
+      "segment_name": "Patoka-to-Catlettsburg Expansion",
+      "ref_col": "",
+      "value_cols": [
+        "PipelineName"
+      ],
+      "primary_value_col": "PipelineName",
+      "values": {
+        "PipelineName": "Patoka-to-Catlettsburg Oil Pipeline"
+      },
+      "primary_value": "Patoka-to-Catlettsburg Oil Pipeline",
+      "current_ref": "",
+      "class_in": "FILL",
+      "class_out": "REFS_ADDED",
+      "proposed_refs": [
+        "https://www.sec.gov/Archives/edgar/data/1552000/000155200014000004/mplx-20131231x10k.htm",
+        "https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx"
+      ],
+      "verifications": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1552000/000155200014000004/mplx-20131231x10k.htm",
+          "ok": true,
+          "contains_value": true,
+          "name_found": true
+        },
+        {
+          "url": "https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx",
+          "ok": true,
+          "contains_value": true,
+          "name_found": true
+        }
+      ],
+      "tier": "high",
+      "independent": true,
+      "source_language": "en",
+      "researcher_notes": "The row should be named Patoka-to-Catlettsburg Oil Pipeline. It is Marathon's own line, not part of Capline.\n\nWhere to find it\n- MPLX annual report for 2013, crude oil pipeline systems: https://www.sec.gov/Archives/edgar/data/1552000/000155200014000004/mplx-20131231x10k.htm\n- EIA liquids pipeline project list, sheet Pipeline_projects, row 24: https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx\n\nWhy\n- Both sources describe a Marathon line from Patoka, Illinois, to Catlettsburg, Kentucky.\n- The row's segment name, Patoka-to-Catlettsburg Expansion, already says so.\n\nWhat to know\n- The wiki link on this row still points to the Capline page.",
+      "wiki": "https://www.gem.wiki/Capline_Oil_Pipeline"
+    }
+  ]
+}

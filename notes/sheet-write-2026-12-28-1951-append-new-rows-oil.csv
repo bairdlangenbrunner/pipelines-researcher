@@ -1,0 +1,2021 @@
+tab,column,cell,sheet_row,ProjectID,kind,before,after
+Liquid pipelines,PipelineName,C2472,2472,P8752,value,,Colonial Pipeline
+Liquid pipelines,Status,W2472,2472,P8752,value,,operating
+Liquid pipelines,Fuel,M2472,2472,P8752,value,,oil products (only)
+Liquid pipelines,PipelineType,T2472,2472,P8752,value,,transmission
+Liquid pipelines,CountriesOrAreas,V2472,2472,P8752,value,,United States
+Liquid pipelines,StartLocation,BZ2472,2472,P8752,value,,Atlanta
+Liquid pipelines,StartState/Province,CB2472,2472,P8752,value,,Georgia
+Liquid pipelines,StartCountryOrArea,CC2472,2472,P8752,value,,United States
+Liquid pipelines,EndLocation,CG2472,2472,P8752,value,,Hartsfield-Jackson Atlanta International Airport
+Liquid pipelines,EndState/Province,CI2472,2472,P8752,value,,Georgia
+Liquid pipelines,EndCountryOrArea,CJ2472,2472,P8752,value,,United States
+Liquid pipelines,LengthKnown,BN2472,2472,P8752,value,,27.2
+Liquid pipelines,LengthKnownUnits,BO2472,2472,P8752,value,,mi
+Liquid pipelines,Diameter,BT2472,2472,P8752,value,,"8, 12"
+Liquid pipelines,DiameterUnits,BU2472,2472,P8752,value,,in
+Liquid pipelines,RouteType,DD2472,2472,P8752,value,,Not mapped (but could be — route or endpoints are known)
+Liquid pipelines,RouteAccuracy,DE2472,2472,P8752,value,,no route
+Liquid pipelines,SegmentName,D2472,2472,P8752,value,,Line 16
+Liquid pipelines,Status [ref],Y2472,2472,P8752,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,Fuel [ref],N2472,2472,P8752,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,PipelineType [ref],U2472,2472,P8752,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,StartLocation [ref],CD2472,2472,P8752,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,EndLocation [ref],CK2472,2472,P8752,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,Length [ref],BP2472,2472,P8752,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,Diameter [ref],BV2472,2472,P8752,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,ResearcherNotes,AA2472,2472,P8752,value,,"Colonial's Line 16 carries refined products from Atlanta to Hartsfield-Jackson Atlanta International Airport.
+
+Where to find it
+- Colonial's October 2015 emergency response plan, Southeast District line table, PDF page 10: https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+- Table row: Atlanta to Hartsfield | 16 | 8""/12"" | 27.2
+
+Why
+- The tracker has Colonial's main lines and several large branches but not this one.
+
+What I could not find
+- A newer source that lists this line. Start year and capacity."
+Liquid pipelines,ProjectID,F2472,2472,P8752,pid,,P8752
+Liquid pipelines,Owner,AD2472,2472,P8752,formula,,"=iferror(
+
+INDEX('Pipeline operators/owners'!$O$3:$O, MATCH(F2472,'Pipeline operators/owners'!$F$3:$F,0),0),
+
+    ""unknown [unknown %]""
+    )"
+Liquid pipelines,Parent,AE2472,2472,P8752,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$C$2:$C, MATCH(F2472,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown [unknown %]"")"
+Liquid pipelines,OwnerEntityIDs,AF2472,2472,P8752,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$D$2:$D, MATCH(F2472,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown"")"
+Liquid pipelines,StartYearEarliest,AW2472,2472,P8752,formula,,"=if(
+min(AM2472,AO2472,AQ2472)=0, ""--"",
+min(AM2472,AO2472,AQ2472))"
+Liquid pipelines,CapacityBOEd,BM2472,2472,P8752,formula,,"=iferror(BG2472 * vlookup(BH2472, 'Capacity conversions - oil'!$B:$D, 3, false),
+""--"")"
+Liquid pipelines,LengthKnownKm,BQ2472,2472,P8752,formula,,"=if(BO2472=""mi"",
+if(BN2472<>"""",1.609344*BN2472,BQ2472)
+,if(BN2472<>"""",BN2472,""--""))"
+Liquid pipelines,LengthEstimateKm,BR2472,2472,P8752,formula,,"=iferror(
+vlookup(F2472,'Length estimates by pipeline'!A:B,2,FALSE),
+""--"")"
+Liquid pipelines,LengthMergedKm,BS2472,2472,P8752,formula,,"=if(BQ2472=""--"",BR2472,BQ2472)"
+Liquid pipelines,DiameterInMm,BW2472,2472,P8752,formula,,"=iferror(
+    if(regexmatch(BT2472, "",""),""--"",
+        if(BU2472=""in"",
+            if(BT2472<>"""",25.4*BT2472,BT2472),
+            if(BT2472<>"""",1*BT2472,""--"")
+        )
+    )
+,""--"")"
+Liquid pipelines,StartRegion,CE2472,2472,P8752,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CC2472, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,StartSubRegion,CF2472,2472,P8752,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CC2472, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndRegion,CL2472,2472,P8752,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CJ2472, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndSubRegion,CM2472,2472,P8752,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CJ2472, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,NumberOfCountries,CN2472,2472,P8752,formula,,"=len(V2472)-len(REGEXREPLACE(V2472,"","",""""))+1"
+Liquid pipelines,CostUSD,CR2472,2472,P8752,formula,,"=iferror(CO2472 * vlookup(CP2472,'Currency conversions'!$A$2:$D,3,FALSE),
+""--"")"
+Liquid pipelines,CostEuro,CS2472,2472,P8752,formula,,"=iferror(CO2472 * vlookup(CP2472,'Currency conversions'!$A$2:$D,4,FALSE),
+""--"")"
+Liquid pipelines,CostUSDPerKm,DI2472,2472,P8752,formula,,"=iferror(CR2472/BQ2472,""--"")"
+Liquid pipelines,CostEuroPerKm,DJ2472,2472,P8752,formula,,"=iferror(CS2472/BQ2472,""--"")"
+Liquid pipelines,Researcher,G2472,2472,P8752,stamp,,CB
+Liquid pipelines,LastUpdated,H2472,2472,P8752,stamp,,46384
+Pipeline operators/owners,Owner1,V7097,7097,P8752,value,,Colonial Pipeline Co
+Pipeline operators/owners,Owner1%,W7097,7097,P8752,value,,1.0
+Pipeline operators/owners,Operator,R7097,7097,P8752,value,,Colonial Pipeline Co
+Pipeline operators/owners,Owner [ref],U7097,7097,P8752,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Pipeline operators/owners,Operator [ref],Q7097,7097,P8752,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Pipeline operators/owners,ProjectID,F7097,7097,P8752,pid,,P8752
+Pipeline operators/owners,PipelineNetworkContainer,A7097,7097,P8752,formula,,"=iferror(xlookup(F7097,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$A$3:$A), xlookup(F7097,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$A$3:$A))"
+Pipeline operators/owners,PipelineName,B7097,7097,P8752,formula,,"=iferror(xlookup(F7097,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$C$3:$C), xlookup(F7097,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$C$3:$C))"
+Pipeline operators/owners,SegmentName,C7097,7097,P8752,formula,,"=iferror(xlookup(F7097,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$E$3:$E), xlookup(F7097,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$D$3:$D))"
+Pipeline operators/owners,CountriesorAreas,D7097,7097,P8752,formula,,"=iferror(xlookup(F7097,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$W$3:$W), xlookup(F7097,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$V$3:$V))"
+Pipeline operators/owners,Wiki,E7097,7097,P8752,formula,,"=iferror(xlookup(F7097,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$D$3:$D), xlookup(F7097,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$E$3:$E))"
+Pipeline operators/owners,StartRegion,I7097,7097,P8752,formula,,"=iferror(xlookup(F7097,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BZ$3:$BZ), xlookup(F7097,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CE$3:$CE))"
+Pipeline operators/owners,EndRegion,J7097,7097,P8752,formula,,"=iferror(xlookup(F7097,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$CF$3:$CF), xlookup(F7097,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CL$3:$CL))"
+Pipeline operators/owners,LengthMergedKm,K7097,7097,P8752,formula,,"=iferror(xlookup(F7097,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BO$3:$BO), xlookup(F7097,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$BS$3:$BS))"
+Pipeline operators/owners,Fuel,L7097,7097,P8752,formula,,"=iferror(xlookup(F7097,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$M$3:$M), xlookup(F7097,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$M$3:$M))"
+Pipeline operators/owners,Status,M7097,7097,P8752,formula,,"=iferror(xlookup(F7097,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$I$3:$I), xlookup(F7097,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$W$3:$W))"
+Pipeline operators/owners,PCI6,N7097,7097,P8752,formula,,"=iferror(xlookup(F7097,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$DB$3:$DB), ""--"")"
+Pipeline operators/owners,AggregateOwners,O7097,7097,P8752,formula,,"=IFERROR(
+  IFS(
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7097, IF(ISNUMBER(W7097), IF(W7097<>"""",""["" & TEXT(W7097,""0.##%"") & ""]"",""""), IF(W7097<>"""",""["" & W7097 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7097, IF(ISNUMBER(Y7097), IF(Y7097<>"""",""["" & TEXT(Y7097,""0.##%"") & ""]"",""""), IF(Y7097<>"""",""["" & Y7097 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7097, IF(ISNUMBER(AA7097), IF(AA7097<>"""",""["" & TEXT(AA7097,""0.##%"") & ""]"",""""), IF(AA7097<>"""",""["" & AA7097 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7097, IF(ISNUMBER(AC7097), IF(AC7097<>"""",""["" & TEXT(AC7097,""0.##%"") & ""]"",""""), IF(AC7097<>"""",""["" & AC7097 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7097, IF(ISNUMBER(AE7097), IF(AE7097<>"""",""["" & TEXT(AE7097,""0.##%"") & ""]"",""""), IF(AE7097<>"""",""["" & AE7097 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7097, IF(ISNUMBER(AG7097), IF(AG7097<>"""",""["" & TEXT(AG7097,""0.##%"") & ""]"",""""), IF(AG7097<>"""",""["" & AG7097 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7097, IF(ISNUMBER(AI7097), IF(AI7097<>"""",""["" & TEXT(AI7097,""0.##%"") & ""]"",""""), IF(AI7097<>"""",""["" & AI7097 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7097, IF(ISNUMBER(AK7097), IF(AK7097<>"""",""["" & TEXT(AK7097,""0.##%"") & ""]"",""""), IF(AK7097<>"""",""["" & AK7097 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7097, IF(ISNUMBER(AM7097), IF(AM7097<>"""",""["" & TEXT(AM7097,""0.##%"") & ""]"",""""), IF(AM7097<>"""",""["" & AM7097 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7097, IF(ISNUMBER(AO7097), IF(AO7097<>"""",""["" & TEXT(AO7097,""0.##%"") & ""]"",""""), IF(AO7097<>"""",""["" & AO7097 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7097, IF(ISNUMBER(AQ7097), IF(AQ7097<>"""",""["" & TEXT(AQ7097,""0.##%"") & ""]"",""""), IF(AQ7097<>"""",""["" & AQ7097 & ""]"","""")), """")
+    ) <> """",
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7097, IF(ISNUMBER(W7097), IF(W7097<>"""",""["" & TEXT(W7097,""0.##%"") & ""]"",""""), IF(W7097<>"""",""["" & W7097 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7097, IF(ISNUMBER(Y7097), IF(Y7097<>"""",""["" & TEXT(Y7097,""0.##%"") & ""]"",""""), IF(Y7097<>"""",""["" & Y7097 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7097, IF(ISNUMBER(AA7097), IF(AA7097<>"""",""["" & TEXT(AA7097,""0.##%"") & ""]"",""""), IF(AA7097<>"""",""["" & AA7097 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7097, IF(ISNUMBER(AC7097), IF(AC7097<>"""",""["" & TEXT(AC7097,""0.##%"") & ""]"",""""), IF(AC7097<>"""",""["" & AC7097 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7097, IF(ISNUMBER(AE7097), IF(AE7097<>"""",""["" & TEXT(AE7097,""0.##%"") & ""]"",""""), IF(AE7097<>"""",""["" & AE7097 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7097, IF(ISNUMBER(AG7097), IF(AG7097<>"""",""["" & TEXT(AG7097,""0.##%"") & ""]"",""""), IF(AG7097<>"""",""["" & AG7097 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7097, IF(ISNUMBER(AI7097), IF(AI7097<>"""",""["" & TEXT(AI7097,""0.##%"") & ""]"",""""), IF(AI7097<>"""",""["" & AI7097 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7097, IF(ISNUMBER(AK7097), IF(AK7097<>"""",""["" & TEXT(AK7097,""0.##%"") & ""]"",""""), IF(AK7097<>"""",""["" & AK7097 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7097, IF(ISNUMBER(AM7097), IF(AM7097<>"""",""["" & TEXT(AM7097,""0.##%"") & ""]"",""""), IF(AM7097<>"""",""["" & AM7097 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7097, IF(ISNUMBER(AO7097), IF(AO7097<>"""",""["" & TEXT(AO7097,""0.##%"") & ""]"",""""), IF(AO7097<>"""",""["" & AO7097 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7097, IF(ISNUMBER(AQ7097), IF(AQ7097<>"""",""["" & TEXT(AQ7097,""0.##%"") & ""]"",""""), IF(AQ7097<>"""",""["" & AQ7097 & ""]"","""")), """")
+    )
+  ),
+  ""--""
+)"
+Pipeline operators/owners,Percentage Verification,AR7097,7097,P8752,formula,,"=sum(W7097,Y7097,AA7097,AC7097,AE7097,AG7097,AI7097,AK7097,AM7097,AO7097,AQ7097)"
+Pipeline operators/owners,Researcher,G7097,7097,P8752,stamp,,CB
+Pipeline operators/owners,LastUpdated,H7097,7097,P8752,stamp,,46384
+Liquid pipelines,PipelineName,C2473,2473,P8753,value,,Colonial Pipeline
+Liquid pipelines,Status,W2473,2473,P8753,value,,idled
+Liquid pipelines,Fuel,M2473,2473,P8753,value,,oil products (only)
+Liquid pipelines,PipelineType,T2473,2473,P8753,value,,transmission
+Liquid pipelines,CountriesOrAreas,V2473,2473,P8753,value,,United States
+Liquid pipelines,StartLocation,BZ2473,2473,P8753,value,,Atlanta
+Liquid pipelines,StartState/Province,CB2473,2473,P8753,value,,Georgia
+Liquid pipelines,StartCountryOrArea,CC2473,2473,P8753,value,,United States
+Liquid pipelines,EndLocation,CG2473,2473,P8753,value,,Bainbridge
+Liquid pipelines,EndState/Province,CI2473,2473,P8753,value,,Georgia
+Liquid pipelines,EndCountryOrArea,CJ2473,2473,P8753,value,,United States
+Liquid pipelines,LengthKnown,BN2473,2473,P8753,value,,88.7
+Liquid pipelines,LengthKnownUnits,BO2473,2473,P8753,value,,mi
+Liquid pipelines,Diameter,BT2473,2473,P8753,value,,8
+Liquid pipelines,DiameterUnits,BU2473,2473,P8753,value,,in
+Liquid pipelines,RouteType,DD2473,2473,P8753,value,,Not mapped (but could be — route or endpoints are known)
+Liquid pipelines,RouteAccuracy,DE2473,2473,P8753,value,,no route
+Liquid pipelines,SegmentName,D2473,2473,P8753,value,,Line 17S
+Liquid pipelines,Status [ref],Y2473,2473,P8753,value,,https://primis.phmsa.dot.gov/enforcement-documents/220205001/220205001_NOPV%20PCO_12152020_text.pdf
+Liquid pipelines,Fuel [ref],N2473,2473,P8753,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,PipelineType [ref],U2473,2473,P8753,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,StartLocation [ref],CD2473,2473,P8753,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,EndLocation [ref],CK2473,2473,P8753,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,Length [ref],BP2473,2473,P8753,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,Diameter [ref],BV2473,2473,P8753,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,ResearcherNotes,AA2473,2473,P8753,value,,"Colonial's Line 17S is a second, smaller line between Atlanta and Bainbridge, Georgia. It is out of service.
+
+Where to find it
+- Colonial's October 2015 emergency response plan, Southeast District line table, PDF page 10: https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+- Table row: Atlanta to Bainbridge | 17S | 8"" | 88.7 (stand-by lines)
+- A December 2020 federal pipeline safety notice says it is idled, empty and disconnected: https://primis.phmsa.dot.gov/enforcement-documents/220205001/220205001_NOPV%20PCO_12152020_text.pdf
+
+Why
+- The tracker has Colonial's main lines and several large branches but not this one.
+
+What I could not find
+- A newer source that lists this line. Start year and capacity."
+Liquid pipelines,ProjectID,F2473,2473,P8753,pid,,P8753
+Liquid pipelines,Owner,AD2473,2473,P8753,formula,,"=iferror(
+
+INDEX('Pipeline operators/owners'!$O$3:$O, MATCH(F2473,'Pipeline operators/owners'!$F$3:$F,0),0),
+
+    ""unknown [unknown %]""
+    )"
+Liquid pipelines,Parent,AE2473,2473,P8753,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$C$2:$C, MATCH(F2473,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown [unknown %]"")"
+Liquid pipelines,OwnerEntityIDs,AF2473,2473,P8753,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$D$2:$D, MATCH(F2473,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown"")"
+Liquid pipelines,StartYearEarliest,AW2473,2473,P8753,formula,,"=if(
+min(AM2473,AO2473,AQ2473)=0, ""--"",
+min(AM2473,AO2473,AQ2473))"
+Liquid pipelines,CapacityBOEd,BM2473,2473,P8753,formula,,"=iferror(BG2473 * vlookup(BH2473, 'Capacity conversions - oil'!$B:$D, 3, false),
+""--"")"
+Liquid pipelines,LengthKnownKm,BQ2473,2473,P8753,formula,,"=if(BO2473=""mi"",
+if(BN2473<>"""",1.609344*BN2473,BQ2473)
+,if(BN2473<>"""",BN2473,""--""))"
+Liquid pipelines,LengthEstimateKm,BR2473,2473,P8753,formula,,"=iferror(
+vlookup(F2473,'Length estimates by pipeline'!A:B,2,FALSE),
+""--"")"
+Liquid pipelines,LengthMergedKm,BS2473,2473,P8753,formula,,"=if(BQ2473=""--"",BR2473,BQ2473)"
+Liquid pipelines,DiameterInMm,BW2473,2473,P8753,formula,,"=iferror(
+    if(regexmatch(BT2473, "",""),""--"",
+        if(BU2473=""in"",
+            if(BT2473<>"""",25.4*BT2473,BT2473),
+            if(BT2473<>"""",1*BT2473,""--"")
+        )
+    )
+,""--"")"
+Liquid pipelines,StartRegion,CE2473,2473,P8753,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CC2473, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,StartSubRegion,CF2473,2473,P8753,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CC2473, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndRegion,CL2473,2473,P8753,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CJ2473, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndSubRegion,CM2473,2473,P8753,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CJ2473, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,NumberOfCountries,CN2473,2473,P8753,formula,,"=len(V2473)-len(REGEXREPLACE(V2473,"","",""""))+1"
+Liquid pipelines,CostUSD,CR2473,2473,P8753,formula,,"=iferror(CO2473 * vlookup(CP2473,'Currency conversions'!$A$2:$D,3,FALSE),
+""--"")"
+Liquid pipelines,CostEuro,CS2473,2473,P8753,formula,,"=iferror(CO2473 * vlookup(CP2473,'Currency conversions'!$A$2:$D,4,FALSE),
+""--"")"
+Liquid pipelines,CostUSDPerKm,DI2473,2473,P8753,formula,,"=iferror(CR2473/BQ2473,""--"")"
+Liquid pipelines,CostEuroPerKm,DJ2473,2473,P8753,formula,,"=iferror(CS2473/BQ2473,""--"")"
+Liquid pipelines,Researcher,G2473,2473,P8753,stamp,,CB
+Liquid pipelines,LastUpdated,H2473,2473,P8753,stamp,,46384
+Pipeline operators/owners,Owner1,V7098,7098,P8753,value,,Colonial Pipeline Co
+Pipeline operators/owners,Owner1%,W7098,7098,P8753,value,,1.0
+Pipeline operators/owners,Operator,R7098,7098,P8753,value,,Colonial Pipeline Co
+Pipeline operators/owners,Owner [ref],U7098,7098,P8753,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Pipeline operators/owners,Operator [ref],Q7098,7098,P8753,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Pipeline operators/owners,ProjectID,F7098,7098,P8753,pid,,P8753
+Pipeline operators/owners,PipelineNetworkContainer,A7098,7098,P8753,formula,,"=iferror(xlookup(F7098,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$A$3:$A), xlookup(F7098,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$A$3:$A))"
+Pipeline operators/owners,PipelineName,B7098,7098,P8753,formula,,"=iferror(xlookup(F7098,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$C$3:$C), xlookup(F7098,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$C$3:$C))"
+Pipeline operators/owners,SegmentName,C7098,7098,P8753,formula,,"=iferror(xlookup(F7098,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$E$3:$E), xlookup(F7098,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$D$3:$D))"
+Pipeline operators/owners,CountriesorAreas,D7098,7098,P8753,formula,,"=iferror(xlookup(F7098,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$W$3:$W), xlookup(F7098,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$V$3:$V))"
+Pipeline operators/owners,Wiki,E7098,7098,P8753,formula,,"=iferror(xlookup(F7098,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$D$3:$D), xlookup(F7098,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$E$3:$E))"
+Pipeline operators/owners,StartRegion,I7098,7098,P8753,formula,,"=iferror(xlookup(F7098,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BZ$3:$BZ), xlookup(F7098,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CE$3:$CE))"
+Pipeline operators/owners,EndRegion,J7098,7098,P8753,formula,,"=iferror(xlookup(F7098,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$CF$3:$CF), xlookup(F7098,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CL$3:$CL))"
+Pipeline operators/owners,LengthMergedKm,K7098,7098,P8753,formula,,"=iferror(xlookup(F7098,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BO$3:$BO), xlookup(F7098,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$BS$3:$BS))"
+Pipeline operators/owners,Fuel,L7098,7098,P8753,formula,,"=iferror(xlookup(F7098,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$M$3:$M), xlookup(F7098,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$M$3:$M))"
+Pipeline operators/owners,Status,M7098,7098,P8753,formula,,"=iferror(xlookup(F7098,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$I$3:$I), xlookup(F7098,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$W$3:$W))"
+Pipeline operators/owners,PCI6,N7098,7098,P8753,formula,,"=iferror(xlookup(F7098,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$DB$3:$DB), ""--"")"
+Pipeline operators/owners,AggregateOwners,O7098,7098,P8753,formula,,"=IFERROR(
+  IFS(
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7098, IF(ISNUMBER(W7098), IF(W7098<>"""",""["" & TEXT(W7098,""0.##%"") & ""]"",""""), IF(W7098<>"""",""["" & W7098 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7098, IF(ISNUMBER(Y7098), IF(Y7098<>"""",""["" & TEXT(Y7098,""0.##%"") & ""]"",""""), IF(Y7098<>"""",""["" & Y7098 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7098, IF(ISNUMBER(AA7098), IF(AA7098<>"""",""["" & TEXT(AA7098,""0.##%"") & ""]"",""""), IF(AA7098<>"""",""["" & AA7098 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7098, IF(ISNUMBER(AC7098), IF(AC7098<>"""",""["" & TEXT(AC7098,""0.##%"") & ""]"",""""), IF(AC7098<>"""",""["" & AC7098 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7098, IF(ISNUMBER(AE7098), IF(AE7098<>"""",""["" & TEXT(AE7098,""0.##%"") & ""]"",""""), IF(AE7098<>"""",""["" & AE7098 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7098, IF(ISNUMBER(AG7098), IF(AG7098<>"""",""["" & TEXT(AG7098,""0.##%"") & ""]"",""""), IF(AG7098<>"""",""["" & AG7098 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7098, IF(ISNUMBER(AI7098), IF(AI7098<>"""",""["" & TEXT(AI7098,""0.##%"") & ""]"",""""), IF(AI7098<>"""",""["" & AI7098 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7098, IF(ISNUMBER(AK7098), IF(AK7098<>"""",""["" & TEXT(AK7098,""0.##%"") & ""]"",""""), IF(AK7098<>"""",""["" & AK7098 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7098, IF(ISNUMBER(AM7098), IF(AM7098<>"""",""["" & TEXT(AM7098,""0.##%"") & ""]"",""""), IF(AM7098<>"""",""["" & AM7098 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7098, IF(ISNUMBER(AO7098), IF(AO7098<>"""",""["" & TEXT(AO7098,""0.##%"") & ""]"",""""), IF(AO7098<>"""",""["" & AO7098 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7098, IF(ISNUMBER(AQ7098), IF(AQ7098<>"""",""["" & TEXT(AQ7098,""0.##%"") & ""]"",""""), IF(AQ7098<>"""",""["" & AQ7098 & ""]"","""")), """")
+    ) <> """",
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7098, IF(ISNUMBER(W7098), IF(W7098<>"""",""["" & TEXT(W7098,""0.##%"") & ""]"",""""), IF(W7098<>"""",""["" & W7098 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7098, IF(ISNUMBER(Y7098), IF(Y7098<>"""",""["" & TEXT(Y7098,""0.##%"") & ""]"",""""), IF(Y7098<>"""",""["" & Y7098 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7098, IF(ISNUMBER(AA7098), IF(AA7098<>"""",""["" & TEXT(AA7098,""0.##%"") & ""]"",""""), IF(AA7098<>"""",""["" & AA7098 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7098, IF(ISNUMBER(AC7098), IF(AC7098<>"""",""["" & TEXT(AC7098,""0.##%"") & ""]"",""""), IF(AC7098<>"""",""["" & AC7098 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7098, IF(ISNUMBER(AE7098), IF(AE7098<>"""",""["" & TEXT(AE7098,""0.##%"") & ""]"",""""), IF(AE7098<>"""",""["" & AE7098 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7098, IF(ISNUMBER(AG7098), IF(AG7098<>"""",""["" & TEXT(AG7098,""0.##%"") & ""]"",""""), IF(AG7098<>"""",""["" & AG7098 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7098, IF(ISNUMBER(AI7098), IF(AI7098<>"""",""["" & TEXT(AI7098,""0.##%"") & ""]"",""""), IF(AI7098<>"""",""["" & AI7098 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7098, IF(ISNUMBER(AK7098), IF(AK7098<>"""",""["" & TEXT(AK7098,""0.##%"") & ""]"",""""), IF(AK7098<>"""",""["" & AK7098 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7098, IF(ISNUMBER(AM7098), IF(AM7098<>"""",""["" & TEXT(AM7098,""0.##%"") & ""]"",""""), IF(AM7098<>"""",""["" & AM7098 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7098, IF(ISNUMBER(AO7098), IF(AO7098<>"""",""["" & TEXT(AO7098,""0.##%"") & ""]"",""""), IF(AO7098<>"""",""["" & AO7098 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7098, IF(ISNUMBER(AQ7098), IF(AQ7098<>"""",""["" & TEXT(AQ7098,""0.##%"") & ""]"",""""), IF(AQ7098<>"""",""["" & AQ7098 & ""]"","""")), """")
+    )
+  ),
+  ""--""
+)"
+Pipeline operators/owners,Percentage Verification,AR7098,7098,P8753,formula,,"=sum(W7098,Y7098,AA7098,AC7098,AE7098,AG7098,AI7098,AK7098,AM7098,AO7098,AQ7098)"
+Pipeline operators/owners,Researcher,G7098,7098,P8753,stamp,,CB
+Pipeline operators/owners,LastUpdated,H7098,7098,P8753,stamp,,46384
+Liquid pipelines,PipelineName,C2474,2474,P8754,value,,Colonial Pipeline
+Liquid pipelines,Status,W2474,2474,P8754,value,,operating
+Liquid pipelines,Fuel,M2474,2474,P8754,value,,oil products (only)
+Liquid pipelines,PipelineType,T2474,2474,P8754,value,,transmission
+Liquid pipelines,CountriesOrAreas,V2474,2474,P8754,value,,United States
+Liquid pipelines,StartLocation,BZ2474,2474,P8754,value,,Greensboro
+Liquid pipelines,StartState/Province,CB2474,2474,P8754,value,,North Carolina
+Liquid pipelines,StartCountryOrArea,CC2474,2474,P8754,value,,United States
+Liquid pipelines,EndLocation,CG2474,2474,P8754,value,,Selma
+Liquid pipelines,EndState/Province,CI2474,2474,P8754,value,,North Carolina
+Liquid pipelines,EndCountryOrArea,CJ2474,2474,P8754,value,,United States
+Liquid pipelines,LengthKnown,BN2474,2474,P8754,value,,106.5
+Liquid pipelines,LengthKnownUnits,BO2474,2474,P8754,value,,mi
+Liquid pipelines,Diameter,BT2474,2474,P8754,value,,16
+Liquid pipelines,DiameterUnits,BU2474,2474,P8754,value,,in
+Liquid pipelines,RouteType,DD2474,2474,P8754,value,,Not mapped (but could be — route or endpoints are known)
+Liquid pipelines,RouteAccuracy,DE2474,2474,P8754,value,,no route
+Liquid pipelines,SegmentName,D2474,2474,P8754,value,,Line 22
+Liquid pipelines,Status [ref],Y2474,2474,P8754,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,Fuel [ref],N2474,2474,P8754,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,PipelineType [ref],U2474,2474,P8754,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,StartLocation [ref],CD2474,2474,P8754,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,EndLocation [ref],CK2474,2474,P8754,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,Length [ref],BP2474,2474,P8754,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,Diameter [ref],BV2474,2474,P8754,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,ResearcherNotes,AA2474,2474,P8754,value,,"Colonial's Line 22 carries refined products from Greensboro to Selma.
+
+Where to find it
+- Colonial's October 2015 emergency response plan, Southeast District line table, PDF page 10: https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+- Table row: Greensboro to Selma | 22 | 16"" | 106.5
+
+Why
+- The tracker has Colonial's main lines and several large branches but not this one.
+
+What I could not find
+- A newer source that lists this line. Start year and capacity."
+Liquid pipelines,ProjectID,F2474,2474,P8754,pid,,P8754
+Liquid pipelines,Owner,AD2474,2474,P8754,formula,,"=iferror(
+
+INDEX('Pipeline operators/owners'!$O$3:$O, MATCH(F2474,'Pipeline operators/owners'!$F$3:$F,0),0),
+
+    ""unknown [unknown %]""
+    )"
+Liquid pipelines,Parent,AE2474,2474,P8754,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$C$2:$C, MATCH(F2474,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown [unknown %]"")"
+Liquid pipelines,OwnerEntityIDs,AF2474,2474,P8754,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$D$2:$D, MATCH(F2474,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown"")"
+Liquid pipelines,StartYearEarliest,AW2474,2474,P8754,formula,,"=if(
+min(AM2474,AO2474,AQ2474)=0, ""--"",
+min(AM2474,AO2474,AQ2474))"
+Liquid pipelines,CapacityBOEd,BM2474,2474,P8754,formula,,"=iferror(BG2474 * vlookup(BH2474, 'Capacity conversions - oil'!$B:$D, 3, false),
+""--"")"
+Liquid pipelines,LengthKnownKm,BQ2474,2474,P8754,formula,,"=if(BO2474=""mi"",
+if(BN2474<>"""",1.609344*BN2474,BQ2474)
+,if(BN2474<>"""",BN2474,""--""))"
+Liquid pipelines,LengthEstimateKm,BR2474,2474,P8754,formula,,"=iferror(
+vlookup(F2474,'Length estimates by pipeline'!A:B,2,FALSE),
+""--"")"
+Liquid pipelines,LengthMergedKm,BS2474,2474,P8754,formula,,"=if(BQ2474=""--"",BR2474,BQ2474)"
+Liquid pipelines,DiameterInMm,BW2474,2474,P8754,formula,,"=iferror(
+    if(regexmatch(BT2474, "",""),""--"",
+        if(BU2474=""in"",
+            if(BT2474<>"""",25.4*BT2474,BT2474),
+            if(BT2474<>"""",1*BT2474,""--"")
+        )
+    )
+,""--"")"
+Liquid pipelines,StartRegion,CE2474,2474,P8754,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CC2474, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,StartSubRegion,CF2474,2474,P8754,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CC2474, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndRegion,CL2474,2474,P8754,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CJ2474, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndSubRegion,CM2474,2474,P8754,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CJ2474, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,NumberOfCountries,CN2474,2474,P8754,formula,,"=len(V2474)-len(REGEXREPLACE(V2474,"","",""""))+1"
+Liquid pipelines,CostUSD,CR2474,2474,P8754,formula,,"=iferror(CO2474 * vlookup(CP2474,'Currency conversions'!$A$2:$D,3,FALSE),
+""--"")"
+Liquid pipelines,CostEuro,CS2474,2474,P8754,formula,,"=iferror(CO2474 * vlookup(CP2474,'Currency conversions'!$A$2:$D,4,FALSE),
+""--"")"
+Liquid pipelines,CostUSDPerKm,DI2474,2474,P8754,formula,,"=iferror(CR2474/BQ2474,""--"")"
+Liquid pipelines,CostEuroPerKm,DJ2474,2474,P8754,formula,,"=iferror(CS2474/BQ2474,""--"")"
+Liquid pipelines,Researcher,G2474,2474,P8754,stamp,,CB
+Liquid pipelines,LastUpdated,H2474,2474,P8754,stamp,,46384
+Pipeline operators/owners,Owner1,V7099,7099,P8754,value,,Colonial Pipeline Co
+Pipeline operators/owners,Owner1%,W7099,7099,P8754,value,,1.0
+Pipeline operators/owners,Operator,R7099,7099,P8754,value,,Colonial Pipeline Co
+Pipeline operators/owners,Owner [ref],U7099,7099,P8754,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Pipeline operators/owners,Operator [ref],Q7099,7099,P8754,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Pipeline operators/owners,ProjectID,F7099,7099,P8754,pid,,P8754
+Pipeline operators/owners,PipelineNetworkContainer,A7099,7099,P8754,formula,,"=iferror(xlookup(F7099,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$A$3:$A), xlookup(F7099,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$A$3:$A))"
+Pipeline operators/owners,PipelineName,B7099,7099,P8754,formula,,"=iferror(xlookup(F7099,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$C$3:$C), xlookup(F7099,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$C$3:$C))"
+Pipeline operators/owners,SegmentName,C7099,7099,P8754,formula,,"=iferror(xlookup(F7099,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$E$3:$E), xlookup(F7099,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$D$3:$D))"
+Pipeline operators/owners,CountriesorAreas,D7099,7099,P8754,formula,,"=iferror(xlookup(F7099,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$W$3:$W), xlookup(F7099,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$V$3:$V))"
+Pipeline operators/owners,Wiki,E7099,7099,P8754,formula,,"=iferror(xlookup(F7099,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$D$3:$D), xlookup(F7099,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$E$3:$E))"
+Pipeline operators/owners,StartRegion,I7099,7099,P8754,formula,,"=iferror(xlookup(F7099,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BZ$3:$BZ), xlookup(F7099,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CE$3:$CE))"
+Pipeline operators/owners,EndRegion,J7099,7099,P8754,formula,,"=iferror(xlookup(F7099,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$CF$3:$CF), xlookup(F7099,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CL$3:$CL))"
+Pipeline operators/owners,LengthMergedKm,K7099,7099,P8754,formula,,"=iferror(xlookup(F7099,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BO$3:$BO), xlookup(F7099,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$BS$3:$BS))"
+Pipeline operators/owners,Fuel,L7099,7099,P8754,formula,,"=iferror(xlookup(F7099,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$M$3:$M), xlookup(F7099,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$M$3:$M))"
+Pipeline operators/owners,Status,M7099,7099,P8754,formula,,"=iferror(xlookup(F7099,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$I$3:$I), xlookup(F7099,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$W$3:$W))"
+Pipeline operators/owners,PCI6,N7099,7099,P8754,formula,,"=iferror(xlookup(F7099,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$DB$3:$DB), ""--"")"
+Pipeline operators/owners,AggregateOwners,O7099,7099,P8754,formula,,"=IFERROR(
+  IFS(
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7099, IF(ISNUMBER(W7099), IF(W7099<>"""",""["" & TEXT(W7099,""0.##%"") & ""]"",""""), IF(W7099<>"""",""["" & W7099 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7099, IF(ISNUMBER(Y7099), IF(Y7099<>"""",""["" & TEXT(Y7099,""0.##%"") & ""]"",""""), IF(Y7099<>"""",""["" & Y7099 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7099, IF(ISNUMBER(AA7099), IF(AA7099<>"""",""["" & TEXT(AA7099,""0.##%"") & ""]"",""""), IF(AA7099<>"""",""["" & AA7099 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7099, IF(ISNUMBER(AC7099), IF(AC7099<>"""",""["" & TEXT(AC7099,""0.##%"") & ""]"",""""), IF(AC7099<>"""",""["" & AC7099 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7099, IF(ISNUMBER(AE7099), IF(AE7099<>"""",""["" & TEXT(AE7099,""0.##%"") & ""]"",""""), IF(AE7099<>"""",""["" & AE7099 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7099, IF(ISNUMBER(AG7099), IF(AG7099<>"""",""["" & TEXT(AG7099,""0.##%"") & ""]"",""""), IF(AG7099<>"""",""["" & AG7099 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7099, IF(ISNUMBER(AI7099), IF(AI7099<>"""",""["" & TEXT(AI7099,""0.##%"") & ""]"",""""), IF(AI7099<>"""",""["" & AI7099 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7099, IF(ISNUMBER(AK7099), IF(AK7099<>"""",""["" & TEXT(AK7099,""0.##%"") & ""]"",""""), IF(AK7099<>"""",""["" & AK7099 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7099, IF(ISNUMBER(AM7099), IF(AM7099<>"""",""["" & TEXT(AM7099,""0.##%"") & ""]"",""""), IF(AM7099<>"""",""["" & AM7099 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7099, IF(ISNUMBER(AO7099), IF(AO7099<>"""",""["" & TEXT(AO7099,""0.##%"") & ""]"",""""), IF(AO7099<>"""",""["" & AO7099 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7099, IF(ISNUMBER(AQ7099), IF(AQ7099<>"""",""["" & TEXT(AQ7099,""0.##%"") & ""]"",""""), IF(AQ7099<>"""",""["" & AQ7099 & ""]"","""")), """")
+    ) <> """",
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7099, IF(ISNUMBER(W7099), IF(W7099<>"""",""["" & TEXT(W7099,""0.##%"") & ""]"",""""), IF(W7099<>"""",""["" & W7099 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7099, IF(ISNUMBER(Y7099), IF(Y7099<>"""",""["" & TEXT(Y7099,""0.##%"") & ""]"",""""), IF(Y7099<>"""",""["" & Y7099 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7099, IF(ISNUMBER(AA7099), IF(AA7099<>"""",""["" & TEXT(AA7099,""0.##%"") & ""]"",""""), IF(AA7099<>"""",""["" & AA7099 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7099, IF(ISNUMBER(AC7099), IF(AC7099<>"""",""["" & TEXT(AC7099,""0.##%"") & ""]"",""""), IF(AC7099<>"""",""["" & AC7099 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7099, IF(ISNUMBER(AE7099), IF(AE7099<>"""",""["" & TEXT(AE7099,""0.##%"") & ""]"",""""), IF(AE7099<>"""",""["" & AE7099 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7099, IF(ISNUMBER(AG7099), IF(AG7099<>"""",""["" & TEXT(AG7099,""0.##%"") & ""]"",""""), IF(AG7099<>"""",""["" & AG7099 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7099, IF(ISNUMBER(AI7099), IF(AI7099<>"""",""["" & TEXT(AI7099,""0.##%"") & ""]"",""""), IF(AI7099<>"""",""["" & AI7099 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7099, IF(ISNUMBER(AK7099), IF(AK7099<>"""",""["" & TEXT(AK7099,""0.##%"") & ""]"",""""), IF(AK7099<>"""",""["" & AK7099 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7099, IF(ISNUMBER(AM7099), IF(AM7099<>"""",""["" & TEXT(AM7099,""0.##%"") & ""]"",""""), IF(AM7099<>"""",""["" & AM7099 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7099, IF(ISNUMBER(AO7099), IF(AO7099<>"""",""["" & TEXT(AO7099,""0.##%"") & ""]"",""""), IF(AO7099<>"""",""["" & AO7099 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7099, IF(ISNUMBER(AQ7099), IF(AQ7099<>"""",""["" & TEXT(AQ7099,""0.##%"") & ""]"",""""), IF(AQ7099<>"""",""["" & AQ7099 & ""]"","""")), """")
+    )
+  ),
+  ""--""
+)"
+Pipeline operators/owners,Percentage Verification,AR7099,7099,P8754,formula,,"=sum(W7099,Y7099,AA7099,AC7099,AE7099,AG7099,AI7099,AK7099,AM7099,AO7099,AQ7099)"
+Pipeline operators/owners,Researcher,G7099,7099,P8754,stamp,,CB
+Pipeline operators/owners,LastUpdated,H7099,7099,P8754,stamp,,46384
+Liquid pipelines,PipelineName,C2475,2475,P8755,value,,Colonial Pipeline
+Liquid pipelines,Status,W2475,2475,P8755,value,,operating
+Liquid pipelines,Fuel,M2475,2475,P8755,value,,oil products (only)
+Liquid pipelines,PipelineType,T2475,2475,P8755,value,,transmission
+Liquid pipelines,CountriesOrAreas,V2475,2475,P8755,value,,United States
+Liquid pipelines,StartLocation,BZ2475,2475,P8755,value,,Belton
+Liquid pipelines,StartState/Province,CB2475,2475,P8755,value,,South Carolina
+Liquid pipelines,StartCountryOrArea,CC2475,2475,P8755,value,,United States
+Liquid pipelines,EndLocation,CG2475,2475,P8755,value,,Augusta
+Liquid pipelines,EndState/Province,CI2475,2475,P8755,value,,Georgia
+Liquid pipelines,EndCountryOrArea,CJ2475,2475,P8755,value,,United States
+Liquid pipelines,LengthKnown,BN2475,2475,P8755,value,,74.1
+Liquid pipelines,LengthKnownUnits,BO2475,2475,P8755,value,,mi
+Liquid pipelines,Diameter,BT2475,2475,P8755,value,,16
+Liquid pipelines,DiameterUnits,BU2475,2475,P8755,value,,in
+Liquid pipelines,RouteType,DD2475,2475,P8755,value,,Not mapped (but could be — route or endpoints are known)
+Liquid pipelines,RouteAccuracy,DE2475,2475,P8755,value,,no route
+Liquid pipelines,SegmentName,D2475,2475,P8755,value,,Line 29
+Liquid pipelines,Status [ref],Y2475,2475,P8755,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,Fuel [ref],N2475,2475,P8755,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,PipelineType [ref],U2475,2475,P8755,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,StartLocation [ref],CD2475,2475,P8755,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,EndLocation [ref],CK2475,2475,P8755,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,Length [ref],BP2475,2475,P8755,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,Diameter [ref],BV2475,2475,P8755,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Liquid pipelines,ResearcherNotes,AA2475,2475,P8755,value,,"Colonial's Line 29 carries refined products from Belton to Augusta.
+
+Where to find it
+- Colonial's October 2015 emergency response plan, Southeast District line table, PDF page 10: https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+- Table row: Belton to Augusta | 29 | 16"" | 74.1
+
+Why
+- The tracker has Colonial's main lines and several large branches but not this one.
+
+What I could not find
+- A newer source that lists this line. Start year and capacity."
+Liquid pipelines,ProjectID,F2475,2475,P8755,pid,,P8755
+Liquid pipelines,Owner,AD2475,2475,P8755,formula,,"=iferror(
+
+INDEX('Pipeline operators/owners'!$O$3:$O, MATCH(F2475,'Pipeline operators/owners'!$F$3:$F,0),0),
+
+    ""unknown [unknown %]""
+    )"
+Liquid pipelines,Parent,AE2475,2475,P8755,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$C$2:$C, MATCH(F2475,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown [unknown %]"")"
+Liquid pipelines,OwnerEntityIDs,AF2475,2475,P8755,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$D$2:$D, MATCH(F2475,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown"")"
+Liquid pipelines,StartYearEarliest,AW2475,2475,P8755,formula,,"=if(
+min(AM2475,AO2475,AQ2475)=0, ""--"",
+min(AM2475,AO2475,AQ2475))"
+Liquid pipelines,CapacityBOEd,BM2475,2475,P8755,formula,,"=iferror(BG2475 * vlookup(BH2475, 'Capacity conversions - oil'!$B:$D, 3, false),
+""--"")"
+Liquid pipelines,LengthKnownKm,BQ2475,2475,P8755,formula,,"=if(BO2475=""mi"",
+if(BN2475<>"""",1.609344*BN2475,BQ2475)
+,if(BN2475<>"""",BN2475,""--""))"
+Liquid pipelines,LengthEstimateKm,BR2475,2475,P8755,formula,,"=iferror(
+vlookup(F2475,'Length estimates by pipeline'!A:B,2,FALSE),
+""--"")"
+Liquid pipelines,LengthMergedKm,BS2475,2475,P8755,formula,,"=if(BQ2475=""--"",BR2475,BQ2475)"
+Liquid pipelines,DiameterInMm,BW2475,2475,P8755,formula,,"=iferror(
+    if(regexmatch(BT2475, "",""),""--"",
+        if(BU2475=""in"",
+            if(BT2475<>"""",25.4*BT2475,BT2475),
+            if(BT2475<>"""",1*BT2475,""--"")
+        )
+    )
+,""--"")"
+Liquid pipelines,StartRegion,CE2475,2475,P8755,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CC2475, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,StartSubRegion,CF2475,2475,P8755,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CC2475, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndRegion,CL2475,2475,P8755,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CJ2475, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndSubRegion,CM2475,2475,P8755,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CJ2475, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,NumberOfCountries,CN2475,2475,P8755,formula,,"=len(V2475)-len(REGEXREPLACE(V2475,"","",""""))+1"
+Liquid pipelines,CostUSD,CR2475,2475,P8755,formula,,"=iferror(CO2475 * vlookup(CP2475,'Currency conversions'!$A$2:$D,3,FALSE),
+""--"")"
+Liquid pipelines,CostEuro,CS2475,2475,P8755,formula,,"=iferror(CO2475 * vlookup(CP2475,'Currency conversions'!$A$2:$D,4,FALSE),
+""--"")"
+Liquid pipelines,CostUSDPerKm,DI2475,2475,P8755,formula,,"=iferror(CR2475/BQ2475,""--"")"
+Liquid pipelines,CostEuroPerKm,DJ2475,2475,P8755,formula,,"=iferror(CS2475/BQ2475,""--"")"
+Liquid pipelines,Researcher,G2475,2475,P8755,stamp,,CB
+Liquid pipelines,LastUpdated,H2475,2475,P8755,stamp,,46384
+Pipeline operators/owners,Owner1,V7100,7100,P8755,value,,Colonial Pipeline Co
+Pipeline operators/owners,Owner1%,W7100,7100,P8755,value,,1.0
+Pipeline operators/owners,Operator,R7100,7100,P8755,value,,Colonial Pipeline Co
+Pipeline operators/owners,Owner [ref],U7100,7100,P8755,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Pipeline operators/owners,Operator [ref],Q7100,7100,P8755,value,,https://web.archive.org/web/20201016225357/https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/foia/55991/part1-colonial-pipeline-co-emergency-response-plans-southeast-oct-2015.pdf
+Pipeline operators/owners,ProjectID,F7100,7100,P8755,pid,,P8755
+Pipeline operators/owners,PipelineNetworkContainer,A7100,7100,P8755,formula,,"=iferror(xlookup(F7100,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$A$3:$A), xlookup(F7100,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$A$3:$A))"
+Pipeline operators/owners,PipelineName,B7100,7100,P8755,formula,,"=iferror(xlookup(F7100,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$C$3:$C), xlookup(F7100,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$C$3:$C))"
+Pipeline operators/owners,SegmentName,C7100,7100,P8755,formula,,"=iferror(xlookup(F7100,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$E$3:$E), xlookup(F7100,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$D$3:$D))"
+Pipeline operators/owners,CountriesorAreas,D7100,7100,P8755,formula,,"=iferror(xlookup(F7100,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$W$3:$W), xlookup(F7100,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$V$3:$V))"
+Pipeline operators/owners,Wiki,E7100,7100,P8755,formula,,"=iferror(xlookup(F7100,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$D$3:$D), xlookup(F7100,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$E$3:$E))"
+Pipeline operators/owners,StartRegion,I7100,7100,P8755,formula,,"=iferror(xlookup(F7100,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BZ$3:$BZ), xlookup(F7100,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CE$3:$CE))"
+Pipeline operators/owners,EndRegion,J7100,7100,P8755,formula,,"=iferror(xlookup(F7100,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$CF$3:$CF), xlookup(F7100,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CL$3:$CL))"
+Pipeline operators/owners,LengthMergedKm,K7100,7100,P8755,formula,,"=iferror(xlookup(F7100,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BO$3:$BO), xlookup(F7100,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$BS$3:$BS))"
+Pipeline operators/owners,Fuel,L7100,7100,P8755,formula,,"=iferror(xlookup(F7100,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$M$3:$M), xlookup(F7100,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$M$3:$M))"
+Pipeline operators/owners,Status,M7100,7100,P8755,formula,,"=iferror(xlookup(F7100,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$I$3:$I), xlookup(F7100,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$W$3:$W))"
+Pipeline operators/owners,PCI6,N7100,7100,P8755,formula,,"=iferror(xlookup(F7100,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$DB$3:$DB), ""--"")"
+Pipeline operators/owners,AggregateOwners,O7100,7100,P8755,formula,,"=IFERROR(
+  IFS(
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7100, IF(ISNUMBER(W7100), IF(W7100<>"""",""["" & TEXT(W7100,""0.##%"") & ""]"",""""), IF(W7100<>"""",""["" & W7100 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7100, IF(ISNUMBER(Y7100), IF(Y7100<>"""",""["" & TEXT(Y7100,""0.##%"") & ""]"",""""), IF(Y7100<>"""",""["" & Y7100 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7100, IF(ISNUMBER(AA7100), IF(AA7100<>"""",""["" & TEXT(AA7100,""0.##%"") & ""]"",""""), IF(AA7100<>"""",""["" & AA7100 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7100, IF(ISNUMBER(AC7100), IF(AC7100<>"""",""["" & TEXT(AC7100,""0.##%"") & ""]"",""""), IF(AC7100<>"""",""["" & AC7100 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7100, IF(ISNUMBER(AE7100), IF(AE7100<>"""",""["" & TEXT(AE7100,""0.##%"") & ""]"",""""), IF(AE7100<>"""",""["" & AE7100 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7100, IF(ISNUMBER(AG7100), IF(AG7100<>"""",""["" & TEXT(AG7100,""0.##%"") & ""]"",""""), IF(AG7100<>"""",""["" & AG7100 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7100, IF(ISNUMBER(AI7100), IF(AI7100<>"""",""["" & TEXT(AI7100,""0.##%"") & ""]"",""""), IF(AI7100<>"""",""["" & AI7100 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7100, IF(ISNUMBER(AK7100), IF(AK7100<>"""",""["" & TEXT(AK7100,""0.##%"") & ""]"",""""), IF(AK7100<>"""",""["" & AK7100 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7100, IF(ISNUMBER(AM7100), IF(AM7100<>"""",""["" & TEXT(AM7100,""0.##%"") & ""]"",""""), IF(AM7100<>"""",""["" & AM7100 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7100, IF(ISNUMBER(AO7100), IF(AO7100<>"""",""["" & TEXT(AO7100,""0.##%"") & ""]"",""""), IF(AO7100<>"""",""["" & AO7100 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7100, IF(ISNUMBER(AQ7100), IF(AQ7100<>"""",""["" & TEXT(AQ7100,""0.##%"") & ""]"",""""), IF(AQ7100<>"""",""["" & AQ7100 & ""]"","""")), """")
+    ) <> """",
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7100, IF(ISNUMBER(W7100), IF(W7100<>"""",""["" & TEXT(W7100,""0.##%"") & ""]"",""""), IF(W7100<>"""",""["" & W7100 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7100, IF(ISNUMBER(Y7100), IF(Y7100<>"""",""["" & TEXT(Y7100,""0.##%"") & ""]"",""""), IF(Y7100<>"""",""["" & Y7100 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7100, IF(ISNUMBER(AA7100), IF(AA7100<>"""",""["" & TEXT(AA7100,""0.##%"") & ""]"",""""), IF(AA7100<>"""",""["" & AA7100 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7100, IF(ISNUMBER(AC7100), IF(AC7100<>"""",""["" & TEXT(AC7100,""0.##%"") & ""]"",""""), IF(AC7100<>"""",""["" & AC7100 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7100, IF(ISNUMBER(AE7100), IF(AE7100<>"""",""["" & TEXT(AE7100,""0.##%"") & ""]"",""""), IF(AE7100<>"""",""["" & AE7100 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7100, IF(ISNUMBER(AG7100), IF(AG7100<>"""",""["" & TEXT(AG7100,""0.##%"") & ""]"",""""), IF(AG7100<>"""",""["" & AG7100 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7100, IF(ISNUMBER(AI7100), IF(AI7100<>"""",""["" & TEXT(AI7100,""0.##%"") & ""]"",""""), IF(AI7100<>"""",""["" & AI7100 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7100, IF(ISNUMBER(AK7100), IF(AK7100<>"""",""["" & TEXT(AK7100,""0.##%"") & ""]"",""""), IF(AK7100<>"""",""["" & AK7100 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7100, IF(ISNUMBER(AM7100), IF(AM7100<>"""",""["" & TEXT(AM7100,""0.##%"") & ""]"",""""), IF(AM7100<>"""",""["" & AM7100 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7100, IF(ISNUMBER(AO7100), IF(AO7100<>"""",""["" & TEXT(AO7100,""0.##%"") & ""]"",""""), IF(AO7100<>"""",""["" & AO7100 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7100, IF(ISNUMBER(AQ7100), IF(AQ7100<>"""",""["" & TEXT(AQ7100,""0.##%"") & ""]"",""""), IF(AQ7100<>"""",""["" & AQ7100 & ""]"","""")), """")
+    )
+  ),
+  ""--""
+)"
+Pipeline operators/owners,Percentage Verification,AR7100,7100,P8755,formula,,"=sum(W7100,Y7100,AA7100,AC7100,AE7100,AG7100,AI7100,AK7100,AM7100,AO7100,AQ7100)"
+Pipeline operators/owners,Researcher,G7100,7100,P8755,stamp,,CB
+Pipeline operators/owners,LastUpdated,H7100,7100,P8755,stamp,,46384
+Liquid pipelines,PipelineName,C2476,2476,P8756,value,,Diamondback Diluent Pipeline
+Liquid pipelines,Status,W2476,2476,P8756,value,,operating
+Liquid pipelines,Fuel,M2476,2476,P8756,value,,oil products (only)
+Liquid pipelines,PipelineType,T2476,2476,P8756,value,,transmission
+Liquid pipelines,CountriesOrAreas,V2476,2476,P8756,value,,United States
+Liquid pipelines,StartLocation,BZ2476,2476,P8756,value,,Gary
+Liquid pipelines,StartState/Province,CB2476,2476,P8756,value,,Indiana
+Liquid pipelines,StartCountryOrArea,CC2476,2476,P8756,value,,United States
+Liquid pipelines,EndLocation,CG2476,2476,P8756,value,,Manhattan
+Liquid pipelines,EndState/Province,CI2476,2476,P8756,value,,Illinois
+Liquid pipelines,EndCountryOrArea,CJ2476,2476,P8756,value,,United States
+Liquid pipelines,LengthKnown,BN2476,2476,P8756,value,,42
+Liquid pipelines,LengthKnownUnits,BO2476,2476,P8756,value,,mi
+Liquid pipelines,Diameter,BT2476,2476,P8756,value,,16
+Liquid pipelines,DiameterUnits,BU2476,2476,P8756,value,,in
+Liquid pipelines,Capacity,BG2476,2476,P8756,value,,135
+Liquid pipelines,CapacityUnits,BH2476,2476,P8756,value,,Mb/d
+Liquid pipelines,RouteType,DD2476,2476,P8756,value,,Not mapped (but could be — route or endpoints are known)
+Liquid pipelines,RouteAccuracy,DE2476,2476,P8756,value,,no route
+Liquid pipelines,Status [ref],Y2476,2476,P8756,value,,"https://www.bp.com/en_us/united-states/home/products-and-services/pipelines/tariffs.html, https://www.sec.gov/Archives/edgar/data/1708301/000170830118000014/form10k2017.htm"
+Liquid pipelines,Fuel [ref],N2476,2476,P8756,value,,https://www.sec.gov/Archives/edgar/data/1708301/000170830118000014/form10k2017.htm
+Liquid pipelines,PipelineType [ref],U2476,2476,P8756,value,,https://www.sec.gov/Archives/edgar/data/1708301/000170830118000014/form10k2017.htm
+Liquid pipelines,StartLocation [ref],CD2476,2476,P8756,value,,https://www.sec.gov/Archives/edgar/data/1708301/000170830118000014/form10k2017.htm
+Liquid pipelines,EndLocation [ref],CK2476,2476,P8756,value,,https://www.sec.gov/Archives/edgar/data/1708301/000170830118000014/form10k2017.htm
+Liquid pipelines,Length [ref],BP2476,2476,P8756,value,,https://www.sec.gov/Archives/edgar/data/1708301/000170830118000014/form10k2017.htm
+Liquid pipelines,Diameter [ref],BV2476,2476,P8756,value,,https://www.sec.gov/Archives/edgar/data/1708301/000170830118000014/form10k2017.htm
+Liquid pipelines,Capacity [ref],BI2476,2476,P8756,value,,https://www.sec.gov/Archives/edgar/data/1708301/000170830118000014/form10k2017.htm
+Liquid pipelines,ResearcherNotes,AA2476,2476,P8756,value,,"This is BP's diluent line from Black Oak Junction in Gary, Indiana, to Manhattan, Illinois. Diluent is a light oil product blended into Canadian heavy crude.
+
+Where to find it
+- BP Midstream Partners annual report for 2017, Diamondback section (42 miles, 16 inch, 135,000 barrels per day): https://www.sec.gov/Archives/edgar/data/1708301/000170830118000014/form10k2017.htm
+- BP tariff list, Black Oak to Manhattan effective July 2026: https://www.bp.com/en_us/united-states/home/products-and-services/pipelines/tariffs.html
+
+What I could not find
+- Start year. This is not the proposed Diamondback naphtha line in Texas (P7272).
+
+Watch out
+- P7272 is a different line that is also called Diamondback."
+Liquid pipelines,ProjectID,F2476,2476,P8756,pid,,P8756
+Liquid pipelines,Owner,AD2476,2476,P8756,formula,,"=iferror(
+
+INDEX('Pipeline operators/owners'!$O$3:$O, MATCH(F2476,'Pipeline operators/owners'!$F$3:$F,0),0),
+
+    ""unknown [unknown %]""
+    )"
+Liquid pipelines,Parent,AE2476,2476,P8756,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$C$2:$C, MATCH(F2476,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown [unknown %]"")"
+Liquid pipelines,OwnerEntityIDs,AF2476,2476,P8756,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$D$2:$D, MATCH(F2476,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown"")"
+Liquid pipelines,StartYearEarliest,AW2476,2476,P8756,formula,,"=if(
+min(AM2476,AO2476,AQ2476)=0, ""--"",
+min(AM2476,AO2476,AQ2476))"
+Liquid pipelines,CapacityBOEd,BM2476,2476,P8756,formula,,"=iferror(BG2476 * vlookup(BH2476, 'Capacity conversions - oil'!$B:$D, 3, false),
+""--"")"
+Liquid pipelines,LengthKnownKm,BQ2476,2476,P8756,formula,,"=if(BO2476=""mi"",
+if(BN2476<>"""",1.609344*BN2476,BQ2476)
+,if(BN2476<>"""",BN2476,""--""))"
+Liquid pipelines,LengthEstimateKm,BR2476,2476,P8756,formula,,"=iferror(
+vlookup(F2476,'Length estimates by pipeline'!A:B,2,FALSE),
+""--"")"
+Liquid pipelines,LengthMergedKm,BS2476,2476,P8756,formula,,"=if(BQ2476=""--"",BR2476,BQ2476)"
+Liquid pipelines,DiameterInMm,BW2476,2476,P8756,formula,,"=iferror(
+    if(regexmatch(BT2476, "",""),""--"",
+        if(BU2476=""in"",
+            if(BT2476<>"""",25.4*BT2476,BT2476),
+            if(BT2476<>"""",1*BT2476,""--"")
+        )
+    )
+,""--"")"
+Liquid pipelines,StartRegion,CE2476,2476,P8756,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CC2476, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,StartSubRegion,CF2476,2476,P8756,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CC2476, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndRegion,CL2476,2476,P8756,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CJ2476, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndSubRegion,CM2476,2476,P8756,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CJ2476, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,NumberOfCountries,CN2476,2476,P8756,formula,,"=len(V2476)-len(REGEXREPLACE(V2476,"","",""""))+1"
+Liquid pipelines,CostUSD,CR2476,2476,P8756,formula,,"=iferror(CO2476 * vlookup(CP2476,'Currency conversions'!$A$2:$D,3,FALSE),
+""--"")"
+Liquid pipelines,CostEuro,CS2476,2476,P8756,formula,,"=iferror(CO2476 * vlookup(CP2476,'Currency conversions'!$A$2:$D,4,FALSE),
+""--"")"
+Liquid pipelines,CostUSDPerKm,DI2476,2476,P8756,formula,,"=iferror(CR2476/BQ2476,""--"")"
+Liquid pipelines,CostEuroPerKm,DJ2476,2476,P8756,formula,,"=iferror(CS2476/BQ2476,""--"")"
+Liquid pipelines,Researcher,G2476,2476,P8756,stamp,,CB
+Liquid pipelines,LastUpdated,H2476,2476,P8756,stamp,,46384
+Pipeline operators/owners,Owner1,V7101,7101,P8756,value,,BP D-B Pipeline Co LLC
+Pipeline operators/owners,Owner1%,W7101,7101,P8756,value,,1.0
+Pipeline operators/owners,Owner [ref],U7101,7101,P8756,value,,https://www.sec.gov/Archives/edgar/data/1708301/000170830118000014/form10k2017.htm
+Pipeline operators/owners,ProjectID,F7101,7101,P8756,pid,,P8756
+Pipeline operators/owners,PipelineNetworkContainer,A7101,7101,P8756,formula,,"=iferror(xlookup(F7101,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$A$3:$A), xlookup(F7101,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$A$3:$A))"
+Pipeline operators/owners,PipelineName,B7101,7101,P8756,formula,,"=iferror(xlookup(F7101,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$C$3:$C), xlookup(F7101,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$C$3:$C))"
+Pipeline operators/owners,SegmentName,C7101,7101,P8756,formula,,"=iferror(xlookup(F7101,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$E$3:$E), xlookup(F7101,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$D$3:$D))"
+Pipeline operators/owners,CountriesorAreas,D7101,7101,P8756,formula,,"=iferror(xlookup(F7101,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$W$3:$W), xlookup(F7101,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$V$3:$V))"
+Pipeline operators/owners,Wiki,E7101,7101,P8756,formula,,"=iferror(xlookup(F7101,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$D$3:$D), xlookup(F7101,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$E$3:$E))"
+Pipeline operators/owners,StartRegion,I7101,7101,P8756,formula,,"=iferror(xlookup(F7101,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BZ$3:$BZ), xlookup(F7101,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CE$3:$CE))"
+Pipeline operators/owners,EndRegion,J7101,7101,P8756,formula,,"=iferror(xlookup(F7101,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$CF$3:$CF), xlookup(F7101,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CL$3:$CL))"
+Pipeline operators/owners,LengthMergedKm,K7101,7101,P8756,formula,,"=iferror(xlookup(F7101,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BO$3:$BO), xlookup(F7101,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$BS$3:$BS))"
+Pipeline operators/owners,Fuel,L7101,7101,P8756,formula,,"=iferror(xlookup(F7101,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$M$3:$M), xlookup(F7101,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$M$3:$M))"
+Pipeline operators/owners,Status,M7101,7101,P8756,formula,,"=iferror(xlookup(F7101,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$I$3:$I), xlookup(F7101,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$W$3:$W))"
+Pipeline operators/owners,PCI6,N7101,7101,P8756,formula,,"=iferror(xlookup(F7101,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$DB$3:$DB), ""--"")"
+Pipeline operators/owners,AggregateOwners,O7101,7101,P8756,formula,,"=IFERROR(
+  IFS(
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7101, IF(ISNUMBER(W7101), IF(W7101<>"""",""["" & TEXT(W7101,""0.##%"") & ""]"",""""), IF(W7101<>"""",""["" & W7101 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7101, IF(ISNUMBER(Y7101), IF(Y7101<>"""",""["" & TEXT(Y7101,""0.##%"") & ""]"",""""), IF(Y7101<>"""",""["" & Y7101 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7101, IF(ISNUMBER(AA7101), IF(AA7101<>"""",""["" & TEXT(AA7101,""0.##%"") & ""]"",""""), IF(AA7101<>"""",""["" & AA7101 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7101, IF(ISNUMBER(AC7101), IF(AC7101<>"""",""["" & TEXT(AC7101,""0.##%"") & ""]"",""""), IF(AC7101<>"""",""["" & AC7101 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7101, IF(ISNUMBER(AE7101), IF(AE7101<>"""",""["" & TEXT(AE7101,""0.##%"") & ""]"",""""), IF(AE7101<>"""",""["" & AE7101 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7101, IF(ISNUMBER(AG7101), IF(AG7101<>"""",""["" & TEXT(AG7101,""0.##%"") & ""]"",""""), IF(AG7101<>"""",""["" & AG7101 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7101, IF(ISNUMBER(AI7101), IF(AI7101<>"""",""["" & TEXT(AI7101,""0.##%"") & ""]"",""""), IF(AI7101<>"""",""["" & AI7101 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7101, IF(ISNUMBER(AK7101), IF(AK7101<>"""",""["" & TEXT(AK7101,""0.##%"") & ""]"",""""), IF(AK7101<>"""",""["" & AK7101 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7101, IF(ISNUMBER(AM7101), IF(AM7101<>"""",""["" & TEXT(AM7101,""0.##%"") & ""]"",""""), IF(AM7101<>"""",""["" & AM7101 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7101, IF(ISNUMBER(AO7101), IF(AO7101<>"""",""["" & TEXT(AO7101,""0.##%"") & ""]"",""""), IF(AO7101<>"""",""["" & AO7101 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7101, IF(ISNUMBER(AQ7101), IF(AQ7101<>"""",""["" & TEXT(AQ7101,""0.##%"") & ""]"",""""), IF(AQ7101<>"""",""["" & AQ7101 & ""]"","""")), """")
+    ) <> """",
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7101, IF(ISNUMBER(W7101), IF(W7101<>"""",""["" & TEXT(W7101,""0.##%"") & ""]"",""""), IF(W7101<>"""",""["" & W7101 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7101, IF(ISNUMBER(Y7101), IF(Y7101<>"""",""["" & TEXT(Y7101,""0.##%"") & ""]"",""""), IF(Y7101<>"""",""["" & Y7101 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7101, IF(ISNUMBER(AA7101), IF(AA7101<>"""",""["" & TEXT(AA7101,""0.##%"") & ""]"",""""), IF(AA7101<>"""",""["" & AA7101 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7101, IF(ISNUMBER(AC7101), IF(AC7101<>"""",""["" & TEXT(AC7101,""0.##%"") & ""]"",""""), IF(AC7101<>"""",""["" & AC7101 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7101, IF(ISNUMBER(AE7101), IF(AE7101<>"""",""["" & TEXT(AE7101,""0.##%"") & ""]"",""""), IF(AE7101<>"""",""["" & AE7101 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7101, IF(ISNUMBER(AG7101), IF(AG7101<>"""",""["" & TEXT(AG7101,""0.##%"") & ""]"",""""), IF(AG7101<>"""",""["" & AG7101 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7101, IF(ISNUMBER(AI7101), IF(AI7101<>"""",""["" & TEXT(AI7101,""0.##%"") & ""]"",""""), IF(AI7101<>"""",""["" & AI7101 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7101, IF(ISNUMBER(AK7101), IF(AK7101<>"""",""["" & TEXT(AK7101,""0.##%"") & ""]"",""""), IF(AK7101<>"""",""["" & AK7101 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7101, IF(ISNUMBER(AM7101), IF(AM7101<>"""",""["" & TEXT(AM7101,""0.##%"") & ""]"",""""), IF(AM7101<>"""",""["" & AM7101 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7101, IF(ISNUMBER(AO7101), IF(AO7101<>"""",""["" & TEXT(AO7101,""0.##%"") & ""]"",""""), IF(AO7101<>"""",""["" & AO7101 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7101, IF(ISNUMBER(AQ7101), IF(AQ7101<>"""",""["" & TEXT(AQ7101,""0.##%"") & ""]"",""""), IF(AQ7101<>"""",""["" & AQ7101 & ""]"","""")), """")
+    )
+  ),
+  ""--""
+)"
+Pipeline operators/owners,Percentage Verification,AR7101,7101,P8756,formula,,"=sum(W7101,Y7101,AA7101,AC7101,AE7101,AG7101,AI7101,AK7101,AM7101,AO7101,AQ7101)"
+Pipeline operators/owners,Researcher,G7101,7101,P8756,stamp,,CB
+Pipeline operators/owners,LastUpdated,H7101,7101,P8756,stamp,,46384
+Liquid pipelines,PipelineName,C2477,2477,P8757,value,,Enville-Wynnewood Oil Pipeline
+Liquid pipelines,Status,W2477,2477,P8757,value,,operating
+Liquid pipelines,Fuel,M2477,2477,P8757,value,,oil
+Liquid pipelines,CountriesOrAreas,V2477,2477,P8757,value,,United States
+Liquid pipelines,StartLocation,BZ2477,2477,P8757,value,,Enville
+Liquid pipelines,StartState/Province,CB2477,2477,P8757,value,,Oklahoma
+Liquid pipelines,StartCountryOrArea,CC2477,2477,P8757,value,,United States
+Liquid pipelines,EndLocation,CG2477,2477,P8757,value,,Wynnewood
+Liquid pipelines,EndState/Province,CI2477,2477,P8757,value,,Oklahoma
+Liquid pipelines,EndCountryOrArea,CJ2477,2477,P8757,value,,United States
+Liquid pipelines,Capacity,BG2477,2477,P8757,value,,6000
+Liquid pipelines,CapacityUnits,BH2477,2477,P8757,value,,bpd
+Liquid pipelines,LengthKnown,BN2477,2477,P8757,value,,74
+Liquid pipelines,LengthKnownUnits,BO2477,2477,P8757,value,,mi
+Liquid pipelines,Diameter,BT2477,2477,P8757,value,,"4, 6"
+Liquid pipelines,DiameterUnits,BU2477,2477,P8757,value,,in
+Liquid pipelines,RouteType,DD2477,2477,P8757,value,,Not mapped (but could be — route or endpoints are known)
+Liquid pipelines,RouteAccuracy,DE2477,2477,P8757,value,,no route
+Liquid pipelines,PipelineType,T2477,2477,P8757,value,,gathering
+Liquid pipelines,Status [ref],Y2477,2477,P8757,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,Fuel [ref],N2477,2477,P8757,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,Capacity [ref],BI2477,2477,P8757,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,Length [ref],BP2477,2477,P8757,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,Diameter [ref],BV2477,2477,P8757,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,StartLocation [ref],CD2477,2477,P8757,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,EndLocation [ref],CK2477,2477,P8757,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,PipelineType [ref],U2477,2477,P8757,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,ResearcherNotes,AA2477,2477,P8757,value,,"This is a CVR Energy crude oil line from Enville, Oklahoma to Wynnewood, Oklahoma.
+
+Where to find it
+- CVR Energy annual report for 2025, table of pipeline segments, row ""Enville to Wynnewood 4” & 6” 74 6,000"": https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+
+What to check
+- The company lists this line as part of its crude gathering system. Decide whether it belongs in the tracker. The Enable to Cushing line from the same table is already in it as P8408.
+- The table does not name the company that holds or operates this line, so owner and operator are blank."
+Liquid pipelines,ProjectID,F2477,2477,P8757,pid,,P8757
+Liquid pipelines,Owner,AD2477,2477,P8757,formula,,"=iferror(
+
+INDEX('Pipeline operators/owners'!$O$3:$O, MATCH(F2477,'Pipeline operators/owners'!$F$3:$F,0),0),
+
+    ""unknown [unknown %]""
+    )"
+Liquid pipelines,Parent,AE2477,2477,P8757,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$C$2:$C, MATCH(F2477,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown [unknown %]"")"
+Liquid pipelines,OwnerEntityIDs,AF2477,2477,P8757,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$D$2:$D, MATCH(F2477,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown"")"
+Liquid pipelines,StartYearEarliest,AW2477,2477,P8757,formula,,"=if(
+min(AM2477,AO2477,AQ2477)=0, ""--"",
+min(AM2477,AO2477,AQ2477))"
+Liquid pipelines,CapacityBOEd,BM2477,2477,P8757,formula,,"=iferror(BG2477 * vlookup(BH2477, 'Capacity conversions - oil'!$B:$D, 3, false),
+""--"")"
+Liquid pipelines,LengthKnownKm,BQ2477,2477,P8757,formula,,"=if(BO2477=""mi"",
+if(BN2477<>"""",1.609344*BN2477,BQ2477)
+,if(BN2477<>"""",BN2477,""--""))"
+Liquid pipelines,LengthEstimateKm,BR2477,2477,P8757,formula,,"=iferror(
+vlookup(F2477,'Length estimates by pipeline'!A:B,2,FALSE),
+""--"")"
+Liquid pipelines,LengthMergedKm,BS2477,2477,P8757,formula,,"=if(BQ2477=""--"",BR2477,BQ2477)"
+Liquid pipelines,DiameterInMm,BW2477,2477,P8757,formula,,"=iferror(
+    if(regexmatch(BT2477, "",""),""--"",
+        if(BU2477=""in"",
+            if(BT2477<>"""",25.4*BT2477,BT2477),
+            if(BT2477<>"""",1*BT2477,""--"")
+        )
+    )
+,""--"")"
+Liquid pipelines,StartRegion,CE2477,2477,P8757,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CC2477, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,StartSubRegion,CF2477,2477,P8757,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CC2477, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndRegion,CL2477,2477,P8757,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CJ2477, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndSubRegion,CM2477,2477,P8757,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CJ2477, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,NumberOfCountries,CN2477,2477,P8757,formula,,"=len(V2477)-len(REGEXREPLACE(V2477,"","",""""))+1"
+Liquid pipelines,CostUSD,CR2477,2477,P8757,formula,,"=iferror(CO2477 * vlookup(CP2477,'Currency conversions'!$A$2:$D,3,FALSE),
+""--"")"
+Liquid pipelines,CostEuro,CS2477,2477,P8757,formula,,"=iferror(CO2477 * vlookup(CP2477,'Currency conversions'!$A$2:$D,4,FALSE),
+""--"")"
+Liquid pipelines,CostUSDPerKm,DI2477,2477,P8757,formula,,"=iferror(CR2477/BQ2477,""--"")"
+Liquid pipelines,CostEuroPerKm,DJ2477,2477,P8757,formula,,"=iferror(CS2477/BQ2477,""--"")"
+Liquid pipelines,Researcher,G2477,2477,P8757,stamp,,CB
+Liquid pipelines,LastUpdated,H2477,2477,P8757,stamp,,46384
+Pipeline operators/owners,ProjectID,F7102,7102,P8757,pid,,P8757
+Pipeline operators/owners,PipelineNetworkContainer,A7102,7102,P8757,formula,,"=iferror(xlookup(F7102,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$A$3:$A), xlookup(F7102,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$A$3:$A))"
+Pipeline operators/owners,PipelineName,B7102,7102,P8757,formula,,"=iferror(xlookup(F7102,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$C$3:$C), xlookup(F7102,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$C$3:$C))"
+Pipeline operators/owners,SegmentName,C7102,7102,P8757,formula,,"=iferror(xlookup(F7102,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$E$3:$E), xlookup(F7102,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$D$3:$D))"
+Pipeline operators/owners,CountriesorAreas,D7102,7102,P8757,formula,,"=iferror(xlookup(F7102,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$W$3:$W), xlookup(F7102,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$V$3:$V))"
+Pipeline operators/owners,Wiki,E7102,7102,P8757,formula,,"=iferror(xlookup(F7102,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$D$3:$D), xlookup(F7102,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$E$3:$E))"
+Pipeline operators/owners,StartRegion,I7102,7102,P8757,formula,,"=iferror(xlookup(F7102,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BZ$3:$BZ), xlookup(F7102,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CE$3:$CE))"
+Pipeline operators/owners,EndRegion,J7102,7102,P8757,formula,,"=iferror(xlookup(F7102,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$CF$3:$CF), xlookup(F7102,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CL$3:$CL))"
+Pipeline operators/owners,LengthMergedKm,K7102,7102,P8757,formula,,"=iferror(xlookup(F7102,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BO$3:$BO), xlookup(F7102,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$BS$3:$BS))"
+Pipeline operators/owners,Fuel,L7102,7102,P8757,formula,,"=iferror(xlookup(F7102,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$M$3:$M), xlookup(F7102,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$M$3:$M))"
+Pipeline operators/owners,Status,M7102,7102,P8757,formula,,"=iferror(xlookup(F7102,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$I$3:$I), xlookup(F7102,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$W$3:$W))"
+Pipeline operators/owners,PCI6,N7102,7102,P8757,formula,,"=iferror(xlookup(F7102,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$DB$3:$DB), ""--"")"
+Pipeline operators/owners,AggregateOwners,O7102,7102,P8757,formula,,"=IFERROR(
+  IFS(
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7102, IF(ISNUMBER(W7102), IF(W7102<>"""",""["" & TEXT(W7102,""0.##%"") & ""]"",""""), IF(W7102<>"""",""["" & W7102 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7102, IF(ISNUMBER(Y7102), IF(Y7102<>"""",""["" & TEXT(Y7102,""0.##%"") & ""]"",""""), IF(Y7102<>"""",""["" & Y7102 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7102, IF(ISNUMBER(AA7102), IF(AA7102<>"""",""["" & TEXT(AA7102,""0.##%"") & ""]"",""""), IF(AA7102<>"""",""["" & AA7102 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7102, IF(ISNUMBER(AC7102), IF(AC7102<>"""",""["" & TEXT(AC7102,""0.##%"") & ""]"",""""), IF(AC7102<>"""",""["" & AC7102 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7102, IF(ISNUMBER(AE7102), IF(AE7102<>"""",""["" & TEXT(AE7102,""0.##%"") & ""]"",""""), IF(AE7102<>"""",""["" & AE7102 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7102, IF(ISNUMBER(AG7102), IF(AG7102<>"""",""["" & TEXT(AG7102,""0.##%"") & ""]"",""""), IF(AG7102<>"""",""["" & AG7102 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7102, IF(ISNUMBER(AI7102), IF(AI7102<>"""",""["" & TEXT(AI7102,""0.##%"") & ""]"",""""), IF(AI7102<>"""",""["" & AI7102 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7102, IF(ISNUMBER(AK7102), IF(AK7102<>"""",""["" & TEXT(AK7102,""0.##%"") & ""]"",""""), IF(AK7102<>"""",""["" & AK7102 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7102, IF(ISNUMBER(AM7102), IF(AM7102<>"""",""["" & TEXT(AM7102,""0.##%"") & ""]"",""""), IF(AM7102<>"""",""["" & AM7102 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7102, IF(ISNUMBER(AO7102), IF(AO7102<>"""",""["" & TEXT(AO7102,""0.##%"") & ""]"",""""), IF(AO7102<>"""",""["" & AO7102 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7102, IF(ISNUMBER(AQ7102), IF(AQ7102<>"""",""["" & TEXT(AQ7102,""0.##%"") & ""]"",""""), IF(AQ7102<>"""",""["" & AQ7102 & ""]"","""")), """")
+    ) <> """",
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7102, IF(ISNUMBER(W7102), IF(W7102<>"""",""["" & TEXT(W7102,""0.##%"") & ""]"",""""), IF(W7102<>"""",""["" & W7102 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7102, IF(ISNUMBER(Y7102), IF(Y7102<>"""",""["" & TEXT(Y7102,""0.##%"") & ""]"",""""), IF(Y7102<>"""",""["" & Y7102 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7102, IF(ISNUMBER(AA7102), IF(AA7102<>"""",""["" & TEXT(AA7102,""0.##%"") & ""]"",""""), IF(AA7102<>"""",""["" & AA7102 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7102, IF(ISNUMBER(AC7102), IF(AC7102<>"""",""["" & TEXT(AC7102,""0.##%"") & ""]"",""""), IF(AC7102<>"""",""["" & AC7102 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7102, IF(ISNUMBER(AE7102), IF(AE7102<>"""",""["" & TEXT(AE7102,""0.##%"") & ""]"",""""), IF(AE7102<>"""",""["" & AE7102 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7102, IF(ISNUMBER(AG7102), IF(AG7102<>"""",""["" & TEXT(AG7102,""0.##%"") & ""]"",""""), IF(AG7102<>"""",""["" & AG7102 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7102, IF(ISNUMBER(AI7102), IF(AI7102<>"""",""["" & TEXT(AI7102,""0.##%"") & ""]"",""""), IF(AI7102<>"""",""["" & AI7102 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7102, IF(ISNUMBER(AK7102), IF(AK7102<>"""",""["" & TEXT(AK7102,""0.##%"") & ""]"",""""), IF(AK7102<>"""",""["" & AK7102 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7102, IF(ISNUMBER(AM7102), IF(AM7102<>"""",""["" & TEXT(AM7102,""0.##%"") & ""]"",""""), IF(AM7102<>"""",""["" & AM7102 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7102, IF(ISNUMBER(AO7102), IF(AO7102<>"""",""["" & TEXT(AO7102,""0.##%"") & ""]"",""""), IF(AO7102<>"""",""["" & AO7102 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7102, IF(ISNUMBER(AQ7102), IF(AQ7102<>"""",""["" & TEXT(AQ7102,""0.##%"") & ""]"",""""), IF(AQ7102<>"""",""["" & AQ7102 & ""]"","""")), """")
+    )
+  ),
+  ""--""
+)"
+Pipeline operators/owners,Percentage Verification,AR7102,7102,P8757,formula,,"=sum(W7102,Y7102,AA7102,AC7102,AE7102,AG7102,AI7102,AK7102,AM7102,AO7102,AQ7102)"
+Pipeline operators/owners,Researcher,G7102,7102,P8757,stamp,,CB
+Pipeline operators/owners,LastUpdated,H7102,7102,P8757,stamp,,46384
+Liquid pipelines,PipelineName,C2478,2478,P8758,value,,Hooser-Broome Oil Pipeline
+Liquid pipelines,Status,W2478,2478,P8758,value,,operating
+Liquid pipelines,Fuel,M2478,2478,P8758,value,,oil
+Liquid pipelines,CountriesOrAreas,V2478,2478,P8758,value,,United States
+Liquid pipelines,StartLocation,BZ2478,2478,P8758,value,,Hooser
+Liquid pipelines,StartState/Province,CB2478,2478,P8758,value,,Kansas
+Liquid pipelines,StartCountryOrArea,CC2478,2478,P8758,value,,United States
+Liquid pipelines,EndLocation,CG2478,2478,P8758,value,,Broome
+Liquid pipelines,EndState/Province,CI2478,2478,P8758,value,,Kansas
+Liquid pipelines,EndCountryOrArea,CJ2478,2478,P8758,value,,United States
+Liquid pipelines,Capacity,BG2478,2478,P8758,value,,12000
+Liquid pipelines,CapacityUnits,BH2478,2478,P8758,value,,bpd
+Liquid pipelines,LengthKnown,BN2478,2478,P8758,value,,43
+Liquid pipelines,LengthKnownUnits,BO2478,2478,P8758,value,,mi
+Liquid pipelines,Diameter,BT2478,2478,P8758,value,,8
+Liquid pipelines,DiameterUnits,BU2478,2478,P8758,value,,in
+Liquid pipelines,RouteType,DD2478,2478,P8758,value,,Not mapped (but could be — route or endpoints are known)
+Liquid pipelines,RouteAccuracy,DE2478,2478,P8758,value,,no route
+Liquid pipelines,PipelineType,T2478,2478,P8758,value,,gathering
+Liquid pipelines,Status [ref],Y2478,2478,P8758,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,Fuel [ref],N2478,2478,P8758,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,Capacity [ref],BI2478,2478,P8758,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,Length [ref],BP2478,2478,P8758,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,Diameter [ref],BV2478,2478,P8758,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,StartLocation [ref],CD2478,2478,P8758,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,EndLocation [ref],CK2478,2478,P8758,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,PipelineType [ref],U2478,2478,P8758,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,ResearcherNotes,AA2478,2478,P8758,value,,"This is a CVR Energy crude oil line from Hooser, Kansas to Broome, Kansas.
+
+Where to find it
+- CVR Energy annual report for 2025, table of pipeline segments, row ""Hooser to Broome 8” 43 12,000"": https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+
+What to check
+- The company lists this line as part of its crude gathering system. Decide whether it belongs in the tracker. The Enable to Cushing line from the same table is already in it as P8408.
+- The table does not name the company that holds or operates this line, so owner and operator are blank."
+Liquid pipelines,ProjectID,F2478,2478,P8758,pid,,P8758
+Liquid pipelines,Owner,AD2478,2478,P8758,formula,,"=iferror(
+
+INDEX('Pipeline operators/owners'!$O$3:$O, MATCH(F2478,'Pipeline operators/owners'!$F$3:$F,0),0),
+
+    ""unknown [unknown %]""
+    )"
+Liquid pipelines,Parent,AE2478,2478,P8758,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$C$2:$C, MATCH(F2478,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown [unknown %]"")"
+Liquid pipelines,OwnerEntityIDs,AF2478,2478,P8758,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$D$2:$D, MATCH(F2478,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown"")"
+Liquid pipelines,StartYearEarliest,AW2478,2478,P8758,formula,,"=if(
+min(AM2478,AO2478,AQ2478)=0, ""--"",
+min(AM2478,AO2478,AQ2478))"
+Liquid pipelines,CapacityBOEd,BM2478,2478,P8758,formula,,"=iferror(BG2478 * vlookup(BH2478, 'Capacity conversions - oil'!$B:$D, 3, false),
+""--"")"
+Liquid pipelines,LengthKnownKm,BQ2478,2478,P8758,formula,,"=if(BO2478=""mi"",
+if(BN2478<>"""",1.609344*BN2478,BQ2478)
+,if(BN2478<>"""",BN2478,""--""))"
+Liquid pipelines,LengthEstimateKm,BR2478,2478,P8758,formula,,"=iferror(
+vlookup(F2478,'Length estimates by pipeline'!A:B,2,FALSE),
+""--"")"
+Liquid pipelines,LengthMergedKm,BS2478,2478,P8758,formula,,"=if(BQ2478=""--"",BR2478,BQ2478)"
+Liquid pipelines,DiameterInMm,BW2478,2478,P8758,formula,,"=iferror(
+    if(regexmatch(BT2478, "",""),""--"",
+        if(BU2478=""in"",
+            if(BT2478<>"""",25.4*BT2478,BT2478),
+            if(BT2478<>"""",1*BT2478,""--"")
+        )
+    )
+,""--"")"
+Liquid pipelines,StartRegion,CE2478,2478,P8758,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CC2478, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,StartSubRegion,CF2478,2478,P8758,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CC2478, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndRegion,CL2478,2478,P8758,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CJ2478, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndSubRegion,CM2478,2478,P8758,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CJ2478, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,NumberOfCountries,CN2478,2478,P8758,formula,,"=len(V2478)-len(REGEXREPLACE(V2478,"","",""""))+1"
+Liquid pipelines,CostUSD,CR2478,2478,P8758,formula,,"=iferror(CO2478 * vlookup(CP2478,'Currency conversions'!$A$2:$D,3,FALSE),
+""--"")"
+Liquid pipelines,CostEuro,CS2478,2478,P8758,formula,,"=iferror(CO2478 * vlookup(CP2478,'Currency conversions'!$A$2:$D,4,FALSE),
+""--"")"
+Liquid pipelines,CostUSDPerKm,DI2478,2478,P8758,formula,,"=iferror(CR2478/BQ2478,""--"")"
+Liquid pipelines,CostEuroPerKm,DJ2478,2478,P8758,formula,,"=iferror(CS2478/BQ2478,""--"")"
+Liquid pipelines,Researcher,G2478,2478,P8758,stamp,,CB
+Liquid pipelines,LastUpdated,H2478,2478,P8758,stamp,,46384
+Pipeline operators/owners,ProjectID,F7103,7103,P8758,pid,,P8758
+Pipeline operators/owners,PipelineNetworkContainer,A7103,7103,P8758,formula,,"=iferror(xlookup(F7103,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$A$3:$A), xlookup(F7103,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$A$3:$A))"
+Pipeline operators/owners,PipelineName,B7103,7103,P8758,formula,,"=iferror(xlookup(F7103,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$C$3:$C), xlookup(F7103,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$C$3:$C))"
+Pipeline operators/owners,SegmentName,C7103,7103,P8758,formula,,"=iferror(xlookup(F7103,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$E$3:$E), xlookup(F7103,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$D$3:$D))"
+Pipeline operators/owners,CountriesorAreas,D7103,7103,P8758,formula,,"=iferror(xlookup(F7103,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$W$3:$W), xlookup(F7103,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$V$3:$V))"
+Pipeline operators/owners,Wiki,E7103,7103,P8758,formula,,"=iferror(xlookup(F7103,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$D$3:$D), xlookup(F7103,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$E$3:$E))"
+Pipeline operators/owners,StartRegion,I7103,7103,P8758,formula,,"=iferror(xlookup(F7103,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BZ$3:$BZ), xlookup(F7103,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CE$3:$CE))"
+Pipeline operators/owners,EndRegion,J7103,7103,P8758,formula,,"=iferror(xlookup(F7103,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$CF$3:$CF), xlookup(F7103,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CL$3:$CL))"
+Pipeline operators/owners,LengthMergedKm,K7103,7103,P8758,formula,,"=iferror(xlookup(F7103,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BO$3:$BO), xlookup(F7103,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$BS$3:$BS))"
+Pipeline operators/owners,Fuel,L7103,7103,P8758,formula,,"=iferror(xlookup(F7103,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$M$3:$M), xlookup(F7103,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$M$3:$M))"
+Pipeline operators/owners,Status,M7103,7103,P8758,formula,,"=iferror(xlookup(F7103,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$I$3:$I), xlookup(F7103,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$W$3:$W))"
+Pipeline operators/owners,PCI6,N7103,7103,P8758,formula,,"=iferror(xlookup(F7103,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$DB$3:$DB), ""--"")"
+Pipeline operators/owners,AggregateOwners,O7103,7103,P8758,formula,,"=IFERROR(
+  IFS(
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7103, IF(ISNUMBER(W7103), IF(W7103<>"""",""["" & TEXT(W7103,""0.##%"") & ""]"",""""), IF(W7103<>"""",""["" & W7103 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7103, IF(ISNUMBER(Y7103), IF(Y7103<>"""",""["" & TEXT(Y7103,""0.##%"") & ""]"",""""), IF(Y7103<>"""",""["" & Y7103 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7103, IF(ISNUMBER(AA7103), IF(AA7103<>"""",""["" & TEXT(AA7103,""0.##%"") & ""]"",""""), IF(AA7103<>"""",""["" & AA7103 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7103, IF(ISNUMBER(AC7103), IF(AC7103<>"""",""["" & TEXT(AC7103,""0.##%"") & ""]"",""""), IF(AC7103<>"""",""["" & AC7103 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7103, IF(ISNUMBER(AE7103), IF(AE7103<>"""",""["" & TEXT(AE7103,""0.##%"") & ""]"",""""), IF(AE7103<>"""",""["" & AE7103 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7103, IF(ISNUMBER(AG7103), IF(AG7103<>"""",""["" & TEXT(AG7103,""0.##%"") & ""]"",""""), IF(AG7103<>"""",""["" & AG7103 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7103, IF(ISNUMBER(AI7103), IF(AI7103<>"""",""["" & TEXT(AI7103,""0.##%"") & ""]"",""""), IF(AI7103<>"""",""["" & AI7103 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7103, IF(ISNUMBER(AK7103), IF(AK7103<>"""",""["" & TEXT(AK7103,""0.##%"") & ""]"",""""), IF(AK7103<>"""",""["" & AK7103 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7103, IF(ISNUMBER(AM7103), IF(AM7103<>"""",""["" & TEXT(AM7103,""0.##%"") & ""]"",""""), IF(AM7103<>"""",""["" & AM7103 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7103, IF(ISNUMBER(AO7103), IF(AO7103<>"""",""["" & TEXT(AO7103,""0.##%"") & ""]"",""""), IF(AO7103<>"""",""["" & AO7103 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7103, IF(ISNUMBER(AQ7103), IF(AQ7103<>"""",""["" & TEXT(AQ7103,""0.##%"") & ""]"",""""), IF(AQ7103<>"""",""["" & AQ7103 & ""]"","""")), """")
+    ) <> """",
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7103, IF(ISNUMBER(W7103), IF(W7103<>"""",""["" & TEXT(W7103,""0.##%"") & ""]"",""""), IF(W7103<>"""",""["" & W7103 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7103, IF(ISNUMBER(Y7103), IF(Y7103<>"""",""["" & TEXT(Y7103,""0.##%"") & ""]"",""""), IF(Y7103<>"""",""["" & Y7103 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7103, IF(ISNUMBER(AA7103), IF(AA7103<>"""",""["" & TEXT(AA7103,""0.##%"") & ""]"",""""), IF(AA7103<>"""",""["" & AA7103 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7103, IF(ISNUMBER(AC7103), IF(AC7103<>"""",""["" & TEXT(AC7103,""0.##%"") & ""]"",""""), IF(AC7103<>"""",""["" & AC7103 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7103, IF(ISNUMBER(AE7103), IF(AE7103<>"""",""["" & TEXT(AE7103,""0.##%"") & ""]"",""""), IF(AE7103<>"""",""["" & AE7103 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7103, IF(ISNUMBER(AG7103), IF(AG7103<>"""",""["" & TEXT(AG7103,""0.##%"") & ""]"",""""), IF(AG7103<>"""",""["" & AG7103 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7103, IF(ISNUMBER(AI7103), IF(AI7103<>"""",""["" & TEXT(AI7103,""0.##%"") & ""]"",""""), IF(AI7103<>"""",""["" & AI7103 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7103, IF(ISNUMBER(AK7103), IF(AK7103<>"""",""["" & TEXT(AK7103,""0.##%"") & ""]"",""""), IF(AK7103<>"""",""["" & AK7103 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7103, IF(ISNUMBER(AM7103), IF(AM7103<>"""",""["" & TEXT(AM7103,""0.##%"") & ""]"",""""), IF(AM7103<>"""",""["" & AM7103 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7103, IF(ISNUMBER(AO7103), IF(AO7103<>"""",""["" & TEXT(AO7103,""0.##%"") & ""]"",""""), IF(AO7103<>"""",""["" & AO7103 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7103, IF(ISNUMBER(AQ7103), IF(AQ7103<>"""",""["" & TEXT(AQ7103,""0.##%"") & ""]"",""""), IF(AQ7103<>"""",""["" & AQ7103 & ""]"","""")), """")
+    )
+  ),
+  ""--""
+)"
+Pipeline operators/owners,Percentage Verification,AR7103,7103,P8758,formula,,"=sum(W7103,Y7103,AA7103,AC7103,AE7103,AG7103,AI7103,AK7103,AM7103,AO7103,AQ7103)"
+Pipeline operators/owners,Researcher,G7103,7103,P8758,stamp,,CB
+Pipeline operators/owners,LastUpdated,H7103,7103,P8758,stamp,,46384
+Liquid pipelines,PipelineName,C2479,2479,P8759,value,,Maysville-Cushing Oil Pipeline
+Liquid pipelines,Status,W2479,2479,P8759,value,,operating
+Liquid pipelines,Fuel,M2479,2479,P8759,value,,oil
+Liquid pipelines,CountriesOrAreas,V2479,2479,P8759,value,,United States
+Liquid pipelines,StartLocation,BZ2479,2479,P8759,value,,Maysville
+Liquid pipelines,StartState/Province,CB2479,2479,P8759,value,,Oklahoma
+Liquid pipelines,StartCountryOrArea,CC2479,2479,P8759,value,,United States
+Liquid pipelines,EndLocation,CG2479,2479,P8759,value,,Cushing
+Liquid pipelines,EndState/Province,CI2479,2479,P8759,value,,Oklahoma
+Liquid pipelines,EndCountryOrArea,CJ2479,2479,P8759,value,,United States
+Liquid pipelines,Capacity,BG2479,2479,P8759,value,,12000
+Liquid pipelines,CapacityUnits,BH2479,2479,P8759,value,,bpd
+Liquid pipelines,LengthKnown,BN2479,2479,P8759,value,,124
+Liquid pipelines,LengthKnownUnits,BO2479,2479,P8759,value,,mi
+Liquid pipelines,Diameter,BT2479,2479,P8759,value,,"6, 8"
+Liquid pipelines,DiameterUnits,BU2479,2479,P8759,value,,in
+Liquid pipelines,RouteType,DD2479,2479,P8759,value,,Not mapped (but could be — route or endpoints are known)
+Liquid pipelines,RouteAccuracy,DE2479,2479,P8759,value,,no route
+Liquid pipelines,PipelineType,T2479,2479,P8759,value,,gathering
+Liquid pipelines,Status [ref],Y2479,2479,P8759,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,Fuel [ref],N2479,2479,P8759,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,Capacity [ref],BI2479,2479,P8759,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,Length [ref],BP2479,2479,P8759,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,Diameter [ref],BV2479,2479,P8759,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,StartLocation [ref],CD2479,2479,P8759,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,EndLocation [ref],CK2479,2479,P8759,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,PipelineType [ref],U2479,2479,P8759,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,ResearcherNotes,AA2479,2479,P8759,value,,"This is a CVR Energy crude oil line from Maysville, Oklahoma to Cushing, Oklahoma.
+
+Where to find it
+- CVR Energy annual report for 2025, table of pipeline segments, row ""Maysville to Cushing 6” & 8” 124 12,000"": https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+
+What to check
+- The company lists this line as part of its crude gathering system. Decide whether it belongs in the tracker. The Enable to Cushing line from the same table is already in it as P8408.
+- The table does not name the company that holds or operates this line, so owner and operator are blank."
+Liquid pipelines,ProjectID,F2479,2479,P8759,pid,,P8759
+Liquid pipelines,Owner,AD2479,2479,P8759,formula,,"=iferror(
+
+INDEX('Pipeline operators/owners'!$O$3:$O, MATCH(F2479,'Pipeline operators/owners'!$F$3:$F,0),0),
+
+    ""unknown [unknown %]""
+    )"
+Liquid pipelines,Parent,AE2479,2479,P8759,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$C$2:$C, MATCH(F2479,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown [unknown %]"")"
+Liquid pipelines,OwnerEntityIDs,AF2479,2479,P8759,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$D$2:$D, MATCH(F2479,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown"")"
+Liquid pipelines,StartYearEarliest,AW2479,2479,P8759,formula,,"=if(
+min(AM2479,AO2479,AQ2479)=0, ""--"",
+min(AM2479,AO2479,AQ2479))"
+Liquid pipelines,CapacityBOEd,BM2479,2479,P8759,formula,,"=iferror(BG2479 * vlookup(BH2479, 'Capacity conversions - oil'!$B:$D, 3, false),
+""--"")"
+Liquid pipelines,LengthKnownKm,BQ2479,2479,P8759,formula,,"=if(BO2479=""mi"",
+if(BN2479<>"""",1.609344*BN2479,BQ2479)
+,if(BN2479<>"""",BN2479,""--""))"
+Liquid pipelines,LengthEstimateKm,BR2479,2479,P8759,formula,,"=iferror(
+vlookup(F2479,'Length estimates by pipeline'!A:B,2,FALSE),
+""--"")"
+Liquid pipelines,LengthMergedKm,BS2479,2479,P8759,formula,,"=if(BQ2479=""--"",BR2479,BQ2479)"
+Liquid pipelines,DiameterInMm,BW2479,2479,P8759,formula,,"=iferror(
+    if(regexmatch(BT2479, "",""),""--"",
+        if(BU2479=""in"",
+            if(BT2479<>"""",25.4*BT2479,BT2479),
+            if(BT2479<>"""",1*BT2479,""--"")
+        )
+    )
+,""--"")"
+Liquid pipelines,StartRegion,CE2479,2479,P8759,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CC2479, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,StartSubRegion,CF2479,2479,P8759,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CC2479, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndRegion,CL2479,2479,P8759,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CJ2479, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndSubRegion,CM2479,2479,P8759,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CJ2479, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,NumberOfCountries,CN2479,2479,P8759,formula,,"=len(V2479)-len(REGEXREPLACE(V2479,"","",""""))+1"
+Liquid pipelines,CostUSD,CR2479,2479,P8759,formula,,"=iferror(CO2479 * vlookup(CP2479,'Currency conversions'!$A$2:$D,3,FALSE),
+""--"")"
+Liquid pipelines,CostEuro,CS2479,2479,P8759,formula,,"=iferror(CO2479 * vlookup(CP2479,'Currency conversions'!$A$2:$D,4,FALSE),
+""--"")"
+Liquid pipelines,CostUSDPerKm,DI2479,2479,P8759,formula,,"=iferror(CR2479/BQ2479,""--"")"
+Liquid pipelines,CostEuroPerKm,DJ2479,2479,P8759,formula,,"=iferror(CS2479/BQ2479,""--"")"
+Liquid pipelines,Researcher,G2479,2479,P8759,stamp,,CB
+Liquid pipelines,LastUpdated,H2479,2479,P8759,stamp,,46384
+Pipeline operators/owners,ProjectID,F7104,7104,P8759,pid,,P8759
+Pipeline operators/owners,PipelineNetworkContainer,A7104,7104,P8759,formula,,"=iferror(xlookup(F7104,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$A$3:$A), xlookup(F7104,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$A$3:$A))"
+Pipeline operators/owners,PipelineName,B7104,7104,P8759,formula,,"=iferror(xlookup(F7104,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$C$3:$C), xlookup(F7104,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$C$3:$C))"
+Pipeline operators/owners,SegmentName,C7104,7104,P8759,formula,,"=iferror(xlookup(F7104,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$E$3:$E), xlookup(F7104,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$D$3:$D))"
+Pipeline operators/owners,CountriesorAreas,D7104,7104,P8759,formula,,"=iferror(xlookup(F7104,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$W$3:$W), xlookup(F7104,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$V$3:$V))"
+Pipeline operators/owners,Wiki,E7104,7104,P8759,formula,,"=iferror(xlookup(F7104,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$D$3:$D), xlookup(F7104,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$E$3:$E))"
+Pipeline operators/owners,StartRegion,I7104,7104,P8759,formula,,"=iferror(xlookup(F7104,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BZ$3:$BZ), xlookup(F7104,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CE$3:$CE))"
+Pipeline operators/owners,EndRegion,J7104,7104,P8759,formula,,"=iferror(xlookup(F7104,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$CF$3:$CF), xlookup(F7104,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CL$3:$CL))"
+Pipeline operators/owners,LengthMergedKm,K7104,7104,P8759,formula,,"=iferror(xlookup(F7104,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BO$3:$BO), xlookup(F7104,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$BS$3:$BS))"
+Pipeline operators/owners,Fuel,L7104,7104,P8759,formula,,"=iferror(xlookup(F7104,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$M$3:$M), xlookup(F7104,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$M$3:$M))"
+Pipeline operators/owners,Status,M7104,7104,P8759,formula,,"=iferror(xlookup(F7104,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$I$3:$I), xlookup(F7104,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$W$3:$W))"
+Pipeline operators/owners,PCI6,N7104,7104,P8759,formula,,"=iferror(xlookup(F7104,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$DB$3:$DB), ""--"")"
+Pipeline operators/owners,AggregateOwners,O7104,7104,P8759,formula,,"=IFERROR(
+  IFS(
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7104, IF(ISNUMBER(W7104), IF(W7104<>"""",""["" & TEXT(W7104,""0.##%"") & ""]"",""""), IF(W7104<>"""",""["" & W7104 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7104, IF(ISNUMBER(Y7104), IF(Y7104<>"""",""["" & TEXT(Y7104,""0.##%"") & ""]"",""""), IF(Y7104<>"""",""["" & Y7104 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7104, IF(ISNUMBER(AA7104), IF(AA7104<>"""",""["" & TEXT(AA7104,""0.##%"") & ""]"",""""), IF(AA7104<>"""",""["" & AA7104 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7104, IF(ISNUMBER(AC7104), IF(AC7104<>"""",""["" & TEXT(AC7104,""0.##%"") & ""]"",""""), IF(AC7104<>"""",""["" & AC7104 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7104, IF(ISNUMBER(AE7104), IF(AE7104<>"""",""["" & TEXT(AE7104,""0.##%"") & ""]"",""""), IF(AE7104<>"""",""["" & AE7104 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7104, IF(ISNUMBER(AG7104), IF(AG7104<>"""",""["" & TEXT(AG7104,""0.##%"") & ""]"",""""), IF(AG7104<>"""",""["" & AG7104 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7104, IF(ISNUMBER(AI7104), IF(AI7104<>"""",""["" & TEXT(AI7104,""0.##%"") & ""]"",""""), IF(AI7104<>"""",""["" & AI7104 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7104, IF(ISNUMBER(AK7104), IF(AK7104<>"""",""["" & TEXT(AK7104,""0.##%"") & ""]"",""""), IF(AK7104<>"""",""["" & AK7104 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7104, IF(ISNUMBER(AM7104), IF(AM7104<>"""",""["" & TEXT(AM7104,""0.##%"") & ""]"",""""), IF(AM7104<>"""",""["" & AM7104 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7104, IF(ISNUMBER(AO7104), IF(AO7104<>"""",""["" & TEXT(AO7104,""0.##%"") & ""]"",""""), IF(AO7104<>"""",""["" & AO7104 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7104, IF(ISNUMBER(AQ7104), IF(AQ7104<>"""",""["" & TEXT(AQ7104,""0.##%"") & ""]"",""""), IF(AQ7104<>"""",""["" & AQ7104 & ""]"","""")), """")
+    ) <> """",
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7104, IF(ISNUMBER(W7104), IF(W7104<>"""",""["" & TEXT(W7104,""0.##%"") & ""]"",""""), IF(W7104<>"""",""["" & W7104 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7104, IF(ISNUMBER(Y7104), IF(Y7104<>"""",""["" & TEXT(Y7104,""0.##%"") & ""]"",""""), IF(Y7104<>"""",""["" & Y7104 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7104, IF(ISNUMBER(AA7104), IF(AA7104<>"""",""["" & TEXT(AA7104,""0.##%"") & ""]"",""""), IF(AA7104<>"""",""["" & AA7104 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7104, IF(ISNUMBER(AC7104), IF(AC7104<>"""",""["" & TEXT(AC7104,""0.##%"") & ""]"",""""), IF(AC7104<>"""",""["" & AC7104 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7104, IF(ISNUMBER(AE7104), IF(AE7104<>"""",""["" & TEXT(AE7104,""0.##%"") & ""]"",""""), IF(AE7104<>"""",""["" & AE7104 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7104, IF(ISNUMBER(AG7104), IF(AG7104<>"""",""["" & TEXT(AG7104,""0.##%"") & ""]"",""""), IF(AG7104<>"""",""["" & AG7104 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7104, IF(ISNUMBER(AI7104), IF(AI7104<>"""",""["" & TEXT(AI7104,""0.##%"") & ""]"",""""), IF(AI7104<>"""",""["" & AI7104 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7104, IF(ISNUMBER(AK7104), IF(AK7104<>"""",""["" & TEXT(AK7104,""0.##%"") & ""]"",""""), IF(AK7104<>"""",""["" & AK7104 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7104, IF(ISNUMBER(AM7104), IF(AM7104<>"""",""["" & TEXT(AM7104,""0.##%"") & ""]"",""""), IF(AM7104<>"""",""["" & AM7104 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7104, IF(ISNUMBER(AO7104), IF(AO7104<>"""",""["" & TEXT(AO7104,""0.##%"") & ""]"",""""), IF(AO7104<>"""",""["" & AO7104 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7104, IF(ISNUMBER(AQ7104), IF(AQ7104<>"""",""["" & TEXT(AQ7104,""0.##%"") & ""]"",""""), IF(AQ7104<>"""",""["" & AQ7104 & ""]"","""")), """")
+    )
+  ),
+  ""--""
+)"
+Pipeline operators/owners,Percentage Verification,AR7104,7104,P8759,formula,,"=sum(W7104,Y7104,AA7104,AC7104,AE7104,AG7104,AI7104,AK7104,AM7104,AO7104,AQ7104)"
+Pipeline operators/owners,Researcher,G7104,7104,P8759,stamp,,CB
+Pipeline operators/owners,LastUpdated,H7104,7104,P8759,stamp,,46384
+Liquid pipelines,PipelineName,C2480,2480,P8760,value,,Maysville-Springer Oil Pipeline
+Liquid pipelines,Status,W2480,2480,P8760,value,,operating
+Liquid pipelines,Fuel,M2480,2480,P8760,value,,oil
+Liquid pipelines,CountriesOrAreas,V2480,2480,P8760,value,,United States
+Liquid pipelines,StartLocation,BZ2480,2480,P8760,value,,Maysville
+Liquid pipelines,StartState/Province,CB2480,2480,P8760,value,,Oklahoma
+Liquid pipelines,StartCountryOrArea,CC2480,2480,P8760,value,,United States
+Liquid pipelines,EndLocation,CG2480,2480,P8760,value,,Springer
+Liquid pipelines,EndState/Province,CI2480,2480,P8760,value,,Oklahoma
+Liquid pipelines,EndCountryOrArea,CJ2480,2480,P8760,value,,United States
+Liquid pipelines,Capacity,BG2480,2480,P8760,value,,17000
+Liquid pipelines,CapacityUnits,BH2480,2480,P8760,value,,bpd
+Liquid pipelines,LengthKnown,BN2480,2480,P8760,value,,45
+Liquid pipelines,LengthKnownUnits,BO2480,2480,P8760,value,,mi
+Liquid pipelines,Diameter,BT2480,2480,P8760,value,,8
+Liquid pipelines,DiameterUnits,BU2480,2480,P8760,value,,in
+Liquid pipelines,RouteType,DD2480,2480,P8760,value,,Not mapped (but could be — route or endpoints are known)
+Liquid pipelines,RouteAccuracy,DE2480,2480,P8760,value,,no route
+Liquid pipelines,PipelineType,T2480,2480,P8760,value,,gathering
+Liquid pipelines,Status [ref],Y2480,2480,P8760,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,Fuel [ref],N2480,2480,P8760,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,Capacity [ref],BI2480,2480,P8760,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,Length [ref],BP2480,2480,P8760,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,Diameter [ref],BV2480,2480,P8760,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,StartLocation [ref],CD2480,2480,P8760,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,EndLocation [ref],CK2480,2480,P8760,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,PipelineType [ref],U2480,2480,P8760,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,ResearcherNotes,AA2480,2480,P8760,value,,"This is a CVR Energy crude oil line from Maysville, Oklahoma to Springer, Oklahoma.
+
+Where to find it
+- CVR Energy annual report for 2025, table of pipeline segments, row ""Maysville to Springer 8” (Red River) 45 17,000"": https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+
+What to check
+- The company lists this line as part of its crude gathering system. Decide whether it belongs in the tracker. The Enable to Cushing line from the same table is already in it as P8408.
+- The table does not name the company that holds or operates this line, so owner and operator are blank."
+Liquid pipelines,ProjectID,F2480,2480,P8760,pid,,P8760
+Liquid pipelines,Owner,AD2480,2480,P8760,formula,,"=iferror(
+
+INDEX('Pipeline operators/owners'!$O$3:$O, MATCH(F2480,'Pipeline operators/owners'!$F$3:$F,0),0),
+
+    ""unknown [unknown %]""
+    )"
+Liquid pipelines,Parent,AE2480,2480,P8760,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$C$2:$C, MATCH(F2480,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown [unknown %]"")"
+Liquid pipelines,OwnerEntityIDs,AF2480,2480,P8760,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$D$2:$D, MATCH(F2480,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown"")"
+Liquid pipelines,StartYearEarliest,AW2480,2480,P8760,formula,,"=if(
+min(AM2480,AO2480,AQ2480)=0, ""--"",
+min(AM2480,AO2480,AQ2480))"
+Liquid pipelines,CapacityBOEd,BM2480,2480,P8760,formula,,"=iferror(BG2480 * vlookup(BH2480, 'Capacity conversions - oil'!$B:$D, 3, false),
+""--"")"
+Liquid pipelines,LengthKnownKm,BQ2480,2480,P8760,formula,,"=if(BO2480=""mi"",
+if(BN2480<>"""",1.609344*BN2480,BQ2480)
+,if(BN2480<>"""",BN2480,""--""))"
+Liquid pipelines,LengthEstimateKm,BR2480,2480,P8760,formula,,"=iferror(
+vlookup(F2480,'Length estimates by pipeline'!A:B,2,FALSE),
+""--"")"
+Liquid pipelines,LengthMergedKm,BS2480,2480,P8760,formula,,"=if(BQ2480=""--"",BR2480,BQ2480)"
+Liquid pipelines,DiameterInMm,BW2480,2480,P8760,formula,,"=iferror(
+    if(regexmatch(BT2480, "",""),""--"",
+        if(BU2480=""in"",
+            if(BT2480<>"""",25.4*BT2480,BT2480),
+            if(BT2480<>"""",1*BT2480,""--"")
+        )
+    )
+,""--"")"
+Liquid pipelines,StartRegion,CE2480,2480,P8760,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CC2480, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,StartSubRegion,CF2480,2480,P8760,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CC2480, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndRegion,CL2480,2480,P8760,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CJ2480, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndSubRegion,CM2480,2480,P8760,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CJ2480, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,NumberOfCountries,CN2480,2480,P8760,formula,,"=len(V2480)-len(REGEXREPLACE(V2480,"","",""""))+1"
+Liquid pipelines,CostUSD,CR2480,2480,P8760,formula,,"=iferror(CO2480 * vlookup(CP2480,'Currency conversions'!$A$2:$D,3,FALSE),
+""--"")"
+Liquid pipelines,CostEuro,CS2480,2480,P8760,formula,,"=iferror(CO2480 * vlookup(CP2480,'Currency conversions'!$A$2:$D,4,FALSE),
+""--"")"
+Liquid pipelines,CostUSDPerKm,DI2480,2480,P8760,formula,,"=iferror(CR2480/BQ2480,""--"")"
+Liquid pipelines,CostEuroPerKm,DJ2480,2480,P8760,formula,,"=iferror(CS2480/BQ2480,""--"")"
+Liquid pipelines,Researcher,G2480,2480,P8760,stamp,,CB
+Liquid pipelines,LastUpdated,H2480,2480,P8760,stamp,,46384
+Pipeline operators/owners,ProjectID,F7105,7105,P8760,pid,,P8760
+Pipeline operators/owners,PipelineNetworkContainer,A7105,7105,P8760,formula,,"=iferror(xlookup(F7105,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$A$3:$A), xlookup(F7105,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$A$3:$A))"
+Pipeline operators/owners,PipelineName,B7105,7105,P8760,formula,,"=iferror(xlookup(F7105,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$C$3:$C), xlookup(F7105,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$C$3:$C))"
+Pipeline operators/owners,SegmentName,C7105,7105,P8760,formula,,"=iferror(xlookup(F7105,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$E$3:$E), xlookup(F7105,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$D$3:$D))"
+Pipeline operators/owners,CountriesorAreas,D7105,7105,P8760,formula,,"=iferror(xlookup(F7105,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$W$3:$W), xlookup(F7105,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$V$3:$V))"
+Pipeline operators/owners,Wiki,E7105,7105,P8760,formula,,"=iferror(xlookup(F7105,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$D$3:$D), xlookup(F7105,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$E$3:$E))"
+Pipeline operators/owners,StartRegion,I7105,7105,P8760,formula,,"=iferror(xlookup(F7105,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BZ$3:$BZ), xlookup(F7105,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CE$3:$CE))"
+Pipeline operators/owners,EndRegion,J7105,7105,P8760,formula,,"=iferror(xlookup(F7105,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$CF$3:$CF), xlookup(F7105,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CL$3:$CL))"
+Pipeline operators/owners,LengthMergedKm,K7105,7105,P8760,formula,,"=iferror(xlookup(F7105,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BO$3:$BO), xlookup(F7105,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$BS$3:$BS))"
+Pipeline operators/owners,Fuel,L7105,7105,P8760,formula,,"=iferror(xlookup(F7105,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$M$3:$M), xlookup(F7105,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$M$3:$M))"
+Pipeline operators/owners,Status,M7105,7105,P8760,formula,,"=iferror(xlookup(F7105,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$I$3:$I), xlookup(F7105,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$W$3:$W))"
+Pipeline operators/owners,PCI6,N7105,7105,P8760,formula,,"=iferror(xlookup(F7105,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$DB$3:$DB), ""--"")"
+Pipeline operators/owners,AggregateOwners,O7105,7105,P8760,formula,,"=IFERROR(
+  IFS(
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7105, IF(ISNUMBER(W7105), IF(W7105<>"""",""["" & TEXT(W7105,""0.##%"") & ""]"",""""), IF(W7105<>"""",""["" & W7105 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7105, IF(ISNUMBER(Y7105), IF(Y7105<>"""",""["" & TEXT(Y7105,""0.##%"") & ""]"",""""), IF(Y7105<>"""",""["" & Y7105 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7105, IF(ISNUMBER(AA7105), IF(AA7105<>"""",""["" & TEXT(AA7105,""0.##%"") & ""]"",""""), IF(AA7105<>"""",""["" & AA7105 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7105, IF(ISNUMBER(AC7105), IF(AC7105<>"""",""["" & TEXT(AC7105,""0.##%"") & ""]"",""""), IF(AC7105<>"""",""["" & AC7105 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7105, IF(ISNUMBER(AE7105), IF(AE7105<>"""",""["" & TEXT(AE7105,""0.##%"") & ""]"",""""), IF(AE7105<>"""",""["" & AE7105 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7105, IF(ISNUMBER(AG7105), IF(AG7105<>"""",""["" & TEXT(AG7105,""0.##%"") & ""]"",""""), IF(AG7105<>"""",""["" & AG7105 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7105, IF(ISNUMBER(AI7105), IF(AI7105<>"""",""["" & TEXT(AI7105,""0.##%"") & ""]"",""""), IF(AI7105<>"""",""["" & AI7105 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7105, IF(ISNUMBER(AK7105), IF(AK7105<>"""",""["" & TEXT(AK7105,""0.##%"") & ""]"",""""), IF(AK7105<>"""",""["" & AK7105 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7105, IF(ISNUMBER(AM7105), IF(AM7105<>"""",""["" & TEXT(AM7105,""0.##%"") & ""]"",""""), IF(AM7105<>"""",""["" & AM7105 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7105, IF(ISNUMBER(AO7105), IF(AO7105<>"""",""["" & TEXT(AO7105,""0.##%"") & ""]"",""""), IF(AO7105<>"""",""["" & AO7105 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7105, IF(ISNUMBER(AQ7105), IF(AQ7105<>"""",""["" & TEXT(AQ7105,""0.##%"") & ""]"",""""), IF(AQ7105<>"""",""["" & AQ7105 & ""]"","""")), """")
+    ) <> """",
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7105, IF(ISNUMBER(W7105), IF(W7105<>"""",""["" & TEXT(W7105,""0.##%"") & ""]"",""""), IF(W7105<>"""",""["" & W7105 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7105, IF(ISNUMBER(Y7105), IF(Y7105<>"""",""["" & TEXT(Y7105,""0.##%"") & ""]"",""""), IF(Y7105<>"""",""["" & Y7105 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7105, IF(ISNUMBER(AA7105), IF(AA7105<>"""",""["" & TEXT(AA7105,""0.##%"") & ""]"",""""), IF(AA7105<>"""",""["" & AA7105 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7105, IF(ISNUMBER(AC7105), IF(AC7105<>"""",""["" & TEXT(AC7105,""0.##%"") & ""]"",""""), IF(AC7105<>"""",""["" & AC7105 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7105, IF(ISNUMBER(AE7105), IF(AE7105<>"""",""["" & TEXT(AE7105,""0.##%"") & ""]"",""""), IF(AE7105<>"""",""["" & AE7105 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7105, IF(ISNUMBER(AG7105), IF(AG7105<>"""",""["" & TEXT(AG7105,""0.##%"") & ""]"",""""), IF(AG7105<>"""",""["" & AG7105 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7105, IF(ISNUMBER(AI7105), IF(AI7105<>"""",""["" & TEXT(AI7105,""0.##%"") & ""]"",""""), IF(AI7105<>"""",""["" & AI7105 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7105, IF(ISNUMBER(AK7105), IF(AK7105<>"""",""["" & TEXT(AK7105,""0.##%"") & ""]"",""""), IF(AK7105<>"""",""["" & AK7105 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7105, IF(ISNUMBER(AM7105), IF(AM7105<>"""",""["" & TEXT(AM7105,""0.##%"") & ""]"",""""), IF(AM7105<>"""",""["" & AM7105 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7105, IF(ISNUMBER(AO7105), IF(AO7105<>"""",""["" & TEXT(AO7105,""0.##%"") & ""]"",""""), IF(AO7105<>"""",""["" & AO7105 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7105, IF(ISNUMBER(AQ7105), IF(AQ7105<>"""",""["" & TEXT(AQ7105,""0.##%"") & ""]"",""""), IF(AQ7105<>"""",""["" & AQ7105 & ""]"","""")), """")
+    )
+  ),
+  ""--""
+)"
+Pipeline operators/owners,Percentage Verification,AR7105,7105,P8760,formula,,"=sum(W7105,Y7105,AA7105,AC7105,AE7105,AG7105,AI7105,AK7105,AM7105,AO7105,AQ7105)"
+Pipeline operators/owners,Researcher,G7105,7105,P8760,stamp,,CB
+Pipeline operators/owners,LastUpdated,H7105,7105,P8760,stamp,,46384
+Liquid pipelines,PipelineName,C2481,2481,P8761,value,,Meeker NGL Pipeline
+Liquid pipelines,Fuel,M2481,2481,P8761,value,,NGL
+Liquid pipelines,PipelineType,T2481,2481,P8761,value,,transmission
+Liquid pipelines,CountriesOrAreas,V2481,2481,P8761,value,,United States
+Liquid pipelines,StartCountryOrArea,CC2481,2481,P8761,value,,United States
+Liquid pipelines,EndCountryOrArea,CJ2481,2481,P8761,value,,United States
+Liquid pipelines,RouteType,DD2481,2481,P8761,value,,Not mapped (but could be — route or endpoints are known)
+Liquid pipelines,RouteAccuracy,DE2481,2481,P8761,value,,no route
+Liquid pipelines,Status,W2481,2481,P8761,value,,operating
+Liquid pipelines,StartLocation,BZ2481,2481,P8761,value,,Meeker gas processing facility
+Liquid pipelines,StartState/Province,CB2481,2481,P8761,value,,Colorado
+Liquid pipelines,EndLocation,CG2481,2481,P8761,value,,Mid-America Pipeline System interconnect
+Liquid pipelines,EndState/Province,CI2481,2481,P8761,value,,Colorado
+Liquid pipelines,LengthKnown,BN2481,2481,P8761,value,,50
+Liquid pipelines,LengthKnownUnits,BO2481,2481,P8761,value,,mi
+Liquid pipelines,ConstructionYear,AJ2481,2481,P8761,value,,2006
+Liquid pipelines,StartYear1,AM2481,2481,P8761,value,,2007
+Liquid pipelines,Status [ref],Y2481,2481,P8761,value,,https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm
+Liquid pipelines,Fuel [ref],N2481,2481,P8761,value,,https://www.sec.gov/Archives/edgar/data/1061219/000095012907001030/h43968e10vk.htm
+Liquid pipelines,PipelineType [ref],U2481,2481,P8761,value,,https://www.sec.gov/Archives/edgar/data/1061219/000095012907001030/h43968e10vk.htm
+Liquid pipelines,StartLocation [ref],CD2481,2481,P8761,value,,https://www.sec.gov/Archives/edgar/data/1061219/000095012907001030/h43968e10vk.htm
+Liquid pipelines,EndLocation [ref],CK2481,2481,P8761,value,,"https://www.sec.gov/Archives/edgar/data/1061219/000095012907001030/h43968e10vk.htm, https://www.sec.gov/Archives/edgar/data/1061219/000095012908001371/h54099e10vk.htm"
+Liquid pipelines,Length [ref],BP2481,2481,P8761,value,,https://www.sec.gov/Archives/edgar/data/1061219/000095012907001030/h43968e10vk.htm
+Liquid pipelines,Construction [ref],AL2481,2481,P8761,value,,https://www.sec.gov/Archives/edgar/data/1061219/000095012907001030/h43968e10vk.htm
+Liquid pipelines,Start [ref],AS2481,2481,P8761,value,,https://www.sec.gov/Archives/edgar/data/1061219/000095012908001371/h54099e10vk.htm
+Liquid pipelines,ResearcherNotes,AA2481,2481,P8761,value,,"A 50-mile NGL line in western Colorado from Enterprise's Meeker gas plant to the Mid-America system. The tracker does not have it.
+
+Where to find it
+- Enterprise annual report for 2006: https://www.sec.gov/Archives/edgar/data/1061219/000095012907001030/h43968e10vk.htm
+- Enterprise annual report for 2007: https://www.sec.gov/Archives/edgar/data/1061219/000095012908001371/h54099e10vk.htm
+- Enterprise annual report for 2025, footnote 2 under the NGL pipeline table: https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm
+
+Open points
+- The 2025 report mentions a Colorado line for the Meeker facility but does not call it the Meeker pipeline.
+
+What I could not find
+- Owning company, capacity and diameter.
+- A cost for the line alone. The $320.7 million figure covers the plant and the line together."
+Liquid pipelines,ProjectID,F2481,2481,P8761,pid,,P8761
+Liquid pipelines,Owner,AD2481,2481,P8761,formula,,"=iferror(
+
+INDEX('Pipeline operators/owners'!$O$3:$O, MATCH(F2481,'Pipeline operators/owners'!$F$3:$F,0),0),
+
+    ""unknown [unknown %]""
+    )"
+Liquid pipelines,Parent,AE2481,2481,P8761,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$C$2:$C, MATCH(F2481,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown [unknown %]"")"
+Liquid pipelines,OwnerEntityIDs,AF2481,2481,P8761,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$D$2:$D, MATCH(F2481,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown"")"
+Liquid pipelines,StartYearEarliest,AW2481,2481,P8761,formula,,"=if(
+min(AM2481,AO2481,AQ2481)=0, ""--"",
+min(AM2481,AO2481,AQ2481))"
+Liquid pipelines,CapacityBOEd,BM2481,2481,P8761,formula,,"=iferror(BG2481 * vlookup(BH2481, 'Capacity conversions - oil'!$B:$D, 3, false),
+""--"")"
+Liquid pipelines,LengthKnownKm,BQ2481,2481,P8761,formula,,"=if(BO2481=""mi"",
+if(BN2481<>"""",1.609344*BN2481,BQ2481)
+,if(BN2481<>"""",BN2481,""--""))"
+Liquid pipelines,LengthEstimateKm,BR2481,2481,P8761,formula,,"=iferror(
+vlookup(F2481,'Length estimates by pipeline'!A:B,2,FALSE),
+""--"")"
+Liquid pipelines,LengthMergedKm,BS2481,2481,P8761,formula,,"=if(BQ2481=""--"",BR2481,BQ2481)"
+Liquid pipelines,DiameterInMm,BW2481,2481,P8761,formula,,"=iferror(
+    if(regexmatch(BT2481, "",""),""--"",
+        if(BU2481=""in"",
+            if(BT2481<>"""",25.4*BT2481,BT2481),
+            if(BT2481<>"""",1*BT2481,""--"")
+        )
+    )
+,""--"")"
+Liquid pipelines,StartRegion,CE2481,2481,P8761,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CC2481, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,StartSubRegion,CF2481,2481,P8761,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CC2481, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndRegion,CL2481,2481,P8761,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CJ2481, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndSubRegion,CM2481,2481,P8761,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CJ2481, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,NumberOfCountries,CN2481,2481,P8761,formula,,"=len(V2481)-len(REGEXREPLACE(V2481,"","",""""))+1"
+Liquid pipelines,CostUSD,CR2481,2481,P8761,formula,,"=iferror(CO2481 * vlookup(CP2481,'Currency conversions'!$A$2:$D,3,FALSE),
+""--"")"
+Liquid pipelines,CostEuro,CS2481,2481,P8761,formula,,"=iferror(CO2481 * vlookup(CP2481,'Currency conversions'!$A$2:$D,4,FALSE),
+""--"")"
+Liquid pipelines,CostUSDPerKm,DI2481,2481,P8761,formula,,"=iferror(CR2481/BQ2481,""--"")"
+Liquid pipelines,CostEuroPerKm,DJ2481,2481,P8761,formula,,"=iferror(CS2481/BQ2481,""--"")"
+Liquid pipelines,Researcher,G2481,2481,P8761,stamp,,CB
+Liquid pipelines,LastUpdated,H2481,2481,P8761,stamp,,46384
+Pipeline operators/owners,Operator,R7106,7106,P8761,value,,Enterprise Products Partners LP
+Pipeline operators/owners,Operator [ref],Q7106,7106,P8761,value,,https://www.sec.gov/Archives/edgar/data/1061219/000106121926000006/epd-20251231.htm
+Pipeline operators/owners,ProjectID,F7106,7106,P8761,pid,,P8761
+Pipeline operators/owners,PipelineNetworkContainer,A7106,7106,P8761,formula,,"=iferror(xlookup(F7106,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$A$3:$A), xlookup(F7106,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$A$3:$A))"
+Pipeline operators/owners,PipelineName,B7106,7106,P8761,formula,,"=iferror(xlookup(F7106,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$C$3:$C), xlookup(F7106,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$C$3:$C))"
+Pipeline operators/owners,SegmentName,C7106,7106,P8761,formula,,"=iferror(xlookup(F7106,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$E$3:$E), xlookup(F7106,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$D$3:$D))"
+Pipeline operators/owners,CountriesorAreas,D7106,7106,P8761,formula,,"=iferror(xlookup(F7106,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$W$3:$W), xlookup(F7106,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$V$3:$V))"
+Pipeline operators/owners,Wiki,E7106,7106,P8761,formula,,"=iferror(xlookup(F7106,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$D$3:$D), xlookup(F7106,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$E$3:$E))"
+Pipeline operators/owners,StartRegion,I7106,7106,P8761,formula,,"=iferror(xlookup(F7106,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BZ$3:$BZ), xlookup(F7106,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CE$3:$CE))"
+Pipeline operators/owners,EndRegion,J7106,7106,P8761,formula,,"=iferror(xlookup(F7106,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$CF$3:$CF), xlookup(F7106,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CL$3:$CL))"
+Pipeline operators/owners,LengthMergedKm,K7106,7106,P8761,formula,,"=iferror(xlookup(F7106,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BO$3:$BO), xlookup(F7106,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$BS$3:$BS))"
+Pipeline operators/owners,Fuel,L7106,7106,P8761,formula,,"=iferror(xlookup(F7106,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$M$3:$M), xlookup(F7106,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$M$3:$M))"
+Pipeline operators/owners,Status,M7106,7106,P8761,formula,,"=iferror(xlookup(F7106,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$I$3:$I), xlookup(F7106,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$W$3:$W))"
+Pipeline operators/owners,PCI6,N7106,7106,P8761,formula,,"=iferror(xlookup(F7106,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$DB$3:$DB), ""--"")"
+Pipeline operators/owners,AggregateOwners,O7106,7106,P8761,formula,,"=IFERROR(
+  IFS(
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7106, IF(ISNUMBER(W7106), IF(W7106<>"""",""["" & TEXT(W7106,""0.##%"") & ""]"",""""), IF(W7106<>"""",""["" & W7106 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7106, IF(ISNUMBER(Y7106), IF(Y7106<>"""",""["" & TEXT(Y7106,""0.##%"") & ""]"",""""), IF(Y7106<>"""",""["" & Y7106 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7106, IF(ISNUMBER(AA7106), IF(AA7106<>"""",""["" & TEXT(AA7106,""0.##%"") & ""]"",""""), IF(AA7106<>"""",""["" & AA7106 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7106, IF(ISNUMBER(AC7106), IF(AC7106<>"""",""["" & TEXT(AC7106,""0.##%"") & ""]"",""""), IF(AC7106<>"""",""["" & AC7106 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7106, IF(ISNUMBER(AE7106), IF(AE7106<>"""",""["" & TEXT(AE7106,""0.##%"") & ""]"",""""), IF(AE7106<>"""",""["" & AE7106 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7106, IF(ISNUMBER(AG7106), IF(AG7106<>"""",""["" & TEXT(AG7106,""0.##%"") & ""]"",""""), IF(AG7106<>"""",""["" & AG7106 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7106, IF(ISNUMBER(AI7106), IF(AI7106<>"""",""["" & TEXT(AI7106,""0.##%"") & ""]"",""""), IF(AI7106<>"""",""["" & AI7106 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7106, IF(ISNUMBER(AK7106), IF(AK7106<>"""",""["" & TEXT(AK7106,""0.##%"") & ""]"",""""), IF(AK7106<>"""",""["" & AK7106 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7106, IF(ISNUMBER(AM7106), IF(AM7106<>"""",""["" & TEXT(AM7106,""0.##%"") & ""]"",""""), IF(AM7106<>"""",""["" & AM7106 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7106, IF(ISNUMBER(AO7106), IF(AO7106<>"""",""["" & TEXT(AO7106,""0.##%"") & ""]"",""""), IF(AO7106<>"""",""["" & AO7106 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7106, IF(ISNUMBER(AQ7106), IF(AQ7106<>"""",""["" & TEXT(AQ7106,""0.##%"") & ""]"",""""), IF(AQ7106<>"""",""["" & AQ7106 & ""]"","""")), """")
+    ) <> """",
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7106, IF(ISNUMBER(W7106), IF(W7106<>"""",""["" & TEXT(W7106,""0.##%"") & ""]"",""""), IF(W7106<>"""",""["" & W7106 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7106, IF(ISNUMBER(Y7106), IF(Y7106<>"""",""["" & TEXT(Y7106,""0.##%"") & ""]"",""""), IF(Y7106<>"""",""["" & Y7106 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7106, IF(ISNUMBER(AA7106), IF(AA7106<>"""",""["" & TEXT(AA7106,""0.##%"") & ""]"",""""), IF(AA7106<>"""",""["" & AA7106 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7106, IF(ISNUMBER(AC7106), IF(AC7106<>"""",""["" & TEXT(AC7106,""0.##%"") & ""]"",""""), IF(AC7106<>"""",""["" & AC7106 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7106, IF(ISNUMBER(AE7106), IF(AE7106<>"""",""["" & TEXT(AE7106,""0.##%"") & ""]"",""""), IF(AE7106<>"""",""["" & AE7106 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7106, IF(ISNUMBER(AG7106), IF(AG7106<>"""",""["" & TEXT(AG7106,""0.##%"") & ""]"",""""), IF(AG7106<>"""",""["" & AG7106 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7106, IF(ISNUMBER(AI7106), IF(AI7106<>"""",""["" & TEXT(AI7106,""0.##%"") & ""]"",""""), IF(AI7106<>"""",""["" & AI7106 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7106, IF(ISNUMBER(AK7106), IF(AK7106<>"""",""["" & TEXT(AK7106,""0.##%"") & ""]"",""""), IF(AK7106<>"""",""["" & AK7106 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7106, IF(ISNUMBER(AM7106), IF(AM7106<>"""",""["" & TEXT(AM7106,""0.##%"") & ""]"",""""), IF(AM7106<>"""",""["" & AM7106 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7106, IF(ISNUMBER(AO7106), IF(AO7106<>"""",""["" & TEXT(AO7106,""0.##%"") & ""]"",""""), IF(AO7106<>"""",""["" & AO7106 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7106, IF(ISNUMBER(AQ7106), IF(AQ7106<>"""",""["" & TEXT(AQ7106,""0.##%"") & ""]"",""""), IF(AQ7106<>"""",""["" & AQ7106 & ""]"","""")), """")
+    )
+  ),
+  ""--""
+)"
+Pipeline operators/owners,Percentage Verification,AR7106,7106,P8761,formula,,"=sum(W7106,Y7106,AA7106,AC7106,AE7106,AG7106,AI7106,AK7106,AM7106,AO7106,AQ7106)"
+Pipeline operators/owners,Researcher,G7106,7106,P8761,stamp,,CB
+Pipeline operators/owners,LastUpdated,H7106,7106,P8761,stamp,,46384
+Liquid pipelines,PipelineName,C2482,2482,P8762,value,,Pinebelt Products Pipeline
+Liquid pipelines,Status,W2482,2482,P8762,value,,operating
+Liquid pipelines,Fuel,M2482,2482,P8762,value,,oil products (only)
+Liquid pipelines,PipelineType,T2482,2482,P8762,value,,transmission
+Liquid pipelines,CountriesOrAreas,V2482,2482,P8762,value,,United States
+Liquid pipelines,StartLocation,BZ2482,2482,P8762,value,,Collins
+Liquid pipelines,StartState/Province,CB2482,2482,P8762,value,,Mississippi
+Liquid pipelines,StartCountryOrArea,CC2482,2482,P8762,value,,United States
+Liquid pipelines,EndLocation,CG2482,2482,P8762,value,,Purvis
+Liquid pipelines,EndState/Province,CI2482,2482,P8762,value,,Mississippi
+Liquid pipelines,EndCountryOrArea,CJ2482,2482,P8762,value,,United States
+Liquid pipelines,LengthKnown,BN2482,2482,P8762,value,,37
+Liquid pipelines,LengthKnownUnits,BO2482,2482,P8762,value,,mi
+Liquid pipelines,RouteType,DD2482,2482,P8762,value,,Not mapped (but could be — route or endpoints are known)
+Liquid pipelines,RouteAccuracy,DE2482,2482,P8762,value,,no route
+Liquid pipelines,Status [ref],Y2482,2482,P8762,value,,https://www.sec.gov/Archives/edgar/data/1319229/000155837022004947/tmb-20211231x10k.htm
+Liquid pipelines,Fuel [ref],N2482,2482,P8762,value,,https://www.sec.gov/Archives/edgar/data/1319229/000155837022004947/tmb-20211231x10k.htm
+Liquid pipelines,PipelineType [ref],U2482,2482,P8762,value,,https://www.sec.gov/Archives/edgar/data/1319229/000155837022004947/tmb-20211231x10k.htm
+Liquid pipelines,StartLocation [ref],CD2482,2482,P8762,value,,https://www.sec.gov/Archives/edgar/data/1319229/000155837022004947/tmb-20211231x10k.htm
+Liquid pipelines,EndLocation [ref],CK2482,2482,P8762,value,,https://www.sec.gov/Archives/edgar/data/1319229/000155837022004947/tmb-20211231x10k.htm
+Liquid pipelines,Length [ref],BP2482,2482,P8762,value,,https://www.sec.gov/Archives/edgar/data/1319229/000155837022004947/tmb-20211231x10k.htm
+Liquid pipelines,ResearcherNotes,AA2482,2482,P8762,value,,"This is TransMontaigne's Pinebelt refined products line between its Collins and Purvis terminals in Mississippi.
+
+Where to find it
+- TransMontaigne annual report for 2021, pipeline safety section (37 miles): https://www.sec.gov/Archives/edgar/data/1319229/000155837022004947/tmb-20211231x10k.htm
+
+What I could not find
+- Diameter, capacity, flow direction and start year."
+Liquid pipelines,ProjectID,F2482,2482,P8762,pid,,P8762
+Liquid pipelines,Owner,AD2482,2482,P8762,formula,,"=iferror(
+
+INDEX('Pipeline operators/owners'!$O$3:$O, MATCH(F2482,'Pipeline operators/owners'!$F$3:$F,0),0),
+
+    ""unknown [unknown %]""
+    )"
+Liquid pipelines,Parent,AE2482,2482,P8762,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$C$2:$C, MATCH(F2482,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown [unknown %]"")"
+Liquid pipelines,OwnerEntityIDs,AF2482,2482,P8762,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$D$2:$D, MATCH(F2482,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown"")"
+Liquid pipelines,StartYearEarliest,AW2482,2482,P8762,formula,,"=if(
+min(AM2482,AO2482,AQ2482)=0, ""--"",
+min(AM2482,AO2482,AQ2482))"
+Liquid pipelines,CapacityBOEd,BM2482,2482,P8762,formula,,"=iferror(BG2482 * vlookup(BH2482, 'Capacity conversions - oil'!$B:$D, 3, false),
+""--"")"
+Liquid pipelines,LengthKnownKm,BQ2482,2482,P8762,formula,,"=if(BO2482=""mi"",
+if(BN2482<>"""",1.609344*BN2482,BQ2482)
+,if(BN2482<>"""",BN2482,""--""))"
+Liquid pipelines,LengthEstimateKm,BR2482,2482,P8762,formula,,"=iferror(
+vlookup(F2482,'Length estimates by pipeline'!A:B,2,FALSE),
+""--"")"
+Liquid pipelines,LengthMergedKm,BS2482,2482,P8762,formula,,"=if(BQ2482=""--"",BR2482,BQ2482)"
+Liquid pipelines,DiameterInMm,BW2482,2482,P8762,formula,,"=iferror(
+    if(regexmatch(BT2482, "",""),""--"",
+        if(BU2482=""in"",
+            if(BT2482<>"""",25.4*BT2482,BT2482),
+            if(BT2482<>"""",1*BT2482,""--"")
+        )
+    )
+,""--"")"
+Liquid pipelines,StartRegion,CE2482,2482,P8762,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CC2482, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,StartSubRegion,CF2482,2482,P8762,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CC2482, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndRegion,CL2482,2482,P8762,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CJ2482, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndSubRegion,CM2482,2482,P8762,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CJ2482, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,NumberOfCountries,CN2482,2482,P8762,formula,,"=len(V2482)-len(REGEXREPLACE(V2482,"","",""""))+1"
+Liquid pipelines,CostUSD,CR2482,2482,P8762,formula,,"=iferror(CO2482 * vlookup(CP2482,'Currency conversions'!$A$2:$D,3,FALSE),
+""--"")"
+Liquid pipelines,CostEuro,CS2482,2482,P8762,formula,,"=iferror(CO2482 * vlookup(CP2482,'Currency conversions'!$A$2:$D,4,FALSE),
+""--"")"
+Liquid pipelines,CostUSDPerKm,DI2482,2482,P8762,formula,,"=iferror(CR2482/BQ2482,""--"")"
+Liquid pipelines,CostEuroPerKm,DJ2482,2482,P8762,formula,,"=iferror(CS2482/BQ2482,""--"")"
+Liquid pipelines,Researcher,G2482,2482,P8762,stamp,,CB
+Liquid pipelines,LastUpdated,H2482,2482,P8762,stamp,,46384
+Pipeline operators/owners,Owner1,V7107,7107,P8762,value,,TransMontaigne Partners LLC
+Pipeline operators/owners,Owner1%,W7107,7107,P8762,value,,1.0
+Pipeline operators/owners,Operator,R7107,7107,P8762,value,,TransMontaigne Partners LLC
+Pipeline operators/owners,Owner [ref],U7107,7107,P8762,value,,https://www.sec.gov/Archives/edgar/data/1319229/000155837022004947/tmb-20211231x10k.htm
+Pipeline operators/owners,Operator [ref],Q7107,7107,P8762,value,,https://www.sec.gov/Archives/edgar/data/1319229/000155837022004947/tmb-20211231x10k.htm
+Pipeline operators/owners,ProjectID,F7107,7107,P8762,pid,,P8762
+Pipeline operators/owners,PipelineNetworkContainer,A7107,7107,P8762,formula,,"=iferror(xlookup(F7107,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$A$3:$A), xlookup(F7107,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$A$3:$A))"
+Pipeline operators/owners,PipelineName,B7107,7107,P8762,formula,,"=iferror(xlookup(F7107,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$C$3:$C), xlookup(F7107,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$C$3:$C))"
+Pipeline operators/owners,SegmentName,C7107,7107,P8762,formula,,"=iferror(xlookup(F7107,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$E$3:$E), xlookup(F7107,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$D$3:$D))"
+Pipeline operators/owners,CountriesorAreas,D7107,7107,P8762,formula,,"=iferror(xlookup(F7107,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$W$3:$W), xlookup(F7107,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$V$3:$V))"
+Pipeline operators/owners,Wiki,E7107,7107,P8762,formula,,"=iferror(xlookup(F7107,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$D$3:$D), xlookup(F7107,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$E$3:$E))"
+Pipeline operators/owners,StartRegion,I7107,7107,P8762,formula,,"=iferror(xlookup(F7107,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BZ$3:$BZ), xlookup(F7107,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CE$3:$CE))"
+Pipeline operators/owners,EndRegion,J7107,7107,P8762,formula,,"=iferror(xlookup(F7107,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$CF$3:$CF), xlookup(F7107,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CL$3:$CL))"
+Pipeline operators/owners,LengthMergedKm,K7107,7107,P8762,formula,,"=iferror(xlookup(F7107,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BO$3:$BO), xlookup(F7107,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$BS$3:$BS))"
+Pipeline operators/owners,Fuel,L7107,7107,P8762,formula,,"=iferror(xlookup(F7107,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$M$3:$M), xlookup(F7107,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$M$3:$M))"
+Pipeline operators/owners,Status,M7107,7107,P8762,formula,,"=iferror(xlookup(F7107,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$I$3:$I), xlookup(F7107,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$W$3:$W))"
+Pipeline operators/owners,PCI6,N7107,7107,P8762,formula,,"=iferror(xlookup(F7107,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$DB$3:$DB), ""--"")"
+Pipeline operators/owners,AggregateOwners,O7107,7107,P8762,formula,,"=IFERROR(
+  IFS(
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7107, IF(ISNUMBER(W7107), IF(W7107<>"""",""["" & TEXT(W7107,""0.##%"") & ""]"",""""), IF(W7107<>"""",""["" & W7107 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7107, IF(ISNUMBER(Y7107), IF(Y7107<>"""",""["" & TEXT(Y7107,""0.##%"") & ""]"",""""), IF(Y7107<>"""",""["" & Y7107 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7107, IF(ISNUMBER(AA7107), IF(AA7107<>"""",""["" & TEXT(AA7107,""0.##%"") & ""]"",""""), IF(AA7107<>"""",""["" & AA7107 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7107, IF(ISNUMBER(AC7107), IF(AC7107<>"""",""["" & TEXT(AC7107,""0.##%"") & ""]"",""""), IF(AC7107<>"""",""["" & AC7107 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7107, IF(ISNUMBER(AE7107), IF(AE7107<>"""",""["" & TEXT(AE7107,""0.##%"") & ""]"",""""), IF(AE7107<>"""",""["" & AE7107 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7107, IF(ISNUMBER(AG7107), IF(AG7107<>"""",""["" & TEXT(AG7107,""0.##%"") & ""]"",""""), IF(AG7107<>"""",""["" & AG7107 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7107, IF(ISNUMBER(AI7107), IF(AI7107<>"""",""["" & TEXT(AI7107,""0.##%"") & ""]"",""""), IF(AI7107<>"""",""["" & AI7107 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7107, IF(ISNUMBER(AK7107), IF(AK7107<>"""",""["" & TEXT(AK7107,""0.##%"") & ""]"",""""), IF(AK7107<>"""",""["" & AK7107 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7107, IF(ISNUMBER(AM7107), IF(AM7107<>"""",""["" & TEXT(AM7107,""0.##%"") & ""]"",""""), IF(AM7107<>"""",""["" & AM7107 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7107, IF(ISNUMBER(AO7107), IF(AO7107<>"""",""["" & TEXT(AO7107,""0.##%"") & ""]"",""""), IF(AO7107<>"""",""["" & AO7107 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7107, IF(ISNUMBER(AQ7107), IF(AQ7107<>"""",""["" & TEXT(AQ7107,""0.##%"") & ""]"",""""), IF(AQ7107<>"""",""["" & AQ7107 & ""]"","""")), """")
+    ) <> """",
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7107, IF(ISNUMBER(W7107), IF(W7107<>"""",""["" & TEXT(W7107,""0.##%"") & ""]"",""""), IF(W7107<>"""",""["" & W7107 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7107, IF(ISNUMBER(Y7107), IF(Y7107<>"""",""["" & TEXT(Y7107,""0.##%"") & ""]"",""""), IF(Y7107<>"""",""["" & Y7107 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7107, IF(ISNUMBER(AA7107), IF(AA7107<>"""",""["" & TEXT(AA7107,""0.##%"") & ""]"",""""), IF(AA7107<>"""",""["" & AA7107 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7107, IF(ISNUMBER(AC7107), IF(AC7107<>"""",""["" & TEXT(AC7107,""0.##%"") & ""]"",""""), IF(AC7107<>"""",""["" & AC7107 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7107, IF(ISNUMBER(AE7107), IF(AE7107<>"""",""["" & TEXT(AE7107,""0.##%"") & ""]"",""""), IF(AE7107<>"""",""["" & AE7107 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7107, IF(ISNUMBER(AG7107), IF(AG7107<>"""",""["" & TEXT(AG7107,""0.##%"") & ""]"",""""), IF(AG7107<>"""",""["" & AG7107 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7107, IF(ISNUMBER(AI7107), IF(AI7107<>"""",""["" & TEXT(AI7107,""0.##%"") & ""]"",""""), IF(AI7107<>"""",""["" & AI7107 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7107, IF(ISNUMBER(AK7107), IF(AK7107<>"""",""["" & TEXT(AK7107,""0.##%"") & ""]"",""""), IF(AK7107<>"""",""["" & AK7107 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7107, IF(ISNUMBER(AM7107), IF(AM7107<>"""",""["" & TEXT(AM7107,""0.##%"") & ""]"",""""), IF(AM7107<>"""",""["" & AM7107 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7107, IF(ISNUMBER(AO7107), IF(AO7107<>"""",""["" & TEXT(AO7107,""0.##%"") & ""]"",""""), IF(AO7107<>"""",""["" & AO7107 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7107, IF(ISNUMBER(AQ7107), IF(AQ7107<>"""",""["" & TEXT(AQ7107,""0.##%"") & ""]"",""""), IF(AQ7107<>"""",""["" & AQ7107 & ""]"","""")), """")
+    )
+  ),
+  ""--""
+)"
+Pipeline operators/owners,Percentage Verification,AR7107,7107,P8762,formula,,"=sum(W7107,Y7107,AA7107,AC7107,AE7107,AG7107,AI7107,AK7107,AM7107,AO7107,AQ7107)"
+Pipeline operators/owners,Researcher,G7107,7107,P8762,stamp,,CB
+Pipeline operators/owners,LastUpdated,H7107,7107,P8762,stamp,,46384
+Liquid pipelines,PipelineName,C2483,2483,P8763,value,,Romulus-Detroit Oil Pipeline
+Liquid pipelines,Fuel,M2483,2483,P8763,value,,oil
+Liquid pipelines,PipelineType,T2483,2483,P8763,value,,transmission
+Liquid pipelines,CountriesOrAreas,V2483,2483,P8763,value,,United States
+Liquid pipelines,StartLocation,BZ2483,2483,P8763,value,,Romulus
+Liquid pipelines,StartState/Province,CB2483,2483,P8763,value,,Michigan
+Liquid pipelines,StartCountryOrArea,CC2483,2483,P8763,value,,United States
+Liquid pipelines,EndLocation,CG2483,2483,P8763,value,,Detroit
+Liquid pipelines,EndState/Province,CI2483,2483,P8763,value,,Michigan
+Liquid pipelines,EndCountryOrArea,CJ2483,2483,P8763,value,,United States
+Liquid pipelines,Status,W2483,2483,P8763,value,,operating
+Liquid pipelines,Capacity,BG2483,2483,P8763,value,,80
+Liquid pipelines,CapacityUnits,BH2483,2483,P8763,value,,Mb/d
+Liquid pipelines,LengthKnown,BN2483,2483,P8763,value,,17
+Liquid pipelines,LengthKnownUnits,BO2483,2483,P8763,value,,mi
+Liquid pipelines,Diameter,BT2483,2483,P8763,value,,16
+Liquid pipelines,DiameterUnits,BU2483,2483,P8763,value,,in
+Liquid pipelines,RouteType,DD2483,2483,P8763,value,,Not mapped (but could be — route or endpoints are known)
+Liquid pipelines,RouteAccuracy,DE2483,2483,P8763,value,,no route
+Liquid pipelines,Status [ref],Y2483,2483,P8763,value,,https://www.sec.gov/Archives/edgar/data/1552000/000155200019000006/mplx-20181231x10k.htm
+Liquid pipelines,Fuel [ref],N2483,2483,P8763,value,,https://www.sec.gov/Archives/edgar/data/1552000/000155200019000006/mplx-20181231x10k.htm
+Liquid pipelines,PipelineType [ref],U2483,2483,P8763,value,,https://www.sec.gov/Archives/edgar/data/1552000/000155200019000006/mplx-20181231x10k.htm
+Liquid pipelines,Capacity [ref],BI2483,2483,P8763,value,,https://www.sec.gov/Archives/edgar/data/1552000/000155200019000006/mplx-20181231x10k.htm
+Liquid pipelines,Length [ref],BP2483,2483,P8763,value,,https://www.sec.gov/Archives/edgar/data/1552000/000155200019000006/mplx-20181231x10k.htm
+Liquid pipelines,Diameter [ref],BV2483,2483,P8763,value,,https://www.sec.gov/Archives/edgar/data/1552000/000155200019000006/mplx-20181231x10k.htm
+Liquid pipelines,StartLocation [ref],CD2483,2483,P8763,value,,https://www.sec.gov/Archives/edgar/data/1552000/000155200019000006/mplx-20181231x10k.htm
+Liquid pipelines,EndLocation [ref],CK2483,2483,P8763,value,,https://www.sec.gov/Archives/edgar/data/1552000/000155200019000006/mplx-20181231x10k.htm
+Liquid pipelines,ResearcherNotes,AA2483,2483,P8763,value,,"This short crude oil line runs from Romulus, Michigan, to the Detroit refinery.
+
+Where to find it
+- MPLX annual report for 2018, Items 1 and 2, table of crude oil pipelines as of December 31, 2018: https://www.sec.gov/Archives/edgar/data/1552000/000155200019000006/mplx-20181231x10k.htm
+
+Why
+- The tracker has no base row for this line.
+- Operating status and capacity are as of the end of 2018.
+- Owner is Marathon Pipe Line, the MPLX subsidiary that the report describes as holding its pipelines.
+- A table footnote says part of the line is leased from a third party.
+
+What I could not find
+- Start year and construction cost.
+
+Watch out
+- P8472 is the separate Samaria to Detroit line, 44 miles. The report lists the two lines on their own rows.
+- The Marathon rate sheet now in force names Van Buren, Michigan, not Romulus. The two towns are next to each other, but I did not confirm it is the same line."
+Liquid pipelines,ProjectID,F2483,2483,P8763,pid,,P8763
+Liquid pipelines,Owner,AD2483,2483,P8763,formula,,"=iferror(
+
+INDEX('Pipeline operators/owners'!$O$3:$O, MATCH(F2483,'Pipeline operators/owners'!$F$3:$F,0),0),
+
+    ""unknown [unknown %]""
+    )"
+Liquid pipelines,Parent,AE2483,2483,P8763,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$C$2:$C, MATCH(F2483,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown [unknown %]"")"
+Liquid pipelines,OwnerEntityIDs,AF2483,2483,P8763,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$D$2:$D, MATCH(F2483,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown"")"
+Liquid pipelines,StartYearEarliest,AW2483,2483,P8763,formula,,"=if(
+min(AM2483,AO2483,AQ2483)=0, ""--"",
+min(AM2483,AO2483,AQ2483))"
+Liquid pipelines,CapacityBOEd,BM2483,2483,P8763,formula,,"=iferror(BG2483 * vlookup(BH2483, 'Capacity conversions - oil'!$B:$D, 3, false),
+""--"")"
+Liquid pipelines,LengthKnownKm,BQ2483,2483,P8763,formula,,"=if(BO2483=""mi"",
+if(BN2483<>"""",1.609344*BN2483,BQ2483)
+,if(BN2483<>"""",BN2483,""--""))"
+Liquid pipelines,LengthEstimateKm,BR2483,2483,P8763,formula,,"=iferror(
+vlookup(F2483,'Length estimates by pipeline'!A:B,2,FALSE),
+""--"")"
+Liquid pipelines,LengthMergedKm,BS2483,2483,P8763,formula,,"=if(BQ2483=""--"",BR2483,BQ2483)"
+Liquid pipelines,DiameterInMm,BW2483,2483,P8763,formula,,"=iferror(
+    if(regexmatch(BT2483, "",""),""--"",
+        if(BU2483=""in"",
+            if(BT2483<>"""",25.4*BT2483,BT2483),
+            if(BT2483<>"""",1*BT2483,""--"")
+        )
+    )
+,""--"")"
+Liquid pipelines,StartRegion,CE2483,2483,P8763,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CC2483, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,StartSubRegion,CF2483,2483,P8763,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CC2483, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndRegion,CL2483,2483,P8763,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CJ2483, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndSubRegion,CM2483,2483,P8763,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CJ2483, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,NumberOfCountries,CN2483,2483,P8763,formula,,"=len(V2483)-len(REGEXREPLACE(V2483,"","",""""))+1"
+Liquid pipelines,CostUSD,CR2483,2483,P8763,formula,,"=iferror(CO2483 * vlookup(CP2483,'Currency conversions'!$A$2:$D,3,FALSE),
+""--"")"
+Liquid pipelines,CostEuro,CS2483,2483,P8763,formula,,"=iferror(CO2483 * vlookup(CP2483,'Currency conversions'!$A$2:$D,4,FALSE),
+""--"")"
+Liquid pipelines,CostUSDPerKm,DI2483,2483,P8763,formula,,"=iferror(CR2483/BQ2483,""--"")"
+Liquid pipelines,CostEuroPerKm,DJ2483,2483,P8763,formula,,"=iferror(CS2483/BQ2483,""--"")"
+Liquid pipelines,Researcher,G2483,2483,P8763,stamp,,CB
+Liquid pipelines,LastUpdated,H2483,2483,P8763,stamp,,46384
+Pipeline operators/owners,Owner1,V7108,7108,P8763,value,,Marathon Pipe Line LLC
+Pipeline operators/owners,Owner1%,W7108,7108,P8763,value,,1.0
+Pipeline operators/owners,Operator,R7108,7108,P8763,value,,Marathon Pipe Line LLC
+Pipeline operators/owners,Owner [ref],U7108,7108,P8763,value,,https://www.sec.gov/Archives/edgar/data/1552000/000155200019000006/mplx-20181231x10k.htm
+Pipeline operators/owners,Operator [ref],Q7108,7108,P8763,value,,https://www.sec.gov/Archives/edgar/data/1552000/000155200019000006/mplx-20181231x10k.htm
+Pipeline operators/owners,ProjectID,F7108,7108,P8763,pid,,P8763
+Pipeline operators/owners,PipelineNetworkContainer,A7108,7108,P8763,formula,,"=iferror(xlookup(F7108,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$A$3:$A), xlookup(F7108,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$A$3:$A))"
+Pipeline operators/owners,PipelineName,B7108,7108,P8763,formula,,"=iferror(xlookup(F7108,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$C$3:$C), xlookup(F7108,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$C$3:$C))"
+Pipeline operators/owners,SegmentName,C7108,7108,P8763,formula,,"=iferror(xlookup(F7108,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$E$3:$E), xlookup(F7108,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$D$3:$D))"
+Pipeline operators/owners,CountriesorAreas,D7108,7108,P8763,formula,,"=iferror(xlookup(F7108,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$W$3:$W), xlookup(F7108,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$V$3:$V))"
+Pipeline operators/owners,Wiki,E7108,7108,P8763,formula,,"=iferror(xlookup(F7108,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$D$3:$D), xlookup(F7108,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$E$3:$E))"
+Pipeline operators/owners,StartRegion,I7108,7108,P8763,formula,,"=iferror(xlookup(F7108,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BZ$3:$BZ), xlookup(F7108,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CE$3:$CE))"
+Pipeline operators/owners,EndRegion,J7108,7108,P8763,formula,,"=iferror(xlookup(F7108,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$CF$3:$CF), xlookup(F7108,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CL$3:$CL))"
+Pipeline operators/owners,LengthMergedKm,K7108,7108,P8763,formula,,"=iferror(xlookup(F7108,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BO$3:$BO), xlookup(F7108,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$BS$3:$BS))"
+Pipeline operators/owners,Fuel,L7108,7108,P8763,formula,,"=iferror(xlookup(F7108,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$M$3:$M), xlookup(F7108,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$M$3:$M))"
+Pipeline operators/owners,Status,M7108,7108,P8763,formula,,"=iferror(xlookup(F7108,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$I$3:$I), xlookup(F7108,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$W$3:$W))"
+Pipeline operators/owners,PCI6,N7108,7108,P8763,formula,,"=iferror(xlookup(F7108,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$DB$3:$DB), ""--"")"
+Pipeline operators/owners,AggregateOwners,O7108,7108,P8763,formula,,"=IFERROR(
+  IFS(
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7108, IF(ISNUMBER(W7108), IF(W7108<>"""",""["" & TEXT(W7108,""0.##%"") & ""]"",""""), IF(W7108<>"""",""["" & W7108 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7108, IF(ISNUMBER(Y7108), IF(Y7108<>"""",""["" & TEXT(Y7108,""0.##%"") & ""]"",""""), IF(Y7108<>"""",""["" & Y7108 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7108, IF(ISNUMBER(AA7108), IF(AA7108<>"""",""["" & TEXT(AA7108,""0.##%"") & ""]"",""""), IF(AA7108<>"""",""["" & AA7108 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7108, IF(ISNUMBER(AC7108), IF(AC7108<>"""",""["" & TEXT(AC7108,""0.##%"") & ""]"",""""), IF(AC7108<>"""",""["" & AC7108 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7108, IF(ISNUMBER(AE7108), IF(AE7108<>"""",""["" & TEXT(AE7108,""0.##%"") & ""]"",""""), IF(AE7108<>"""",""["" & AE7108 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7108, IF(ISNUMBER(AG7108), IF(AG7108<>"""",""["" & TEXT(AG7108,""0.##%"") & ""]"",""""), IF(AG7108<>"""",""["" & AG7108 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7108, IF(ISNUMBER(AI7108), IF(AI7108<>"""",""["" & TEXT(AI7108,""0.##%"") & ""]"",""""), IF(AI7108<>"""",""["" & AI7108 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7108, IF(ISNUMBER(AK7108), IF(AK7108<>"""",""["" & TEXT(AK7108,""0.##%"") & ""]"",""""), IF(AK7108<>"""",""["" & AK7108 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7108, IF(ISNUMBER(AM7108), IF(AM7108<>"""",""["" & TEXT(AM7108,""0.##%"") & ""]"",""""), IF(AM7108<>"""",""["" & AM7108 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7108, IF(ISNUMBER(AO7108), IF(AO7108<>"""",""["" & TEXT(AO7108,""0.##%"") & ""]"",""""), IF(AO7108<>"""",""["" & AO7108 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7108, IF(ISNUMBER(AQ7108), IF(AQ7108<>"""",""["" & TEXT(AQ7108,""0.##%"") & ""]"",""""), IF(AQ7108<>"""",""["" & AQ7108 & ""]"","""")), """")
+    ) <> """",
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7108, IF(ISNUMBER(W7108), IF(W7108<>"""",""["" & TEXT(W7108,""0.##%"") & ""]"",""""), IF(W7108<>"""",""["" & W7108 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7108, IF(ISNUMBER(Y7108), IF(Y7108<>"""",""["" & TEXT(Y7108,""0.##%"") & ""]"",""""), IF(Y7108<>"""",""["" & Y7108 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7108, IF(ISNUMBER(AA7108), IF(AA7108<>"""",""["" & TEXT(AA7108,""0.##%"") & ""]"",""""), IF(AA7108<>"""",""["" & AA7108 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7108, IF(ISNUMBER(AC7108), IF(AC7108<>"""",""["" & TEXT(AC7108,""0.##%"") & ""]"",""""), IF(AC7108<>"""",""["" & AC7108 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7108, IF(ISNUMBER(AE7108), IF(AE7108<>"""",""["" & TEXT(AE7108,""0.##%"") & ""]"",""""), IF(AE7108<>"""",""["" & AE7108 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7108, IF(ISNUMBER(AG7108), IF(AG7108<>"""",""["" & TEXT(AG7108,""0.##%"") & ""]"",""""), IF(AG7108<>"""",""["" & AG7108 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7108, IF(ISNUMBER(AI7108), IF(AI7108<>"""",""["" & TEXT(AI7108,""0.##%"") & ""]"",""""), IF(AI7108<>"""",""["" & AI7108 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7108, IF(ISNUMBER(AK7108), IF(AK7108<>"""",""["" & TEXT(AK7108,""0.##%"") & ""]"",""""), IF(AK7108<>"""",""["" & AK7108 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7108, IF(ISNUMBER(AM7108), IF(AM7108<>"""",""["" & TEXT(AM7108,""0.##%"") & ""]"",""""), IF(AM7108<>"""",""["" & AM7108 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7108, IF(ISNUMBER(AO7108), IF(AO7108<>"""",""["" & TEXT(AO7108,""0.##%"") & ""]"",""""), IF(AO7108<>"""",""["" & AO7108 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7108, IF(ISNUMBER(AQ7108), IF(AQ7108<>"""",""["" & TEXT(AQ7108,""0.##%"") & ""]"",""""), IF(AQ7108<>"""",""["" & AQ7108 & ""]"","""")), """")
+    )
+  ),
+  ""--""
+)"
+Pipeline operators/owners,Percentage Verification,AR7108,7108,P8763,formula,,"=sum(W7108,Y7108,AA7108,AC7108,AE7108,AG7108,AI7108,AK7108,AM7108,AO7108,AQ7108)"
+Pipeline operators/owners,Researcher,G7108,7108,P8763,stamp,,CB
+Pipeline operators/owners,LastUpdated,H7108,7108,P8763,stamp,,46384
+Liquid pipelines,PipelineName,C2484,2484,P8764,value,,Springer-Cushing Oil Pipeline
+Liquid pipelines,Status,W2484,2484,P8764,value,,operating
+Liquid pipelines,Fuel,M2484,2484,P8764,value,,oil
+Liquid pipelines,CountriesOrAreas,V2484,2484,P8764,value,,United States
+Liquid pipelines,StartLocation,BZ2484,2484,P8764,value,,Springer
+Liquid pipelines,StartState/Province,CB2484,2484,P8764,value,,Oklahoma
+Liquid pipelines,StartCountryOrArea,CC2484,2484,P8764,value,,United States
+Liquid pipelines,EndLocation,CG2484,2484,P8764,value,,Cushing
+Liquid pipelines,EndState/Province,CI2484,2484,P8764,value,,Oklahoma
+Liquid pipelines,EndCountryOrArea,CJ2484,2484,P8764,value,,United States
+Liquid pipelines,Capacity,BG2484,2484,P8764,value,,23000
+Liquid pipelines,CapacityUnits,BH2484,2484,P8764,value,,bpd
+Liquid pipelines,LengthKnown,BN2484,2484,P8764,value,,125
+Liquid pipelines,LengthKnownUnits,BO2484,2484,P8764,value,,mi
+Liquid pipelines,Diameter,BT2484,2484,P8764,value,,"6, 8"
+Liquid pipelines,DiameterUnits,BU2484,2484,P8764,value,,in
+Liquid pipelines,RouteType,DD2484,2484,P8764,value,,Not mapped (but could be — route or endpoints are known)
+Liquid pipelines,RouteAccuracy,DE2484,2484,P8764,value,,no route
+Liquid pipelines,PipelineType,T2484,2484,P8764,value,,gathering
+Liquid pipelines,Status [ref],Y2484,2484,P8764,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,Fuel [ref],N2484,2484,P8764,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,Capacity [ref],BI2484,2484,P8764,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,Length [ref],BP2484,2484,P8764,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,Diameter [ref],BV2484,2484,P8764,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,StartLocation [ref],CD2484,2484,P8764,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,EndLocation [ref],CK2484,2484,P8764,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,PipelineType [ref],U2484,2484,P8764,value,,https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+Liquid pipelines,ResearcherNotes,AA2484,2484,P8764,value,,"This is a CVR Energy crude oil line from Springer, Oklahoma to Cushing, Oklahoma.
+
+Where to find it
+- CVR Energy annual report for 2025, table of pipeline segments, row ""Springer to Cushing 6” & 8” 125 23,000"": https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
+
+What to check
+- The company lists this line as part of its crude gathering system. Decide whether it belongs in the tracker. The Enable to Cushing line from the same table is already in it as P8408.
+- The table does not name the company that holds or operates this line, so owner and operator are blank."
+Liquid pipelines,ProjectID,F2484,2484,P8764,pid,,P8764
+Liquid pipelines,Owner,AD2484,2484,P8764,formula,,"=iferror(
+
+INDEX('Pipeline operators/owners'!$O$3:$O, MATCH(F2484,'Pipeline operators/owners'!$F$3:$F,0),0),
+
+    ""unknown [unknown %]""
+    )"
+Liquid pipelines,Parent,AE2484,2484,P8764,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$C$2:$C, MATCH(F2484,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown [unknown %]"")"
+Liquid pipelines,OwnerEntityIDs,AF2484,2484,P8764,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$D$2:$D, MATCH(F2484,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown"")"
+Liquid pipelines,StartYearEarliest,AW2484,2484,P8764,formula,,"=if(
+min(AM2484,AO2484,AQ2484)=0, ""--"",
+min(AM2484,AO2484,AQ2484))"
+Liquid pipelines,CapacityBOEd,BM2484,2484,P8764,formula,,"=iferror(BG2484 * vlookup(BH2484, 'Capacity conversions - oil'!$B:$D, 3, false),
+""--"")"
+Liquid pipelines,LengthKnownKm,BQ2484,2484,P8764,formula,,"=if(BO2484=""mi"",
+if(BN2484<>"""",1.609344*BN2484,BQ2484)
+,if(BN2484<>"""",BN2484,""--""))"
+Liquid pipelines,LengthEstimateKm,BR2484,2484,P8764,formula,,"=iferror(
+vlookup(F2484,'Length estimates by pipeline'!A:B,2,FALSE),
+""--"")"
+Liquid pipelines,LengthMergedKm,BS2484,2484,P8764,formula,,"=if(BQ2484=""--"",BR2484,BQ2484)"
+Liquid pipelines,DiameterInMm,BW2484,2484,P8764,formula,,"=iferror(
+    if(regexmatch(BT2484, "",""),""--"",
+        if(BU2484=""in"",
+            if(BT2484<>"""",25.4*BT2484,BT2484),
+            if(BT2484<>"""",1*BT2484,""--"")
+        )
+    )
+,""--"")"
+Liquid pipelines,StartRegion,CE2484,2484,P8764,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CC2484, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,StartSubRegion,CF2484,2484,P8764,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CC2484, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndRegion,CL2484,2484,P8764,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CJ2484, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndSubRegion,CM2484,2484,P8764,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CJ2484, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,NumberOfCountries,CN2484,2484,P8764,formula,,"=len(V2484)-len(REGEXREPLACE(V2484,"","",""""))+1"
+Liquid pipelines,CostUSD,CR2484,2484,P8764,formula,,"=iferror(CO2484 * vlookup(CP2484,'Currency conversions'!$A$2:$D,3,FALSE),
+""--"")"
+Liquid pipelines,CostEuro,CS2484,2484,P8764,formula,,"=iferror(CO2484 * vlookup(CP2484,'Currency conversions'!$A$2:$D,4,FALSE),
+""--"")"
+Liquid pipelines,CostUSDPerKm,DI2484,2484,P8764,formula,,"=iferror(CR2484/BQ2484,""--"")"
+Liquid pipelines,CostEuroPerKm,DJ2484,2484,P8764,formula,,"=iferror(CS2484/BQ2484,""--"")"
+Liquid pipelines,Researcher,G2484,2484,P8764,stamp,,CB
+Liquid pipelines,LastUpdated,H2484,2484,P8764,stamp,,46384
+Pipeline operators/owners,ProjectID,F7109,7109,P8764,pid,,P8764
+Pipeline operators/owners,PipelineNetworkContainer,A7109,7109,P8764,formula,,"=iferror(xlookup(F7109,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$A$3:$A), xlookup(F7109,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$A$3:$A))"
+Pipeline operators/owners,PipelineName,B7109,7109,P8764,formula,,"=iferror(xlookup(F7109,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$C$3:$C), xlookup(F7109,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$C$3:$C))"
+Pipeline operators/owners,SegmentName,C7109,7109,P8764,formula,,"=iferror(xlookup(F7109,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$E$3:$E), xlookup(F7109,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$D$3:$D))"
+Pipeline operators/owners,CountriesorAreas,D7109,7109,P8764,formula,,"=iferror(xlookup(F7109,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$W$3:$W), xlookup(F7109,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$V$3:$V))"
+Pipeline operators/owners,Wiki,E7109,7109,P8764,formula,,"=iferror(xlookup(F7109,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$D$3:$D), xlookup(F7109,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$E$3:$E))"
+Pipeline operators/owners,StartRegion,I7109,7109,P8764,formula,,"=iferror(xlookup(F7109,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BZ$3:$BZ), xlookup(F7109,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CE$3:$CE))"
+Pipeline operators/owners,EndRegion,J7109,7109,P8764,formula,,"=iferror(xlookup(F7109,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$CF$3:$CF), xlookup(F7109,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CL$3:$CL))"
+Pipeline operators/owners,LengthMergedKm,K7109,7109,P8764,formula,,"=iferror(xlookup(F7109,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BO$3:$BO), xlookup(F7109,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$BS$3:$BS))"
+Pipeline operators/owners,Fuel,L7109,7109,P8764,formula,,"=iferror(xlookup(F7109,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$M$3:$M), xlookup(F7109,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$M$3:$M))"
+Pipeline operators/owners,Status,M7109,7109,P8764,formula,,"=iferror(xlookup(F7109,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$I$3:$I), xlookup(F7109,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$W$3:$W))"
+Pipeline operators/owners,PCI6,N7109,7109,P8764,formula,,"=iferror(xlookup(F7109,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$DB$3:$DB), ""--"")"
+Pipeline operators/owners,AggregateOwners,O7109,7109,P8764,formula,,"=IFERROR(
+  IFS(
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7109, IF(ISNUMBER(W7109), IF(W7109<>"""",""["" & TEXT(W7109,""0.##%"") & ""]"",""""), IF(W7109<>"""",""["" & W7109 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7109, IF(ISNUMBER(Y7109), IF(Y7109<>"""",""["" & TEXT(Y7109,""0.##%"") & ""]"",""""), IF(Y7109<>"""",""["" & Y7109 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7109, IF(ISNUMBER(AA7109), IF(AA7109<>"""",""["" & TEXT(AA7109,""0.##%"") & ""]"",""""), IF(AA7109<>"""",""["" & AA7109 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7109, IF(ISNUMBER(AC7109), IF(AC7109<>"""",""["" & TEXT(AC7109,""0.##%"") & ""]"",""""), IF(AC7109<>"""",""["" & AC7109 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7109, IF(ISNUMBER(AE7109), IF(AE7109<>"""",""["" & TEXT(AE7109,""0.##%"") & ""]"",""""), IF(AE7109<>"""",""["" & AE7109 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7109, IF(ISNUMBER(AG7109), IF(AG7109<>"""",""["" & TEXT(AG7109,""0.##%"") & ""]"",""""), IF(AG7109<>"""",""["" & AG7109 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7109, IF(ISNUMBER(AI7109), IF(AI7109<>"""",""["" & TEXT(AI7109,""0.##%"") & ""]"",""""), IF(AI7109<>"""",""["" & AI7109 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7109, IF(ISNUMBER(AK7109), IF(AK7109<>"""",""["" & TEXT(AK7109,""0.##%"") & ""]"",""""), IF(AK7109<>"""",""["" & AK7109 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7109, IF(ISNUMBER(AM7109), IF(AM7109<>"""",""["" & TEXT(AM7109,""0.##%"") & ""]"",""""), IF(AM7109<>"""",""["" & AM7109 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7109, IF(ISNUMBER(AO7109), IF(AO7109<>"""",""["" & TEXT(AO7109,""0.##%"") & ""]"",""""), IF(AO7109<>"""",""["" & AO7109 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7109, IF(ISNUMBER(AQ7109), IF(AQ7109<>"""",""["" & TEXT(AQ7109,""0.##%"") & ""]"",""""), IF(AQ7109<>"""",""["" & AQ7109 & ""]"","""")), """")
+    ) <> """",
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7109, IF(ISNUMBER(W7109), IF(W7109<>"""",""["" & TEXT(W7109,""0.##%"") & ""]"",""""), IF(W7109<>"""",""["" & W7109 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7109, IF(ISNUMBER(Y7109), IF(Y7109<>"""",""["" & TEXT(Y7109,""0.##%"") & ""]"",""""), IF(Y7109<>"""",""["" & Y7109 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7109, IF(ISNUMBER(AA7109), IF(AA7109<>"""",""["" & TEXT(AA7109,""0.##%"") & ""]"",""""), IF(AA7109<>"""",""["" & AA7109 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7109, IF(ISNUMBER(AC7109), IF(AC7109<>"""",""["" & TEXT(AC7109,""0.##%"") & ""]"",""""), IF(AC7109<>"""",""["" & AC7109 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7109, IF(ISNUMBER(AE7109), IF(AE7109<>"""",""["" & TEXT(AE7109,""0.##%"") & ""]"",""""), IF(AE7109<>"""",""["" & AE7109 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7109, IF(ISNUMBER(AG7109), IF(AG7109<>"""",""["" & TEXT(AG7109,""0.##%"") & ""]"",""""), IF(AG7109<>"""",""["" & AG7109 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7109, IF(ISNUMBER(AI7109), IF(AI7109<>"""",""["" & TEXT(AI7109,""0.##%"") & ""]"",""""), IF(AI7109<>"""",""["" & AI7109 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7109, IF(ISNUMBER(AK7109), IF(AK7109<>"""",""["" & TEXT(AK7109,""0.##%"") & ""]"",""""), IF(AK7109<>"""",""["" & AK7109 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7109, IF(ISNUMBER(AM7109), IF(AM7109<>"""",""["" & TEXT(AM7109,""0.##%"") & ""]"",""""), IF(AM7109<>"""",""["" & AM7109 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7109, IF(ISNUMBER(AO7109), IF(AO7109<>"""",""["" & TEXT(AO7109,""0.##%"") & ""]"",""""), IF(AO7109<>"""",""["" & AO7109 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7109, IF(ISNUMBER(AQ7109), IF(AQ7109<>"""",""["" & TEXT(AQ7109,""0.##%"") & ""]"",""""), IF(AQ7109<>"""",""["" & AQ7109 & ""]"","""")), """")
+    )
+  ),
+  ""--""
+)"
+Pipeline operators/owners,Percentage Verification,AR7109,7109,P8764,formula,,"=sum(W7109,Y7109,AA7109,AC7109,AE7109,AG7109,AI7109,AK7109,AM7109,AO7109,AQ7109)"
+Pipeline operators/owners,Researcher,G7109,7109,P8764,stamp,,CB
+Pipeline operators/owners,LastUpdated,H7109,7109,P8764,stamp,,46384
+Liquid pipelines,PipelineName,C2485,2485,P8765,value,,St. James-Anchorage Oil Pipeline
+Liquid pipelines,Fuel,M2485,2485,P8765,value,,oil
+Liquid pipelines,PipelineType,T2485,2485,P8765,value,,transmission
+Liquid pipelines,CountriesOrAreas,V2485,2485,P8765,value,,United States
+Liquid pipelines,StartLocation,BZ2485,2485,P8765,value,,St. James
+Liquid pipelines,StartState/Province,CB2485,2485,P8765,value,,Louisiana
+Liquid pipelines,StartCountryOrArea,CC2485,2485,P8765,value,,United States
+Liquid pipelines,EndLocation,CG2485,2485,P8765,value,,Anchorage
+Liquid pipelines,EndState/Province,CI2485,2485,P8765,value,,Louisiana
+Liquid pipelines,EndCountryOrArea,CJ2485,2485,P8765,value,,United States
+Liquid pipelines,Status,W2485,2485,P8765,value,,operating
+Liquid pipelines,LengthKnown,BN2485,2485,P8765,value,,122
+Liquid pipelines,LengthKnownUnits,BO2485,2485,P8765,value,,mi
+Liquid pipelines,Diameter,BT2485,2485,P8765,value,,16
+Liquid pipelines,DiameterUnits,BU2485,2485,P8765,value,,in
+Liquid pipelines,RouteType,DD2485,2485,P8765,value,,Not mapped (but could be — route or endpoints are known)
+Liquid pipelines,RouteAccuracy,DE2485,2485,P8765,value,,no route
+Liquid pipelines,Status [ref],Y2485,2485,P8765,value,,"https://www.sentinelmidstream.com/?p=73424, https://www.sentinelmidstream.com/operations/"
+Liquid pipelines,Fuel [ref],N2485,2485,P8765,value,,https://www.sentinelmidstream.com/?p=73424
+Liquid pipelines,PipelineType [ref],U2485,2485,P8765,value,,https://www.sentinelmidstream.com/?p=73424
+Liquid pipelines,Length [ref],BP2485,2485,P8765,value,,https://www.sentinelmidstream.com/operations/
+Liquid pipelines,Diameter [ref],BV2485,2485,P8765,value,,"https://www.sentinelmidstream.com/?p=73424, https://www.sentinelmidstream.com/operations/"
+Liquid pipelines,StartLocation [ref],CD2485,2485,P8765,value,,"https://www.sentinelmidstream.com/?p=73424, https://www.sentinelmidstream.com/operations/"
+Liquid pipelines,EndLocation [ref],CK2485,2485,P8765,value,,"https://www.sentinelmidstream.com/?p=73424, https://www.sentinelmidstream.com/operations/"
+Liquid pipelines,ResearcherNotes,AA2485,2485,P8765,value,,"This crude oil system runs from the Raceland and St. James terminals to Anchorage, near Baton Rouge, Louisiana.
+
+Where to find it
+- Sentinel press release of December 1, 2023: https://www.sentinelmidstream.com/?p=73424
+- Sentinel operations page, Enercoast Louisiana section: https://www.sentinelmidstream.com/operations/
+
+Why
+- No tracker row matches it.
+- The 122 miles covers both 16 inch lines, the one from St. James and the one from Raceland.
+- December 2023 is when common carrier service began, not when the pipe was built, so no start year is recorded.
+
+What I could not find
+- Original build year, capacity and ownership shares of the joint venture partners in the pipe.
+- Sentinel says it will operate the joint venture, but I did not confirm the operator of record."
+Liquid pipelines,ProjectID,F2485,2485,P8765,pid,,P8765
+Liquid pipelines,Owner,AD2485,2485,P8765,formula,,"=iferror(
+
+INDEX('Pipeline operators/owners'!$O$3:$O, MATCH(F2485,'Pipeline operators/owners'!$F$3:$F,0),0),
+
+    ""unknown [unknown %]""
+    )"
+Liquid pipelines,Parent,AE2485,2485,P8765,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$C$2:$C, MATCH(F2485,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown [unknown %]"")"
+Liquid pipelines,OwnerEntityIDs,AF2485,2485,P8765,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$D$2:$D, MATCH(F2485,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown"")"
+Liquid pipelines,StartYearEarliest,AW2485,2485,P8765,formula,,"=if(
+min(AM2485,AO2485,AQ2485)=0, ""--"",
+min(AM2485,AO2485,AQ2485))"
+Liquid pipelines,CapacityBOEd,BM2485,2485,P8765,formula,,"=iferror(BG2485 * vlookup(BH2485, 'Capacity conversions - oil'!$B:$D, 3, false),
+""--"")"
+Liquid pipelines,LengthKnownKm,BQ2485,2485,P8765,formula,,"=if(BO2485=""mi"",
+if(BN2485<>"""",1.609344*BN2485,BQ2485)
+,if(BN2485<>"""",BN2485,""--""))"
+Liquid pipelines,LengthEstimateKm,BR2485,2485,P8765,formula,,"=iferror(
+vlookup(F2485,'Length estimates by pipeline'!A:B,2,FALSE),
+""--"")"
+Liquid pipelines,LengthMergedKm,BS2485,2485,P8765,formula,,"=if(BQ2485=""--"",BR2485,BQ2485)"
+Liquid pipelines,DiameterInMm,BW2485,2485,P8765,formula,,"=iferror(
+    if(regexmatch(BT2485, "",""),""--"",
+        if(BU2485=""in"",
+            if(BT2485<>"""",25.4*BT2485,BT2485),
+            if(BT2485<>"""",1*BT2485,""--"")
+        )
+    )
+,""--"")"
+Liquid pipelines,StartRegion,CE2485,2485,P8765,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CC2485, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,StartSubRegion,CF2485,2485,P8765,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CC2485, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndRegion,CL2485,2485,P8765,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CJ2485, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndSubRegion,CM2485,2485,P8765,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CJ2485, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,NumberOfCountries,CN2485,2485,P8765,formula,,"=len(V2485)-len(REGEXREPLACE(V2485,"","",""""))+1"
+Liquid pipelines,CostUSD,CR2485,2485,P8765,formula,,"=iferror(CO2485 * vlookup(CP2485,'Currency conversions'!$A$2:$D,3,FALSE),
+""--"")"
+Liquid pipelines,CostEuro,CS2485,2485,P8765,formula,,"=iferror(CO2485 * vlookup(CP2485,'Currency conversions'!$A$2:$D,4,FALSE),
+""--"")"
+Liquid pipelines,CostUSDPerKm,DI2485,2485,P8765,formula,,"=iferror(CR2485/BQ2485,""--"")"
+Liquid pipelines,CostEuroPerKm,DJ2485,2485,P8765,formula,,"=iferror(CS2485/BQ2485,""--"")"
+Liquid pipelines,Researcher,G2485,2485,P8765,stamp,,CB
+Liquid pipelines,LastUpdated,H2485,2485,P8765,stamp,,46384
+Pipeline operators/owners,Owner1,V7110,7110,P8765,value,,Enercoast Midstream Louisiana LLC
+Pipeline operators/owners,Owner1%,W7110,7110,P8765,value,,1.0
+Pipeline operators/owners,Owner [ref],U7110,7110,P8765,value,,https://www.sentinelmidstream.com/?p=73424
+Pipeline operators/owners,ProjectID,F7110,7110,P8765,pid,,P8765
+Pipeline operators/owners,PipelineNetworkContainer,A7110,7110,P8765,formula,,"=iferror(xlookup(F7110,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$A$3:$A), xlookup(F7110,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$A$3:$A))"
+Pipeline operators/owners,PipelineName,B7110,7110,P8765,formula,,"=iferror(xlookup(F7110,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$C$3:$C), xlookup(F7110,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$C$3:$C))"
+Pipeline operators/owners,SegmentName,C7110,7110,P8765,formula,,"=iferror(xlookup(F7110,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$E$3:$E), xlookup(F7110,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$D$3:$D))"
+Pipeline operators/owners,CountriesorAreas,D7110,7110,P8765,formula,,"=iferror(xlookup(F7110,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$W$3:$W), xlookup(F7110,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$V$3:$V))"
+Pipeline operators/owners,Wiki,E7110,7110,P8765,formula,,"=iferror(xlookup(F7110,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$D$3:$D), xlookup(F7110,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$E$3:$E))"
+Pipeline operators/owners,StartRegion,I7110,7110,P8765,formula,,"=iferror(xlookup(F7110,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BZ$3:$BZ), xlookup(F7110,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CE$3:$CE))"
+Pipeline operators/owners,EndRegion,J7110,7110,P8765,formula,,"=iferror(xlookup(F7110,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$CF$3:$CF), xlookup(F7110,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CL$3:$CL))"
+Pipeline operators/owners,LengthMergedKm,K7110,7110,P8765,formula,,"=iferror(xlookup(F7110,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BO$3:$BO), xlookup(F7110,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$BS$3:$BS))"
+Pipeline operators/owners,Fuel,L7110,7110,P8765,formula,,"=iferror(xlookup(F7110,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$M$3:$M), xlookup(F7110,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$M$3:$M))"
+Pipeline operators/owners,Status,M7110,7110,P8765,formula,,"=iferror(xlookup(F7110,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$I$3:$I), xlookup(F7110,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$W$3:$W))"
+Pipeline operators/owners,PCI6,N7110,7110,P8765,formula,,"=iferror(xlookup(F7110,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$DB$3:$DB), ""--"")"
+Pipeline operators/owners,AggregateOwners,O7110,7110,P8765,formula,,"=IFERROR(
+  IFS(
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7110, IF(ISNUMBER(W7110), IF(W7110<>"""",""["" & TEXT(W7110,""0.##%"") & ""]"",""""), IF(W7110<>"""",""["" & W7110 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7110, IF(ISNUMBER(Y7110), IF(Y7110<>"""",""["" & TEXT(Y7110,""0.##%"") & ""]"",""""), IF(Y7110<>"""",""["" & Y7110 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7110, IF(ISNUMBER(AA7110), IF(AA7110<>"""",""["" & TEXT(AA7110,""0.##%"") & ""]"",""""), IF(AA7110<>"""",""["" & AA7110 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7110, IF(ISNUMBER(AC7110), IF(AC7110<>"""",""["" & TEXT(AC7110,""0.##%"") & ""]"",""""), IF(AC7110<>"""",""["" & AC7110 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7110, IF(ISNUMBER(AE7110), IF(AE7110<>"""",""["" & TEXT(AE7110,""0.##%"") & ""]"",""""), IF(AE7110<>"""",""["" & AE7110 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7110, IF(ISNUMBER(AG7110), IF(AG7110<>"""",""["" & TEXT(AG7110,""0.##%"") & ""]"",""""), IF(AG7110<>"""",""["" & AG7110 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7110, IF(ISNUMBER(AI7110), IF(AI7110<>"""",""["" & TEXT(AI7110,""0.##%"") & ""]"",""""), IF(AI7110<>"""",""["" & AI7110 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7110, IF(ISNUMBER(AK7110), IF(AK7110<>"""",""["" & TEXT(AK7110,""0.##%"") & ""]"",""""), IF(AK7110<>"""",""["" & AK7110 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7110, IF(ISNUMBER(AM7110), IF(AM7110<>"""",""["" & TEXT(AM7110,""0.##%"") & ""]"",""""), IF(AM7110<>"""",""["" & AM7110 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7110, IF(ISNUMBER(AO7110), IF(AO7110<>"""",""["" & TEXT(AO7110,""0.##%"") & ""]"",""""), IF(AO7110<>"""",""["" & AO7110 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7110, IF(ISNUMBER(AQ7110), IF(AQ7110<>"""",""["" & TEXT(AQ7110,""0.##%"") & ""]"",""""), IF(AQ7110<>"""",""["" & AQ7110 & ""]"","""")), """")
+    ) <> """",
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7110, IF(ISNUMBER(W7110), IF(W7110<>"""",""["" & TEXT(W7110,""0.##%"") & ""]"",""""), IF(W7110<>"""",""["" & W7110 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7110, IF(ISNUMBER(Y7110), IF(Y7110<>"""",""["" & TEXT(Y7110,""0.##%"") & ""]"",""""), IF(Y7110<>"""",""["" & Y7110 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7110, IF(ISNUMBER(AA7110), IF(AA7110<>"""",""["" & TEXT(AA7110,""0.##%"") & ""]"",""""), IF(AA7110<>"""",""["" & AA7110 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7110, IF(ISNUMBER(AC7110), IF(AC7110<>"""",""["" & TEXT(AC7110,""0.##%"") & ""]"",""""), IF(AC7110<>"""",""["" & AC7110 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7110, IF(ISNUMBER(AE7110), IF(AE7110<>"""",""["" & TEXT(AE7110,""0.##%"") & ""]"",""""), IF(AE7110<>"""",""["" & AE7110 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7110, IF(ISNUMBER(AG7110), IF(AG7110<>"""",""["" & TEXT(AG7110,""0.##%"") & ""]"",""""), IF(AG7110<>"""",""["" & AG7110 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7110, IF(ISNUMBER(AI7110), IF(AI7110<>"""",""["" & TEXT(AI7110,""0.##%"") & ""]"",""""), IF(AI7110<>"""",""["" & AI7110 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7110, IF(ISNUMBER(AK7110), IF(AK7110<>"""",""["" & TEXT(AK7110,""0.##%"") & ""]"",""""), IF(AK7110<>"""",""["" & AK7110 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7110, IF(ISNUMBER(AM7110), IF(AM7110<>"""",""["" & TEXT(AM7110,""0.##%"") & ""]"",""""), IF(AM7110<>"""",""["" & AM7110 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7110, IF(ISNUMBER(AO7110), IF(AO7110<>"""",""["" & TEXT(AO7110,""0.##%"") & ""]"",""""), IF(AO7110<>"""",""["" & AO7110 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7110, IF(ISNUMBER(AQ7110), IF(AQ7110<>"""",""["" & TEXT(AQ7110,""0.##%"") & ""]"",""""), IF(AQ7110<>"""",""["" & AQ7110 & ""]"","""")), """")
+    )
+  ),
+  ""--""
+)"
+Pipeline operators/owners,Percentage Verification,AR7110,7110,P8765,formula,,"=sum(W7110,Y7110,AA7110,AC7110,AE7110,AG7110,AI7110,AK7110,AM7110,AO7110,AQ7110)"
+Pipeline operators/owners,Researcher,G7110,7110,P8765,stamp,,CB
+Pipeline operators/owners,LastUpdated,H7110,7110,P8765,stamp,,46384
+Liquid pipelines,PipelineName,C2486,2486,P8766,value,,Toledo-Detroit Products Pipeline
+Liquid pipelines,Status,W2486,2486,P8766,value,,operating
+Liquid pipelines,Fuel,M2486,2486,P8766,value,,oil products (only)
+Liquid pipelines,PipelineType,T2486,2486,P8766,value,,transmission
+Liquid pipelines,CountriesOrAreas,V2486,2486,P8766,value,,United States
+Liquid pipelines,StartLocation,BZ2486,2486,P8766,value,,Toledo
+Liquid pipelines,StartState/Province,CB2486,2486,P8766,value,,Ohio
+Liquid pipelines,StartCountryOrArea,CC2486,2486,P8766,value,,United States
+Liquid pipelines,EndLocation,CG2486,2486,P8766,value,,River Rouge
+Liquid pipelines,EndState/Province,CI2486,2486,P8766,value,,Michigan
+Liquid pipelines,EndCountryOrArea,CJ2486,2486,P8766,value,,United States
+Liquid pipelines,RouteType,DD2486,2486,P8766,value,,Not mapped (but could be — route or endpoints are known)
+Liquid pipelines,RouteAccuracy,DE2486,2486,P8766,value,,no route
+Liquid pipelines,Status [ref],Y2486,2486,P8766,value,,https://commoncarrier.energytransfer.com/InfoPost/CommonCarriers/resources/SPLPNR/Tariffs/SPLP_FERC_175.36.0.pdf
+Liquid pipelines,Fuel [ref],N2486,2486,P8766,value,,https://www.sec.gov/Archives/edgar/data/1161154/000095010903001235/d10k.htm
+Liquid pipelines,PipelineType [ref],U2486,2486,P8766,value,,https://www.sec.gov/Archives/edgar/data/1161154/000095010903001235/d10k.htm
+Liquid pipelines,StartLocation [ref],CD2486,2486,P8766,value,,https://www.sec.gov/Archives/edgar/data/1161154/000095010903001235/d10k.htm
+Liquid pipelines,EndLocation [ref],CK2486,2486,P8766,value,,https://www.sec.gov/Archives/edgar/data/1161154/000095010903001235/d10k.htm
+Liquid pipelines,ResearcherNotes,AA2486,2486,P8766,value,,"This is Sunoco's refined products line from Toledo, Ohio, to River Rouge in the Detroit area.
+
+Where to find it
+- Sunoco Logistics annual report for 2002, Toledo to Sarnia description: https://www.sec.gov/Archives/edgar/data/1161154/000095010903001235/d10k.htm
+- Sunoco tariff effective July 2026 lists River Rouge and Taylor as destinations from Toledo, page 3: https://commoncarrier.energytransfer.com/InfoPost/CommonCarriers/resources/SPLPNR/Tariffs/SPLP_FERC_175.36.0.pdf
+
+Why
+- The tracker has no products line from Toledo to Detroit.
+- Length is left blank because no source states it for the whole line. The 2002 report gives 11 miles for the 6 inch pipe from Inkster to River Rouge.
+- Diameter is left blank because three pipes of 6 and 8 inches run from Toledo to Inkster.
+
+What I could not find
+- Capacity and start year. The current state of the 8 inch line onward to Sarnia, Ontario."
+Liquid pipelines,ProjectID,F2486,2486,P8766,pid,,P8766
+Liquid pipelines,Owner,AD2486,2486,P8766,formula,,"=iferror(
+
+INDEX('Pipeline operators/owners'!$O$3:$O, MATCH(F2486,'Pipeline operators/owners'!$F$3:$F,0),0),
+
+    ""unknown [unknown %]""
+    )"
+Liquid pipelines,Parent,AE2486,2486,P8766,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$C$2:$C, MATCH(F2486,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown [unknown %]"")"
+Liquid pipelines,OwnerEntityIDs,AF2486,2486,P8766,formula,,"=IFERROR(INDEX('Liquids ownership from database - 2026/12/28'!$D$2:$D, MATCH(F2486,'Liquids ownership from database - 2026/12/28'!$A$2:$A,0))&"""", ""unknown"")"
+Liquid pipelines,StartYearEarliest,AW2486,2486,P8766,formula,,"=if(
+min(AM2486,AO2486,AQ2486)=0, ""--"",
+min(AM2486,AO2486,AQ2486))"
+Liquid pipelines,CapacityBOEd,BM2486,2486,P8766,formula,,"=iferror(BG2486 * vlookup(BH2486, 'Capacity conversions - oil'!$B:$D, 3, false),
+""--"")"
+Liquid pipelines,LengthKnownKm,BQ2486,2486,P8766,formula,,"=if(BO2486=""mi"",
+if(BN2486<>"""",1.609344*BN2486,BQ2486)
+,if(BN2486<>"""",BN2486,""--""))"
+Liquid pipelines,LengthEstimateKm,BR2486,2486,P8766,formula,,"=iferror(
+vlookup(F2486,'Length estimates by pipeline'!A:B,2,FALSE),
+""--"")"
+Liquid pipelines,LengthMergedKm,BS2486,2486,P8766,formula,,"=if(BQ2486=""--"",BR2486,BQ2486)"
+Liquid pipelines,DiameterInMm,BW2486,2486,P8766,formula,,"=iferror(
+    if(regexmatch(BT2486, "",""),""--"",
+        if(BU2486=""in"",
+            if(BT2486<>"""",25.4*BT2486,BT2486),
+            if(BT2486<>"""",1*BT2486,""--"")
+        )
+    )
+,""--"")"
+Liquid pipelines,StartRegion,CE2486,2486,P8766,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CC2486, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,StartSubRegion,CF2486,2486,P8766,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CC2486, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndRegion,CL2486,2486,P8766,formula,,"=iferror(
+index('Country dictionary'!$E$1:$E, match(CJ2486, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,EndSubRegion,CM2486,2486,P8766,formula,,"=iferror(
+index('Country dictionary'!$F$1:$F, match(CJ2486, 'Country dictionary'!$A$1:$A,0),0),
+""--"")"
+Liquid pipelines,NumberOfCountries,CN2486,2486,P8766,formula,,"=len(V2486)-len(REGEXREPLACE(V2486,"","",""""))+1"
+Liquid pipelines,CostUSD,CR2486,2486,P8766,formula,,"=iferror(CO2486 * vlookup(CP2486,'Currency conversions'!$A$2:$D,3,FALSE),
+""--"")"
+Liquid pipelines,CostEuro,CS2486,2486,P8766,formula,,"=iferror(CO2486 * vlookup(CP2486,'Currency conversions'!$A$2:$D,4,FALSE),
+""--"")"
+Liquid pipelines,CostUSDPerKm,DI2486,2486,P8766,formula,,"=iferror(CR2486/BQ2486,""--"")"
+Liquid pipelines,CostEuroPerKm,DJ2486,2486,P8766,formula,,"=iferror(CS2486/BQ2486,""--"")"
+Liquid pipelines,Researcher,G2486,2486,P8766,stamp,,CB
+Liquid pipelines,LastUpdated,H2486,2486,P8766,stamp,,46384
+Pipeline operators/owners,Owner1,V7111,7111,P8766,value,,Sunoco Pipeline LP
+Pipeline operators/owners,Owner1%,W7111,7111,P8766,value,,1.0
+Pipeline operators/owners,Operator,R7111,7111,P8766,value,,Sunoco Pipeline LP
+Pipeline operators/owners,Owner [ref],U7111,7111,P8766,value,,https://www.sec.gov/Archives/edgar/data/1161154/000095010903001235/d10k.htm
+Pipeline operators/owners,Operator [ref],Q7111,7111,P8766,value,,https://www.sec.gov/Archives/edgar/data/1161154/000095010903001235/d10k.htm
+Pipeline operators/owners,ProjectID,F7111,7111,P8766,pid,,P8766
+Pipeline operators/owners,PipelineNetworkContainer,A7111,7111,P8766,formula,,"=iferror(xlookup(F7111,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$A$3:$A), xlookup(F7111,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$A$3:$A))"
+Pipeline operators/owners,PipelineName,B7111,7111,P8766,formula,,"=iferror(xlookup(F7111,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$C$3:$C), xlookup(F7111,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$C$3:$C))"
+Pipeline operators/owners,SegmentName,C7111,7111,P8766,formula,,"=iferror(xlookup(F7111,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$E$3:$E), xlookup(F7111,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$D$3:$D))"
+Pipeline operators/owners,CountriesorAreas,D7111,7111,P8766,formula,,"=iferror(xlookup(F7111,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$W$3:$W), xlookup(F7111,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$V$3:$V))"
+Pipeline operators/owners,Wiki,E7111,7111,P8766,formula,,"=iferror(xlookup(F7111,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$D$3:$D), xlookup(F7111,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$E$3:$E))"
+Pipeline operators/owners,StartRegion,I7111,7111,P8766,formula,,"=iferror(xlookup(F7111,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BZ$3:$BZ), xlookup(F7111,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CE$3:$CE))"
+Pipeline operators/owners,EndRegion,J7111,7111,P8766,formula,,"=iferror(xlookup(F7111,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$CF$3:$CF), xlookup(F7111,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$CL$3:$CL))"
+Pipeline operators/owners,LengthMergedKm,K7111,7111,P8766,formula,,"=iferror(xlookup(F7111,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$BO$3:$BO), xlookup(F7111,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$BS$3:$BS))"
+Pipeline operators/owners,Fuel,L7111,7111,P8766,formula,,"=iferror(xlookup(F7111,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$M$3:$M), xlookup(F7111,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$M$3:$M))"
+Pipeline operators/owners,Status,M7111,7111,P8766,formula,,"=iferror(xlookup(F7111,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$I$3:$I), xlookup(F7111,'Liquid pipelines'!$F$3:$F,'Liquid pipelines'!$W$3:$W))"
+Pipeline operators/owners,PCI6,N7111,7111,P8766,formula,,"=iferror(xlookup(F7111,'Gas pipelines'!$F$3:$F,'Gas pipelines'!$DB$3:$DB), ""--"")"
+Pipeline operators/owners,AggregateOwners,O7111,7111,P8766,formula,,"=IFERROR(
+  IFS(
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7111, IF(ISNUMBER(W7111), IF(W7111<>"""",""["" & TEXT(W7111,""0.##%"") & ""]"",""""), IF(W7111<>"""",""["" & W7111 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7111, IF(ISNUMBER(Y7111), IF(Y7111<>"""",""["" & TEXT(Y7111,""0.##%"") & ""]"",""""), IF(Y7111<>"""",""["" & Y7111 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7111, IF(ISNUMBER(AA7111), IF(AA7111<>"""",""["" & TEXT(AA7111,""0.##%"") & ""]"",""""), IF(AA7111<>"""",""["" & AA7111 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7111, IF(ISNUMBER(AC7111), IF(AC7111<>"""",""["" & TEXT(AC7111,""0.##%"") & ""]"",""""), IF(AC7111<>"""",""["" & AC7111 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7111, IF(ISNUMBER(AE7111), IF(AE7111<>"""",""["" & TEXT(AE7111,""0.##%"") & ""]"",""""), IF(AE7111<>"""",""["" & AE7111 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7111, IF(ISNUMBER(AG7111), IF(AG7111<>"""",""["" & TEXT(AG7111,""0.##%"") & ""]"",""""), IF(AG7111<>"""",""["" & AG7111 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7111, IF(ISNUMBER(AI7111), IF(AI7111<>"""",""["" & TEXT(AI7111,""0.##%"") & ""]"",""""), IF(AI7111<>"""",""["" & AI7111 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7111, IF(ISNUMBER(AK7111), IF(AK7111<>"""",""["" & TEXT(AK7111,""0.##%"") & ""]"",""""), IF(AK7111<>"""",""["" & AK7111 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7111, IF(ISNUMBER(AM7111), IF(AM7111<>"""",""["" & TEXT(AM7111,""0.##%"") & ""]"",""""), IF(AM7111<>"""",""["" & AM7111 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7111, IF(ISNUMBER(AO7111), IF(AO7111<>"""",""["" & TEXT(AO7111,""0.##%"") & ""]"",""""), IF(AO7111<>"""",""["" & AO7111 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7111, IF(ISNUMBER(AQ7111), IF(AQ7111<>"""",""["" & TEXT(AQ7111,""0.##%"") & ""]"",""""), IF(AQ7111<>"""",""["" & AQ7111 & ""]"","""")), """")
+    ) <> """",
+    TEXTJOIN(""; "", TRUE,
+      TEXTJOIN("" "", TRUE, V7111, IF(ISNUMBER(W7111), IF(W7111<>"""",""["" & TEXT(W7111,""0.##%"") & ""]"",""""), IF(W7111<>"""",""["" & W7111 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, X7111, IF(ISNUMBER(Y7111), IF(Y7111<>"""",""["" & TEXT(Y7111,""0.##%"") & ""]"",""""), IF(Y7111<>"""",""["" & Y7111 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, Z7111, IF(ISNUMBER(AA7111), IF(AA7111<>"""",""["" & TEXT(AA7111,""0.##%"") & ""]"",""""), IF(AA7111<>"""",""["" & AA7111 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AB7111, IF(ISNUMBER(AC7111), IF(AC7111<>"""",""["" & TEXT(AC7111,""0.##%"") & ""]"",""""), IF(AC7111<>"""",""["" & AC7111 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AD7111, IF(ISNUMBER(AE7111), IF(AE7111<>"""",""["" & TEXT(AE7111,""0.##%"") & ""]"",""""), IF(AE7111<>"""",""["" & AE7111 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AF7111, IF(ISNUMBER(AG7111), IF(AG7111<>"""",""["" & TEXT(AG7111,""0.##%"") & ""]"",""""), IF(AG7111<>"""",""["" & AG7111 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AH7111, IF(ISNUMBER(AI7111), IF(AI7111<>"""",""["" & TEXT(AI7111,""0.##%"") & ""]"",""""), IF(AI7111<>"""",""["" & AI7111 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AJ7111, IF(ISNUMBER(AK7111), IF(AK7111<>"""",""["" & TEXT(AK7111,""0.##%"") & ""]"",""""), IF(AK7111<>"""",""["" & AK7111 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AL7111, IF(ISNUMBER(AM7111), IF(AM7111<>"""",""["" & TEXT(AM7111,""0.##%"") & ""]"",""""), IF(AM7111<>"""",""["" & AM7111 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AN7111, IF(ISNUMBER(AO7111), IF(AO7111<>"""",""["" & TEXT(AO7111,""0.##%"") & ""]"",""""), IF(AO7111<>"""",""["" & AO7111 & ""]"","""")), """"),
+      TEXTJOIN("" "", TRUE, AP7111, IF(ISNUMBER(AQ7111), IF(AQ7111<>"""",""["" & TEXT(AQ7111,""0.##%"") & ""]"",""""), IF(AQ7111<>"""",""["" & AQ7111 & ""]"","""")), """")
+    )
+  ),
+  ""--""
+)"
+Pipeline operators/owners,Percentage Verification,AR7111,7111,P8766,formula,,"=sum(W7111,Y7111,AA7111,AC7111,AE7111,AG7111,AI7111,AK7111,AM7111,AO7111,AQ7111)"
+Pipeline operators/owners,Researcher,G7111,7111,P8766,stamp,,CB
+Pipeline operators/owners,LastUpdated,H7111,7111,P8766,stamp,,46384
